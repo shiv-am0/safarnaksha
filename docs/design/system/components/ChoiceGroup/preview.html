@@ -1,0 +1,17 @@
+<!-- @dsCard group="Inputs" height=400 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ChoiceGroup</title><style>body{padding:16px}.wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.col{display:flex;flex-direction:column;gap:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;align-items:start}.narrow{max-width:420px}.mid{max-width:520px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+var h=React.createElement,T=window.TripWeaver;
+function D(){return h('div',{className:'col'},
+ h(T.ChoiceGroup,{legend:'What kind of trip is this?',hint:'Pick one',defaultValue:'hills',options:[
+  {value:'hills',label:'Hills',description:'Cool air, slow walks',icon:'mountain'},{value:'coast',label:'Coast',description:'Beaches and seafood',icon:'wave'},{value:'heritage',label:'Heritage',description:'Forts and old towns',icon:'heritage'}]}),
+ h(T.ChoiceGroup,{legend:'What should we plan around?',hint:'Pick any number',multiple:true,defaultValue:['food','nature'],options:[
+  {value:'food',label:'Local food',icon:'food'},{value:'nature',label:'Nature',icon:'leaf'},{value:'culture',label:'Culture',icon:'heritage'}]}));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(D));
+</script>
+</body>
+</html>

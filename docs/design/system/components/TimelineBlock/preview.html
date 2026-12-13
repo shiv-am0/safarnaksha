@@ -1,0 +1,15 @@
+<!-- @dsCard group="Trip" height=420 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>TimelineBlock</title><style>body{padding:16px}.wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.col{display:flex;flex-direction:column;gap:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;align-items:start}.narrow{max-width:420px}.mid{max-width:520px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+var h=React.createElement,T=window.TripWeaver;
+function D(){return h('div',{className:'col mid'},
+ h(T.TimelineBlock,{day:1,time:'7:30 – 9:30 am',title:'Fort Kochi heritage walk',costMin:600,costMax:900,costNote:'per person',verified:{on:'2 Dec 2026'},reasons:['You like old towns','Gentle pace','Before the heat']}),
+ h(T.TimelineBlock,{day:2,time:'12:30 – 2:00 pm',title:'Lunch at a toddy shop',costMin:350,costMax:700,costNote:'per person',locked:undefined,reasons:['Local food first']}));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(D));
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+/* TripWeaver — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface-page: #f4f8f7; /* App and page background. */
+  --surface-card: #ffffff; /* Cards, inputs, timeline blocks, map marker rings. */
+  --surface-sunken: #e8f0ef; /* Wells, slider and progress tracks, inactive tab rail. */
+  --surface-raised: #ffffff; /* Drawer and toast; pair with shadow-3. */
+  --ink: #132a2d; /* Primary text on every surface. */
+  --ink-muted: #465d60; /* Secondary text and captions on every surface. */
+  --line: #d6e2e1; /* Decorative dividers and card edges only. Never the only boundary of a control. */
+  --line-strong: #5f7b7e; /* Control borders (3:1 or more on every surface). */
+  --brand: #0b6a66; /* Peacock teal. Primary buttons, selected state, links, progress fill. */
+  --brand-hover: #08534f; /* Hover and pressed fill of brand. */
+  --on-brand: #ffffff; /* Text and icons on brand and brand-hover. */
+  --brand-soft: #dcf0ed; /* Selected card tint, 'why this fits you' chips. */
+  --on-brand-soft: #07524e; /* Text on brand-soft. */
+  --accent: #f2a72e; /* Marigold. Small playful highlights and one 'delight' action per screen. Not a text colour. */
+  --on-accent: #2a1b00; /* Text and icons on accent. */
+  --accent-soft: #fdefd3; /* Tips and 'good to know' backgrounds. */
+  --accent-ink: #764a00; /* Marigold-toned text on surfaces and accent-soft. */
+  --success: #0b6b50; /* Verified and on-budget text and icons. Always with a word or icon. */
+  --success-soft: #ddf2e8; /* Background for success text. */
+  --warning: #8a5300; /* Near-limit text and icons. Always with a word or icon. */
+  --warning-soft: #fdefd3; /* Background for warning text. */
+  --danger: #b42318; /* Errors and over-budget. Always with a word or icon. */
+  --danger-soft: #fce6e3; /* Background for danger text. */
+  --focus: #1659b8; /* 3px focus ring, offset 2px, on every surface. */
+  --scrim: rgba(10,22,24,0.55); /* Behind the modal drawer. */
+  --day-1: #034180; /* Day 1 (blue family): map pins, routes, chart series. Always label with the day number. */
+  --day-2: #7d2c04; /* Day 2 (orange family): map pins, routes, chart series. Always label with the day number. */
+  --day-3: #337c8b; /* Day 3 (teal family): map pins, routes, chart series. Always label with the day number. */
+  --day-4: #530a38; /* Day 4 (pink family): map pins, routes, chart series. Always label with the day number. */
+  --day-5: #787827; /* Day 5 (gold family): map pins, routes, chart series. Always label with the day number. */
+  --day-6: #8f53dc; /* Day 6 (violet family): map pins, routes, chart series. Always label with the day number. */
+  --day-7: #8e6e69; /* Day 7 (brown family): map pins, routes, chart series. Always label with the day number. */
+  --on-day-1: #ffffff; /* Day number or icon on a day-1 fill. */
+  --on-day-2: #ffffff; /* Day number or icon on a day-2 fill. */
+  --on-day-3: #ffffff; /* Day number or icon on a day-3 fill. */
+  --on-day-4: #ffffff; /* Day number or icon on a day-4 fill. */
+  --on-day-5: #ffffff; /* Day number or icon on a day-5 fill. */
+  --on-day-6: #ffffff; /* Day number or icon on a day-6 fill. */
+  --on-day-7: #ffffff; /* Day number or icon on a day-7 fill. */
+  --shadow-1: 0 1px 2px rgba(19,42,45,0.08), 0 1px 1px rgba(19,42,45,0.04); /* Resting cards. */
+  --shadow-2: 0 4px 14px rgba(19,42,45,0.10); /* Hover and locked blocks. */
+  --shadow-3: 0 16px 40px rgba(19,42,45,0.18); /* Drawer and toast. */
+}
+[data-theme="dark"] {
+  --surface-page: #0e1a1c;
+  --surface-card: #16272a;
+  --surface-sunken: #0a1416;
+  --surface-raised: #1d3236;
+  --ink: #eaf3f2;
+  --ink-muted: #a9c0c2;
+  --line: #2a4246;
+  --line-strong: #718e92;
+  --brand: #4fc3b8;
+  --brand-hover: #7ad6cc;
+  --on-brand: #062321;
+  --brand-soft: #143b3a;
+  --on-brand-soft: #b5ebe4;
+  --accent: #f5b447;
+  --on-accent: #2a1b00;
+  --accent-soft: #3a2c10;
+  --accent-ink: #f7c46b;
+  --success: #67d3a8;
+  --success-soft: #12352a;
+  --warning: #f2be5c;
+  --warning-soft: #3a2c10;
+  --danger: #ff9c8f;
+  --danger-soft: #3f1c18;
+  --focus: #9ccbff;
+  --scrim: rgba(0,0,0,0.65);
+  --day-1: #96cafd;
+  --day-2: #b66e40;
+  --day-3: #179483;
+  --day-4: #fb7cb0;
+  --day-5: #b6b413;
+  --day-6: #8f65f1;
+  --day-7: #f2d2ba;
+  --on-day-1: #0b1718;
+  --on-day-2: #0b1718;
+  --on-day-3: #0b1718;
+  --on-day-4: #0b1718;
+  --on-day-5: #0b1718;
+  --on-day-6: #0b1718;
+  --on-day-7: #0b1718;
+  --shadow-1: 0 1px 2px rgba(0,0,0,0.45);
+  --shadow-2: 0 4px 14px rgba(0,0,0,0.50);
+  --shadow-3: 0 16px 40px rgba(0,0,0,0.60);
+}
+:root {
+  --space-1: 4px; /* Icon to text in chips. */
+  --space-2: 8px; /* Between chips; tight stacks. */
+  --space-3: 12px; /* Inside compact controls. */
+  --space-4: 16px; /* Card padding on mobile; default gap. */
+  --space-5: 20px; /* Button side padding. */
+  --space-6: 24px; /* Card padding on desktop. */
+  --space-8: 32px; /* Between sections. */
+  --space-10: 40px; /* Large section breaks. */
+  --space-12: 48px; /* Page top and bottom. */
+  --space-16: 64px; /* Hero breathing room. */
+  --radius-sm: 6px; /* Badges, small inputs. */
+  --radius-md: 10px; /* Buttons, inputs, toast. */
+  --radius-lg: 16px; /* Cards, timeline blocks, choice cards. */
+  --radius-xl: 24px; /* Drawer and hero panels. */
+  --radius-pill: 999px; /* Chips, progress, tabs rail. */
+  --duration-instant: 80ms; /* Press feedback. */
+  --duration-fast: 140ms; /* Hover, selection, chips. */
+  --duration-base: 220ms; /* Tabs, toast, progress. */
+  --duration-slow: 320ms; /* Drawer and gauge sweep. */
+  --duration-shimmer: 1400ms; /* One skeleton pulse. */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* Most movement. */
+  --ease-enter: cubic-bezier(0, 0, 0, 1); /* Things arriving. */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1); /* Things leaving. */
+  --ease-playful: cubic-bezier(0.34, 1.4, 0.64, 1); /* Small overshoot for selection ticks only. */
+  --font-display: "Anek Latin", "Mukta", system-ui, sans-serif;
+  --font-body: "Mukta", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-display: 700 40px/44px var(--font-display); /* One per screen: trip name or hero line. */
+  --text-h1: 700 32px/38px var(--font-display); /* Page title. */
+  --text-h2: 650 24px/30px var(--font-display); /* Section and day headings. */
+  --text-h3: 600 20px/26px var(--font-display); /* Card and drawer headings. */
+  --text-stat: 650 28px/32px var(--font-display); /* Numbers in stat tiles and the budget gauge. */
+  --text-body-lg: 400 18px/28px var(--font-body); /* Intro copy and questionnaire prompts. */
+  --text-body: 400 16px/24px var(--font-body); /* Default text and inputs. */
+  --text-body-sm: 400 14px/20px var(--font-body); /* Supporting text, chips. */
+  --text-label: 600 14px/20px var(--font-body); /* Buttons, field labels, tabs. */
+  --text-caption: 500 12px/16px var(--font-body); /* Timestamps and fine print. Never for anything essential on its own. */
+}
+.display {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.h1 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+.h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.stat {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}

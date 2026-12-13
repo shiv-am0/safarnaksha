@@ -1,0 +1,32 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Cover</title>
+<style>
+body{width:960px;height:288px;overflow:hidden;position:relative}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:40px;bottom:32px;max-width:440px}
+.t h1{margin:0;font-family:"Anek Latin",sans-serif;font-weight:750;font-size:76px;line-height:.95;color:var(--ink)}
+.t p{margin:12px 0 0;font-size:14px;color:var(--ink-muted)}
+.b{fill:var(--brand)}.a{fill:var(--accent)}.d1{fill:var(--day-1)}.d4{fill:var(--day-4)}.s{fill:var(--brand-soft)}.g{fill:var(--surface-page)}
+.w{fill:none;stroke-width:12;stroke-linecap:round}.wg{stroke:var(--surface-page)}.wa{stroke:var(--accent)}
+</style></head>
+<body>
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<!-- blocks: brand 240x288, accent 144x144, day-1 96x168, day-4 96x120, brand-soft 144x144
+     arrangement: interlocking woven grid from x=480 to the right edge
+     pattern: interwoven threads (rounded strokes) for "weaver", crossing over and under
+     scale: space-12/16 multiples, radius-xl 24, pill threads -->
+<rect class="b" x="480" y="0" width="240" height="288"/>
+<rect class="a" x="720" y="0" width="144" height="144" rx="24"/>
+<rect class="d1" x="864" y="0" width="96" height="168"/>
+<rect class="s" x="720" y="144" width="144" height="144" rx="24"/>
+<rect class="d4" x="864" y="168" width="96" height="120"/>
+<path class="w wg" d="M504 72 C552 24 600 120 648 72 S744 24 792 72"/>
+<path class="w wa" d="M504 144 C552 96 600 192 648 144 S744 96 792 144 S888 192 936 144"/>
+<path class="w wg" d="M504 216 C552 168 600 264 648 216 S744 168 792 216"/>
+<circle class="g" cx="792" cy="216" r="12"/><circle class="g" cx="792" cy="72" r="12"/>
+</svg>
+<div class="t"><h1>TripWeaver</h1><p>Calm, curious trip planning, from Ladakh to Lisbon.</p></div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!-- @dsCard group="Display" height=130 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Chip</title><style>body{padding:16px}.wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.col{display:flex;flex-direction:column;gap:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;align-items:start}.narrow{max-width:420px}.mid{max-width:520px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+var h=React.createElement,T=window.TripWeaver;
+function D(){var a=React.useState(true),b=React.useState(['Goa','Kochi']);return h('div',{className:'col'},
+ h('div',{className:'wrap'},h(T.Chip,null,'3 nights'),h(T.Chip,{tone:'brand',icon:'leaf'},'Matches your slow pace'),h(T.Chip,{tone:'accent',icon:'info'},'Monsoon season')),
+ h('div',{className:'wrap'},h(T.Chip,{selected:a[0],onToggle:a[1]},'Vegetarian friendly'),b[0].map(function(c){return h(T.Chip,{key:c,onRemove:function(){b[1](b[0].filter(function(x){return x!==c}))}},c)})));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(D));
+</script>
+</body>
+</html>

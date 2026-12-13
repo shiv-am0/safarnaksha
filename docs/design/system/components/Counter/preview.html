@@ -1,0 +1,13 @@
+<!-- @dsCard group="Inputs" height=200 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Counter</title><style>body{padding:16px}.wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.col{display:flex;flex-direction:column;gap:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;align-items:start}.narrow{max-width:420px}.mid{max-width:520px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+var h=React.createElement,T=window.TripWeaver;
+function D(){return h('div',{className:'col narrow'},h(T.Counter,{label:'Adults',itemName:'adult',hint:'12 years and up',min:1,max:9,defaultValue:2}),h(T.Counter,{label:'Children',itemName:'child',hint:'Under 12',min:0,max:6,defaultValue:0}));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(D));
+</script>
+</body>
+</html>

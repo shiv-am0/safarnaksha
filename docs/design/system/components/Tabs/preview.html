@@ -1,0 +1,14 @@
+<!-- @dsCard group="Navigation" height=140 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Tabs</title><style>body{padding:16px}.wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.col{display:flex;flex-direction:column;gap:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;align-items:start}.narrow{max-width:420px}.mid{max-width:520px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+var h=React.createElement,T=window.TripWeaver;
+function D(){function p(t){return h('p',null,t)}return h('div',{className:'narrow'},h(T.Tabs,{label:'Trip days',items:[
+ {id:'d1',day:1,label:'Kochi',content:p('Fort Kochi walk and an early dinner.')},{id:'d2',day:2,label:'Munnar',content:p('Drive up to the tea estates.')},{id:'d3',day:3,label:'Thekkady',content:p('Spice garden and the lake.')}]}));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(D));
+</script>
+</body>
+</html>

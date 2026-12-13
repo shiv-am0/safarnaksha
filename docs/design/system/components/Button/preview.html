@@ -1,0 +1,16 @@
+<!-- @dsCard group="Actions" height=130 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Button</title><style>body{padding:16px}.wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.col{display:flex;flex-direction:column;gap:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;align-items:start}.narrow{max-width:420px}.mid{max-width:520px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+var h=React.createElement,T=window.TripWeaver;
+function D(){var s=React.useState(false);return h('div',{className:'wrap'},
+ h(T.Button,null,'Build my trip'),h(T.Button,{variant:'secondary'},'Edit answers'),h(T.Button,{variant:'tertiary'},'Skip for now'),
+ h(T.Button,{variant:'delight',icon:'leaf'},'Surprise me'),h(T.Button,{loading:s[0],onClick:function(){s[1](true);setTimeout(function(){s[1](false)},1500)}},'Save plan'),
+ h(T.Button,{disabled:true},'Book'),h(T.Button,{size:'sm',variant:'secondary',icon:'plus'},'Add stop'));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(D));
+</script>
+</body>
+</html>

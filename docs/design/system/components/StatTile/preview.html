@@ -1,0 +1,13 @@
+<!-- @dsCard group="Display" height=160 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>StatTile</title><style>body{padding:16px}.wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.col{display:flex;flex-direction:column;gap:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;align-items:start}.narrow{max-width:420px}.mid{max-width:520px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+var h=React.createElement,T=window.TripWeaver;
+function D(){return h('div',{className:'grid'},h(T.StatTile,{label:'Trip length',icon:'pin',value:'7 days',hint:'Kochi to Varkala'}),h(T.StatTile,{label:'Estimated total',value:'₹1,24,500',hint:'₹8,500 under budget',tone:'success'}),h(T.StatTile,{label:'Longest drive',value:'4 h 30 m',hint:'Day 2, hill road',tone:'warning'}));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(D));
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+# Decision log (lightweight ADRs)
+
+Format for each entry: **Context → Decision → Consequences → Revisit when.**
+Status values: `accepted`, `proposed`, `superseded by D-xxx`.
+Add new entries at the bottom. Never delete old entries; supersede them instead.
+
+---
+
+## D-001: Tech stack · `accepted` · 2026-12-11
+- **Context:** The solo founder knows Python, FastAPI, PostgreSQL and Next.js/React/TypeScript. Speed of learning and shipping matters more than novelty.
+- **Decision:** FastAPI + Pydantic v2 + SQLAlchemy 2 + PostgreSQL on the backend; Next.js App Router + TypeScript + Tailwind + shadcn/ui on the frontend.
+- **Consequences:** Two languages and two deploy targets, but each is the strongest choice for its side (Python for AI work, React for rich UI).
+- **Revisit when:** never for MVP.
+
+## D-002: Fixed pipeline of LLM steps, not an autonomous agent framework · `superseded by D-009` · 2026-12-11
+- **Context:** The plan must be grounded, validated and fast. An open-ended agent loop (or a framework like LangGraph) adds unpredictability, latency and debugging cost. A single giant prompt is hard to test and hallucinates more.
+- **Decision:** Seven explicit steps (PRD §6). LLM steps are typed functions with structured outputs; validation is deterministic code.
+- **Consequences:** Easy to unit-test with fixtures, easy to measure per step. Less "magic" flexibility.
+- **Revisit when:** You need dynamic tool use the pipeline can't express (e.g. live booking negotiation). Then evaluate an agent loop for that one feature, and learn LangGraph there.
+
+## D-003: Google Places API (New) for grounding · `proposed` · 2026-12-11
+- **Context:** The top product risk is hallucinated places and hotels. We need real IDs, coordinates, hours and photos.
+- **Decision (proposed):** Places Text Search + Details + Photos with strict field masks, plus a Postgres cache.
+- **Consequences:** Pay-as-you-go cost beyond the free monthly usage; caching and display terms must be respected.
+- **To resolve in Phase 0:** current pricing per SKU, caching limits, and whether a Google map is required for display. Compare with at least one alternative (e.g. Foursquare or OSM-based options).
+
+## D-004: No live hotel or flight booking in MVP · `accepted` · 2026-12-11
+- **Context:** Amadeus closed its self-service APIs in July 2026; Booking.com's Demand API requires a managed affiliate contract. Bookings add payments, refunds and support load.
+- **Decision:** Show grounded hotels with estimated price bands and outbound search links.
+- **Consequences:** No booking revenue at MVP. Prices are clearly labelled as estimates.
+- **Revisit when:** You have users and a monetisation plan. Evaluate self-serve hotel APIs (e.g. LiteAPI) and affiliate programmes for v2.
+
+## D-005: Plans stored as versioned JSONB documents · `accepted` · 2026-12-11
+- **Context:** The plan is a deep nested document that is always read and written as a whole and needs undo/diff.
+- **Decision:** `plans.plan` JSONB, append-only versions, one `current` per trip (partial unique index). Validated by Pydantic on every write.
+- **Consequences:** Simple reads, easy diff and revert. Cross-trip analytics on blocks need JSONB queries (acceptable).
+- **Revisit when:** You need relational queries across many plans' blocks at scale.
+
+## D-006: Background jobs = asyncio task + `generation_jobs` table, progress via SSE · `accepted` · 2026-12-11
+- **Context:** Generation takes 30–90 s. The user must see progress and survive a page refresh.
+- **Decision:** Run the pipeline as an in-process async task, persist step progress in Postgres, stream it with Server-Sent Events, and offer a polling fallback.
+- **Consequences:** A server restart kills in-flight jobs (they are marked failed and the user can retry). Single-instance friendly.
+- **Revisit when:** You run multiple backend instances or need guaranteed retries. Then move to arq or Celery + Redis.
+
+## D-007: Anonymous-first trips with a trip token · `proposed` · 2026-12-11
+- **Context:** Sign-up walls hurt questionnaire completion.
+- **Decision (proposed):** Creating a trip returns an `anon_token` (stored hashed) used for writes; a separate read-only `share_token` is used for sharing. Accounts come in v1, and anonymous trips can be claimed on sign-up.
+- **Revisit when:** The owner decides accounts are needed at MVP (PRD §18 Q4).
+
+## D-008: TypeScript types generated from OpenAPI · `accepted` · 2026-12-11
+- **Context:** The plan schema is large and will change often; hand-maintained TS types will drift from the backend.
+- **Decision:** Pydantic is the source of truth → FastAPI OpenAPI → `openapi-typescript` → `frontend/src/lib/api/types.ts`. CI fails if the generated types are stale.
+- **Revisit when:** never for MVP.
+
+## D-009: "LLM proposes, solver disposes" planning engine · `accepted` · 2026-12-11
+- **Context:** R&D (RND-REPORT §3) shows pure LLM agents fail multi-constraint travel planning (0.6% on TravelPlanner), while LLM + solver/critic designs do far better (97% on TravelPlanner; 10× better on ChinaTravel's human queries). ITINERA shows spatial optimisation + LLM gives coherent city itineraries.
+- **Decision:** Pipeline P0–P8 (PRD §6). LLMs do strategy, candidate scoring and text. Google OR-Tools schedules each day (orienteering with time windows). Deterministic critics plus a repair loop. LLMs may only choose retrieved place_ids.
+- **Consequences:** Correct-by-construction schedules, cheaper LLM usage, partial re-solves for edits. Adds a solver module to learn and test. Plan quality now depends on good candidate scoring and travel-time data.
+- **Revisit when:** Solver latency or plan variety becomes a problem (e.g. too "optimal" and samey). Then add diversity terms or LLM post-selection among the top-k solutions.
+
+## D-010: Pydantic AI as the LLM layer; no agent framework for orchestration · `accepted` · 2026-12-11
+- **Context:** Options evaluated: LangGraph 1.0, Pydantic AI, Pi, Claude Agent SDK, OpenAI Agents SDK, Google ADK, CrewAI, raw SDK (RND-REPORT §5). Generation is a fixed pipeline; only the edit assistant is agent-like.
+- **Decision:** Pydantic AI agents with typed outputs for every LLM call; plain async Python for orchestration. Pi (a TypeScript coding-agent harness) and the Claude Agent SDK (a coding/file-oriented harness) don't fit a Python product backend. LangGraph adds graph and checkpoint concepts we don't need for a linear pipeline.
+- **Consequences:** Small surface area, typed I/O, model-agnostic, test models for offline tests, upgrade path to DBOS/Temporal durability and the AG-UI protocol. Less job-market signal than LangGraph, which is addressed by D-015's spike.
+- **Revisit when:** The edit assistant needs multi-turn branching with approvals and many tools; or we need multi-day durable workflows.
+
+## D-011: Edits are typed constraint operations (EditOp), not section rewrites · `accepted` · 2026-12-11
+- **Context:** Rewriting JSON sections with an LLM risks breaking constraints and locked items, and costs more.
+- **Decision:** The LLM translates an instruction into `EditOp[]` (PRD §9.2). Ops change the constraint set → partial re-solve → re-compose changed days. Quick actions map directly to ops.
+- **Consequences:** Reliable, testable edits (an eval set of instruction → expected ops). Some free-form requests need a `clarify` op or `rewrite_text`.
+- **Revisit when:** Users frequently ask for things that no op can express. Then add new op types based on `plan_edits` logs.
+
+## D-012: Data ownership: store place_id, enrich with our own POI tags · `accepted` · 2026-12-11
+- **Context:** Google's terms allow caching place IDs but restrict caching other content. Mountain and offbeat planning needs data Google doesn't provide (altitude, permits, road notes, stroller-friendliness).
+- **Decision:** Keep place_id permanently, other Places data on short TTLs per the terms. Build a `poi_enrichment` table of our own tags (LLM-drafted, human-approved).
+- **Consequences:** A growing proprietary dataset (the moat); manual curation effort.
+- **Revisit when:** We sign a content partnership or license a POI dataset.
+
+## D-013: SSE events shaped like the AG-UI protocol; progressive rendering · `accepted` · 2026-12-11
+- **Context:** AG-UI is an open protocol for agent→UI streaming (state snapshots, JSON-Patch deltas, step events) supported by Pydantic AI, LangGraph and others. CopilotKit adds a frontend dependency we don't need yet.
+- **Decision:** Our own SSE endpoint emits AG-UI-shaped events (`STEP_*`, `STATE_SNAPSHOT`, `STATE_DELTA`, `RUN_*`). No CopilotKit in MVP.
+- **Consequences:** Progressive dashboard rendering; easy migration to AG-UI tooling later.
+- **Revisit when:** We add a chat-style co-pilot panel. Then evaluate CopilotKit + AG-UI.
+
+## D-014: Launch wedge: offbeat & mountain India + classic family trips · `proposed` · 2026-12-11
+- **Context:** Google, Mindtrip, Layla and MakeMyTrip compete on conversation and booking. Our advantage (solver + deep questionnaire) matters most for hard-constraint trips.
+- **Decision (proposed):** Focus evals, POI enrichment, questionnaire defaults and marketing on Himalayan, offbeat and road-trip travel in India, plus 3–4 mainstream family destinations.
+- **Revisit when:** The owner decides (PRD §18 Q6), or tester data shows demand elsewhere.
+
+## D-015: Time-boxed LangGraph spike on the edit assistant · `accepted` · 2026-12-11
+- **Context:** The owner wants LangGraph experience for AI-engineering roles; the edit flow (interpret → propose → human accept/discard) maps to LangGraph's interrupt pattern.
+- **Decision:** In Phase 6, spend at most 2 days re-implementing only the edit assistant in LangGraph on a branch. Compare lines of code, test effort, latency and failure handling against the Pydantic AI version. Record the result.
+- **Consequences:** Real comparative experience; at most 2 days of cost; production code changes only if the spike clearly wins.
+
+## D-016: Claude Design component bundle is a reference, not a dependency · `accepted` · 2026-12-13
+- **Context:** The Claude Design export (`docs/design/system/`) includes `components/bundle.js`, `bundle.css` and `index.d.ts`. The bundle is plain JS that expects React 18 as a global `window.React`; `bundle.css` contains global resets (`*`, `body`, `button`, `p, h2, h3, ul`); `index.d.ts` uses `any`. Our frontend is Next.js (React 19, ES module imports), Tailwind + shadcn/ui and strict TypeScript (D-001).
+- **Decision:** Do not import `bundle.js`, `bundle.css` or `index.d.ts` into the app. Rebuild each component as typed React + Tailwind, on shadcn/ui primitives where one fits, following the component specs, previews and prop types as reference. Tokens are used: generated from `tokens.json` into CSS variables, Tailwind/shadcn mappings and a `tokens.ts` for charts and maps (see `docs/design/README.md`, "Adapter notes").
+- **Consequences:** 13 components to rebuild by hand, but they match our stack, types and tests, and no global CSS leaks into shadcn. Visual drift from the design is possible, so compare against the previews and screenshots during UI review.
+- **Revisit when:** Claude Design can export ES-module, typed React components that work with React 19 and Tailwind.

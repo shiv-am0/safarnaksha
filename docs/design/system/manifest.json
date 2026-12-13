@@ -1,0 +1,104 @@
+{
+  "manifestVersion": 3,
+  "name": "TripWeaver",
+  "namespace": "TripWeaver",
+  "files": [
+    "components/BudgetGauge/README.md",
+    "components/Button/README.md",
+    "components/Chip/README.md",
+    "components/ChoiceGroup/README.md",
+    "components/Counter/README.md",
+    "components/Drawer/README.md",
+    "components/ProgressBar/README.md",
+    "components/Skeleton/README.md",
+    "components/Slider/README.md",
+    "components/StatTile/README.md",
+    "components/Tabs/README.md",
+    "components/TimelineBlock/README.md",
+    "components/Toast/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "tokens.css"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18",
+      "global": "React"
+    },
+    {
+      "name": "react-dom",
+      "version": "18",
+      "global": "ReactDOM"
+    }
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Buttons start an action; labels are verbs that say what happens (\"Lock this stop\", not \"OK\")."
+    },
+    {
+      "name": "ChoiceGroup",
+      "group": "Inputs",
+      "summary": "Choice cards ask one questionnaire question with tappable, illustrated answers."
+    },
+    {
+      "name": "Counter",
+      "group": "Inputs",
+      "summary": "Counters set small whole numbers such as travellers, rooms or nights."
+    },
+    {
+      "name": "Slider",
+      "group": "Inputs",
+      "summary": "Sliders pick a value where roughly right is good enough, such as budget or daily pace."
+    },
+    {
+      "name": "Chip",
+      "group": "Display",
+      "summary": "Chips are short labels, optional filters, or removable selections."
+    },
+    {
+      "name": "ProgressBar",
+      "group": "Feedback",
+      "summary": "Progress bars show how far through a known number of steps someone is."
+    },
+    {
+      "name": "Tabs",
+      "group": "Navigation",
+      "summary": "Tabs switch between views of the same trip, usually its days."
+    },
+    {
+      "name": "TimelineBlock",
+      "group": "Trip",
+      "summary": "The timeline block is one stop in a day: when, what, what it costs and why it was chosen."
+    },
+    {
+      "name": "StatTile",
+      "group": "Display",
+      "summary": "Stat tiles show one headline number with a short label."
+    },
+    {
+      "name": "BudgetGauge",
+      "group": "Trip",
+      "summary": "The budget gauge compares the planned cost with the traveller's budget."
+    },
+    {
+      "name": "Toast",
+      "group": "Feedback",
+      "summary": "Toasts confirm what just happened or report a problem without blocking the page."
+    },
+    {
+      "name": "Drawer",
+      "group": "Overlay",
+      "summary": "The drawer holds a focused side task while the trip stays in view behind it."
+    },
+    {
+      "name": "Skeleton",
+      "group": "Feedback",
+      "summary": "Skeletons hold the shape of content while it loads."
+    }
+  ],
+  "assetGroups": []
+}

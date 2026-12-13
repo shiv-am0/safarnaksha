@@ -1,0 +1,15 @@
+<!-- @dsCard group="Overlay" height=390 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Drawer</title><style>body{padding:16px}.wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.col{display:flex;flex-direction:column;gap:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;align-items:start}.narrow{max-width:420px}.mid{max-width:520px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+var h=React.createElement,T=window.TripWeaver;
+function D(){var s=React.useState(false);function body(){return h('div',{className:'col'},h('p',null,'Keep what you love; we will rework the rest.'),h(T.Counter,{label:'Stops per day',itemName:'stop',min:1,max:6,defaultValue:3}))}
+ function foot(){return [h(T.Button,{key:'c',variant:'tertiary',onClick:function(){s[1](false)}},'Cancel'),h(T.Button,{key:'o',onClick:function(){s[1](false)}},'Replan day')]}
+ return h('div',{className:'col'},h('div',null,h(T.Button,{variant:'secondary',onClick:function(){s[1](true)}},'Open as overlay')),h(T.Drawer,{inline:true,title:'Adjust day 3',footer:foot()},body()),h(T.Drawer,{open:s[0],title:'Adjust day 3 ',footer:foot(),onClose:function(){s[1](false)}},body()));}
+ReactDOM.createRoot(document.getElementById('root')).render(h(D));
+</script>
+</body>
+</html>
