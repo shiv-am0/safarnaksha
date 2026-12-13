@@ -1,0 +1,98 @@
+# CI: lint, type checks and tests for backend and frontend on every push and pull request.
+# Third-party actions are pinned to commit SHAs (tags can be moved; SHAs can't).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: tripweaver
+          POSTGRES_PASSWORD: ci-only-password # throwaway CI container, not a secret
+          POSTGRES_DB: tripweaver_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U tripweaver -d tripweaver_test"
+          --health-interval 2s --health-timeout 3s --health-retries 15
+    env:
+      DATABASE_URL: postgresql+asyncpg://tripweaver:ci-only-password@localhost:5432/tripweaver_test
+      TEST_DATABASE_URL: postgresql+asyncpg://tripweaver:ci-only-password@localhost:5432/tripweaver_test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: Install dependencies
+        run: uv sync --frozen
+      - name: Lint and format check
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Type check
+        run: uv run mypy app scripts tests
+      - name: Migrations apply
+        run: uv run alembic upgrade head
+      - name: Tests
+        run: uv run pytest -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12.29.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      # uv is needed to export the backend's OpenAPI schema for the gen:api freshness check.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Format, lint and type check
+        run: pnpm format:check && pnpm lint && pnpm typecheck
+      - name: Unit tests
+        run: pnpm test
+      - name: Generated files are up to date (tokens, API types)
+        run: |
+          pnpm gen:tokens
+          pnpm gen:api
+          git diff --exit-code -- src/styles/tokens.generated.css src/lib/tokens.generated.ts src/lib/api/types.ts \
+            || { echo "::error::Generated files are stale. Run 'pnpm gen:tokens' and 'pnpm gen:api' and commit."; exit 1; }
+      - name: Install Playwright browser
+        run: pnpm exec playwright install --with-deps chromium
+      - name: End-to-end tests
+        run: pnpm e2e
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Upload Playwright results on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-results
+          path: frontend/test-results
+          retention-days: 7
