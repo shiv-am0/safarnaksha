@@ -19,6 +19,8 @@ pnpm install
 pnpm dev                                   # http://localhost:3000
 ```
 
+If port 8000 or 5432 is taken on your machine, set `BACKEND_PORT` / `POSTGRES_PORT` in `.env` (and use that port in the URLs above).
+
 Backend and frontend commands are listed in `CLAUDE.md` under "Commands".
 
 ## Repository layout

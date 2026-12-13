@@ -1,4 +1,4 @@
-# Local development: Postgres (+ the backend, added in the next step).
+# Local development: Postgres + the backend API (frontend runs with `pnpm dev`).
 # Usage: cp .env.example .env && docker compose up -d
 name: tripweaver
 
@@ -20,6 +20,26 @@ services:
       interval: 2s
       timeout: 3s
       retries: 15
+
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      # Inside the compose network the database host is "db", not localhost.
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    volumes:
+      # Your code, mounted live: edits reload the server without rebuilding the image.
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
 volumes:
   pgdata:
