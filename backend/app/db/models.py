@@ -1,0 +1,108 @@
+"""Database tables, as SQLAlchemy 2 typed models (PRD §13).
+
+Phase 2 defines only `trips` and `trip_inputs` (D-017); later phases add their own tables.
+
+How to read a column line:
+    name: Mapped[python_type] = mapped_column(options...)
+`Mapped[...]` tells both SQLAlchemy and mypy the Python type. `X | None` means the column
+is nullable; anything else is NOT NULL.
+"""
+
+import uuid
+from datetime import datetime
+from enum import StrEnum
+from typing import Any
+
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, UniqueConstraint, func
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.db.base import Base
+
+
+class TripStatus(StrEnum):
+    """Lifecycle of a trip. Assumption: the PRD doesn't list statuses; Phase 3 may refine."""
+
+    DRAFT = "draft"  # questionnaire in progress
+    GENERATING = "generating"  # a plan is being generated
+    READY = "ready"  # a current plan exists
+    FAILED = "failed"  # the last generation failed
+
+
+# Used in the CHECK constraint below, so the database rejects any other value.
+_STATUS_VALUES = ", ".join(f"'{status.value}'" for status in TripStatus)
+
+
+class Trip(Base):
+    # The table name in Postgres.
+    __tablename__ = "trips"
+
+    # Primary key. A UUID is random, so trip IDs in URLs can't be guessed or counted
+    # (unlike 1, 2, 3...). `default=uuid.uuid4` makes Python create it on insert.
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+
+    # Anonymous-first access (D-007): the client gets a secret token once; we store only
+    # its hash (like a password), so a database leak doesn't hand out write access.
+    # unique=True also creates an index, so looking a trip up by token is fast.
+    anon_token_hash: Mapped[str] = mapped_column(String(128), unique=True)
+
+    # Read-only sharing token for the share link. Not secret-for-writes, so stored as is.
+    share_token: Mapped[str] = mapped_column(String(64), unique=True)
+
+    # Stored as plain text plus a CHECK constraint rather than a Postgres ENUM type:
+    # adding a value later is a one-line migration instead of an ALTER TYPE dance.
+    # server_default means the database fills it in if the insert doesn't.
+    status: Mapped[str] = mapped_column(String(16), server_default=TripStatus.DRAFT.value)
+
+    # timezone=True stores an absolute instant (TIMESTAMPTZ). func.now() runs in the database,
+    # so every row uses the database clock, not each server's clock.
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    # onupdate: SQLAlchemy sets it again whenever the row is updated through the ORM.
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+    # Not a column: a Python-side link to this trip's answer versions, oldest first.
+    # passive_deletes=True lets the database's ON DELETE CASCADE remove them, instead of
+    # SQLAlchemy loading every child row just to delete it.
+    inputs: Mapped[list["TripInput"]] = relationship(
+        back_populates="trip",
+        order_by="TripInput.version",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+
+    __table_args__ = (CheckConstraint(f"status IN ({_STATUS_VALUES})", name="status_valid"),)
+
+
+class TripInput(Base):
+    """One version of the questionnaire answers for a trip (versioned, never edited in place)."""
+
+    __tablename__ = "trip_inputs"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+
+    # Foreign key: must point at an existing trip. ondelete="CASCADE" tells Postgres to delete
+    # these rows when their trip is deleted. No separate index needed: the unique constraint
+    # on (trip_id, version) below already indexes trip_id first, which "all inputs of trip X" uses.
+    trip_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("trips.id", ondelete="CASCADE"))
+
+    # 1, 2, 3... per trip. Saving changed answers adds version N+1 (PUT /trips/{id}/inputs).
+    version: Mapped[int]
+
+    # JSONB: binary JSON that Postgres can index and query. The shape is validated by
+    # Pydantic models (Phase 3), not by the database.
+    raw_answers: Mapped[dict[str, Any]] = mapped_column(JSONB)
+
+    # Derived summary of the answers (PRD §5.4). Nullable: computed after the answers are saved.
+    trip_brief: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    trip: Mapped[Trip] = relationship(back_populates="inputs")
+
+    __table_args__ = (
+        # A trip can't have two "version 2"s.
+        UniqueConstraint("trip_id", "version"),
+        CheckConstraint("version >= 1", name="version_positive"),
+    )
