@@ -97,3 +97,15 @@ Add new entries at the bottom. Never delete old entries; supersede them instead.
 - **Decision:** Do not import `bundle.js`, `bundle.css` or `index.d.ts` into the app. Rebuild each component as typed React + Tailwind, on shadcn/ui primitives where one fits, following the component specs, previews and prop types as reference. Tokens are used: generated from `tokens.json` into CSS variables, Tailwind/shadcn mappings and a `tokens.ts` for charts and maps (see `docs/design/README.md`, "Adapter notes").
 - **Consequences:** 13 components to rebuild by hand, but they match our stack, types and tests, and no global CSS leaks into shadcn. Visual drift from the design is possible, so compare against the previews and screenshots during UI review.
 - **Revisit when:** Claude Design can export ES-module, typed React components that work with React 19 and Tailwind.
+
+## D-017: Each phase adds its own database tables · `accepted` · 2026-12-14
+- **Context:** BUILD_PLAN's Phase 2 prompt asks for all PRD §13 tables up front. Most of them (plans, jobs, llm_calls, caches) belong to features designed in later phases, so their columns would be guesses.
+- **Decision:** Phase 2's first migration creates only `trips` and `trip_inputs`. Every later phase adds its tables in its own Alembic migration, designed when the feature is built. A test (`tests/integration/test_migrations.py`) fails if models and migrations drift apart.
+- **Consequences:** More, smaller migrations; no unused columns to fix later. The owner practises migrations several times.
+- **Revisit when:** never for MVP.
+
+## D-018: shadcn/ui components built on Base UI · `proposed` · 2026-12-14
+- **Context:** The shadcn CLI (v4) asks which primitive library its components use: Base UI (its current default), Radix (the long-time default), React Aria or ui-sdk. Phase 2 initialised with the default.
+- **Decision (proposed):** Base UI. It is shadcn's current default, so new components and examples target it, and it is actively maintained. Radix has the most tutorials and Q&A online.
+- **Consequences:** Only the Button uses it so far; switching means re-running `shadcn init` with `--base radix` and re-adding components, which is cheap until Phase 3 adds more.
+- **Revisit when:** The owner prefers Radix's larger body of examples, or a component we need is missing from Base UI.

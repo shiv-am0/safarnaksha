@@ -25,26 +25,32 @@ The owner is learning while building. For every non-trivial change:
 
 ## Commands
 ```bash
-# Everything (DB + backend)
-docker compose up -d
+# Everything (DB + backend). First time: cp .env.example .env
+docker compose up -d                   # backend on BACKEND_PORT (default 8000), runs migrations
+docker compose up -d db                # just Postgres (for local backend runs and DB tests)
 
-# Backend (from /backend)
+# Backend (from /backend). uv installs Python 3.12 itself.
 uv sync
 uv run alembic upgrade head
-uv run uvicorn app.main:app --reload
-uv run ruff check . && uv run ruff format --check . && uv run mypy app
-uv run pytest -q                       # unit + integration (no live LLM)
+uv run alembic revision --autogenerate -m "<change>"   # then review the file before committing
+uv run uvicorn app.main:create_app --factory --reload
+uv run ruff check . && uv run ruff format --check . && uv run mypy app scripts tests
+uv run pytest -q                       # unit + integration (no live LLM); DB tests need `docker compose up -d db`
+uv run pytest -q -m "not db"           # skip tests that need Postgres
 uv run pytest tests/unit/solver -q     # solver only (fast, pure)
 uv run pytest tests/evals -m evals     # LIVE LLM evals; costs money; only when asked
 
 # Frontend (from /frontend)
 pnpm install
 pnpm dev
-pnpm lint && pnpm typecheck
+pnpm format:check && pnpm lint && pnpm typecheck
 pnpm test                               # Vitest
-pnpm e2e                                # Playwright (uses fake LLM backend)
-pnpm gen:api                            # regenerate TS types from backend OpenAPI
+pnpm exec playwright install chromium   # once, before the first e2e run
+pnpm e2e                                # Playwright, against a production build on port 3100
+pnpm gen:api                            # regenerate TS types from backend OpenAPI (no server needed)
+pnpm gen:tokens                         # regenerate design tokens from docs/design/system/tokens.json
 ```
+Generated files (`src/lib/api/types.ts`, `src/styles/tokens.generated.css`, `src/lib/tokens.generated.ts`) are never edited by hand; CI fails if they are stale.
 If a command here is wrong or missing, fix this file in the same change.
 
 ## Architecture rules (do not break)

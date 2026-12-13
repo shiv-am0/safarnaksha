@@ -29,7 +29,8 @@ Phase 1 Design ───┼─► Phase 2 Foundations ─► Phase 3 Questionnai
 |---|---|
 | 0 Research | **Partly done.** RND-REPORT done. Not done: R2 (providers), R3 (cost), 12 VERIFY items, D-003/D-007/D-014 still `proposed`, golden briefs, POI tags, accounts and spend limits. |
 | 1 Design | **Partly done.** D1 design system imported and committed (`c83f51a`). Not done: D2 screens, D3 prototype, 5-person test. |
-| 2–7 | Not started |
+| 2 Foundations | **Built on branch `feat/phase-2-foundations` (2026-12-14), not merged yet.** Backend skeleton, DB + first migration, Docker Compose, frontend with design tokens, `gen:api`, CI config, `.claude/` config. Waiting on: first real CI run on GitHub (no remote yet). |
+| 3–7 | Not started |
 
 **My recommended changes to the build plan's order** (*Opinion*):
 1. **Don't let Phase 0 block Phase 2.** Phase 2 (project skeleton, database, CI) uses no paid provider. Provider choices (Places, map, routing, tracing) are needed first in **Phase 4b** (Places, routing, tracing) and **Phase 5** (map). Finish R2/R3 while Phase 2 is underway.
