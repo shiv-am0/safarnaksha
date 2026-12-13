@@ -1,69 +1,134 @@
-import Image from "next/image";
+import { Button } from "@/components/ui/button";
 
-export default function Home() {
+// TEMPORARY design check (Phase 2): proves tokens, fonts, dark mode and the shadcn mapping
+// are wired correctly. Replaced by the landing page in Phase 3.
+
+const SURFACES = [
+  "surface-page",
+  "surface-card",
+  "surface-sunken",
+  "surface-raised",
+] as const;
+const FILLS = ["brand", "brand-soft", "accent", "accent-soft"] as const;
+const STATUSES = [
+  { name: "success", label: "On budget" },
+  { name: "warning", label: "Near limit" },
+  { name: "danger", label: "Over budget" },
+] as const;
+const DAYS = [1, 2, 3, 4, 5, 6, 7] as const;
+const TYPE_STYLES = [
+  { className: "type-display", sample: "Seven slow days in Kerala" },
+  { className: "type-h1", sample: "Your Ladakh plan" },
+  { className: "type-h2", sample: "Day 3 · Munnar" },
+  { className: "type-h3", sample: "Tea estate walk" },
+  { className: "type-stat", sample: "₹1,24,500" },
+  {
+    className: "type-body-lg",
+    sample: "What does a good morning look like on holiday?",
+  },
+  {
+    className: "type-body",
+    sample: "We kept day 2 light so you can adjust to the altitude.",
+  },
+  { className: "type-label", sample: "Lock this stop" },
+  { className: "type-caption", sample: "Price checked 2 Dec 2026" },
+] as const;
+
+function Swatch({ token }: { token: string }) {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <li className="flex items-center gap-2">
+      <span
+        data-token={token}
+        className="size-8 rounded-sm border border-line"
+        style={{ backgroundColor: `var(--${token})` }}
+      />
+      <code className="type-caption text-ink-muted">{token}</code>
+    </li>
+  );
+}
+
+function ThemePanel({ theme }: { theme: "light" | "dark" }) {
+  return (
+    <section
+      data-theme={theme}
+      aria-label={`${theme} theme`}
+      className="flex flex-col gap-6 rounded-xl bg-surface-page p-4 text-ink sm:p-6"
+    >
+      <h2 className="type-h2">{theme === "light" ? "Light" : "Dark"}</h2>
+
+      <div className="flex flex-col gap-1">
+        {TYPE_STYLES.map((style) => (
+          <p key={style.className} className={style.className}>
+            {style.sample}
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        ))}
+      </div>
+
+      <ul className="grid grid-cols-2 gap-2">
+        {[...SURFACES, ...FILLS].map((token) => (
+          <Swatch key={token} token={token} />
+        ))}
+      </ul>
+
+      <ul className="flex flex-wrap gap-2" aria-label="Day colours">
+        {DAYS.map((day) => (
+          <li
+            key={day}
+            data-day={day}
+            className="flex size-9 items-center justify-center rounded-pill ring-2 ring-surface-card type-label"
+            style={{
+              backgroundColor: `var(--day-${day})`,
+              color: `var(--on-day-${day})`,
+            }}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            {day}
+          </li>
+        ))}
+      </ul>
+
+      <ul className="flex flex-wrap gap-2">
+        {STATUSES.map((status) => (
+          <li
+            key={status.name}
+            className="rounded-pill px-3 py-1 type-label"
+            style={{
+              backgroundColor: `var(--${status.name}-soft)`,
+              color: `var(--${status.name})`,
+            }}
           >
-            Documentation
-          </a>
+            {status.label}
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex flex-col gap-3 rounded-lg bg-surface-card p-4 shadow-1">
+        <p className="type-h3">Tea estate walk</p>
+        <p className="type-body-sm text-ink-muted">
+          About 45 minutes by cab · Estimate
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Button>Build my trip</Button>
+          <Button variant="secondary">Edit answers</Button>
+          <Button variant="outline">Skip for now</Button>
         </div>
-      </main>
-    </div>
+      </div>
+    </section>
+  );
+}
+
+export default function DesignCheckPage() {
+  return (
+    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8">
+      <header>
+        <h1 className="type-display">TripWeaver</h1>
+        <p className="type-body text-ink-muted">
+          Design token check (temporary page).
+        </p>
+      </header>
+      <div className="grid gap-6 md:grid-cols-2">
+        <ThemePanel theme="light" />
+        <ThemePanel theme="dark" />
+      </div>
+    </main>
   );
 }
