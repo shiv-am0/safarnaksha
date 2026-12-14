@@ -21,6 +21,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/places/autocomplete": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Autocomplete */
+    get: operations["autocomplete_api_v1_places_autocomplete_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/ready": {
     parameters: {
       query?: never;
@@ -38,10 +55,480 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/trips": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Create Trip */
+    post: operations["create_trip_api_v1_trips_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/trips/{trip_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Trip */
+    get: operations["get_trip_api_v1_trips__trip_id__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/trips/{trip_id}/inputs": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Save Inputs */
+    put: operations["save_inputs_api_v1_trips__trip_id__inputs_put"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    /** Accessibility */
+    Accessibility: {
+      /** Needs */
+      needs?: ("wheelchair" | "limited_walking" | "stroller" | "other")[];
+      /** Other Text */
+      other_text?: string | null;
+    };
+    /** AimAnswer */
+    AimAnswer: {
+      /** Other Text */
+      other_text?: string | null;
+      /**
+       * Value
+       * @enum {string}
+       */
+      value:
+        | "honeymoon"
+        | "celebration"
+        | "recharge"
+        | "adventure"
+        | "culture"
+        | "food"
+        | "spiritual"
+        | "photography"
+        | "workation"
+        | "reunion"
+        | "other";
+    };
+    /**
+     * Answers
+     * @description One optional field per question. Field name = question ID.
+     */
+    Answers: {
+      accessibility?: components["schemas"]["Accessibility"] | null;
+      /** Activities */
+      activities?:
+        | (
+            | "trekking"
+            | "water_sports"
+            | "museums"
+            | "markets"
+            | "cafes"
+            | "nightlife"
+            | "spa"
+            | "wildlife"
+            | "photography"
+            | "workshops"
+            | "religious_sites"
+            | "shopping"
+            | "scenic_drives"
+            | "food_walks"
+          )[]
+        | null;
+      aim?: components["schemas"]["AimAnswer"] | null;
+      /** Allergies */
+      allergies?: string | null;
+      /** Altitude Comfort */
+      altitude_comfort?: ("comfortable" | "unsure" | "avoid") | null;
+      /** Amenities */
+      amenities?:
+        | (
+            | "pool"
+            | "kitchen"
+            | "workspace"
+            | "parking"
+            | "pet_friendly"
+            | "view"
+            | "breakfast"
+          )[]
+        | null;
+      /** Anything Else */
+      anything_else?: string | null;
+      budget?: components["schemas"]["Budget"] | null;
+      /** Budget Covers */
+      budget_covers?:
+        | (
+            | "travel_to_destination"
+            | "local_transport"
+            | "stays"
+            | "food"
+            | "activities"
+            | "shopping"
+          )[]
+        | null;
+      /** Budget Flexibility */
+      budget_flexibility?: ("strict" | "plus_10" | "plus_25") | null;
+      /** Comfort Level */
+      comfort_level?: ("budget" | "mid" | "premium" | "luxury") | null;
+      /** Crowd Tolerance */
+      crowd_tolerance?: ("avoid" | "dont_mind") | null;
+      /** Dates */
+      dates?:
+        | (
+            | components["schemas"]["ExactDates"]
+            | components["schemas"]["FlexibleDates"]
+          )
+        | null;
+      day_rhythm?: components["schemas"]["DayRhythm"] | null;
+      /** Destination */
+      destination?:
+        | (
+            | components["schemas"]["SinglePlace"]
+            | components["schemas"]["Shortlist"]
+            | components["schemas"]["SuggestForMe"]
+          )
+        | null;
+      /** Diet */
+      diet?:
+        | (
+            | "veg"
+            | "vegan"
+            | "jain"
+            | "eggetarian"
+            | "non_veg"
+            | "halal"
+            | "kosher"
+            | "no_preference"
+          )
+        | null;
+      driving_comfort?: components["schemas"]["DrivingComfort"] | null;
+      /** Fitness */
+      fitness?: ("low" | "moderate" | "high") | null;
+      /** Food Adventure */
+      food_adventure?: ("familiar" | "some_local" | "street_food") | null;
+      /** Getting Around */
+      getting_around?:
+        | ("public_transport" | "cabs" | "self_drive" | "scooter" | "walking")[]
+        | null;
+      /** Getting There */
+      getting_there?:
+        ("flight" | "train" | "bus" | "self_drive" | "no_preference") | null;
+      /** Group Type */
+      group_type?:
+        | ("solo" | "couple" | "family" | "friends" | "colleagues" | "mixed")
+        | null;
+      /** Max Travel Time */
+      max_travel_time?: ("1h" | "2h" | "4h" | "no_limit") | null;
+      /** Mood */
+      mood?:
+        | (
+            | "calm"
+            | "romantic"
+            | "thrilling"
+            | "social"
+            | "reflective"
+            | "luxurious"
+            | "rustic"
+            | "playful"
+          )[]
+        | null;
+      must_do_avoid?: components["schemas"]["MustDoAvoid"] | null;
+      /** Nationality */
+      nationality?: string | null;
+      /** Pace */
+      pace?: ("relaxed" | "balanced" | "packed") | null;
+      /** Special Occasions */
+      special_occasions?: components["schemas"]["SpecialOccasion"][] | null;
+      /** Spend Priority */
+      spend_priority?:
+        ("stay" | "experiences" | "food" | "transit_comfort")[] | null;
+      starting_city?: components["schemas"]["PlaceRef"] | null;
+      /** Stay Changes */
+      stay_changes?: ("one_base" | "ok_to_move" | "love_variety") | null;
+      /** Stay Location */
+      stay_location?:
+        ("central" | "quiet" | "near_nature" | "near_nightlife")[] | null;
+      /** Stay Type */
+      stay_type?:
+        | (
+            | "hotel"
+            | "resort"
+            | "homestay"
+            | "hostel"
+            | "villa"
+            | "camping"
+            | "boutique"
+          )[]
+        | null;
+      /** Sustainability */
+      sustainability?: boolean | null;
+      /** Swimming */
+      swimming?: boolean | null;
+      travellers?: components["schemas"]["Travellers"] | null;
+      /** Trip Type */
+      trip_type?:
+        | (
+            | "adventure"
+            | "offbeat"
+            | "luxury"
+            | "backpacking"
+            | "road_trip"
+            | "trek"
+            | "beach"
+            | "heritage"
+            | "wildlife"
+            | "nature"
+            | "city"
+            | "wellness"
+          )[]
+        | null;
+      /** Weather Preference */
+      weather_preference?: ("rain" | "heat" | "cold")[] | null;
+    };
+    /** BriefBudget */
+    BriefBudget: {
+      /** Amount */
+      amount: number;
+      /** Covers */
+      covers: (
+        | "travel_to_destination"
+        | "local_transport"
+        | "stays"
+        | "food"
+        | "activities"
+        | "shopping"
+      )[];
+      /**
+       * Currency
+       * @enum {string}
+       */
+      currency: "INR" | "USD" | "EUR" | "GBP" | "AED" | "SGD" | "THB";
+      /**
+       * Flexibility
+       * @enum {string}
+       */
+      flexibility: "strict" | "plus_10" | "plus_25";
+      /** Flexibility Pct */
+      flexibility_pct: number;
+      /** Per Person Per Day */
+      per_person_per_day: number;
+      /** Spend Priority */
+      spend_priority: ("stay" | "experiences" | "food" | "transit_comfort")[];
+    };
+    /** BriefDates */
+    BriefDates: {
+      /** End */
+      end?: string | null;
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "exact" | "flexible";
+      /** Month */
+      month?: string | null;
+      /** Num Days */
+      num_days: number;
+      /** Start */
+      start?: string | null;
+      /** Travel Months */
+      travel_months: string[];
+    };
+    /** BriefFood */
+    BriefFood: {
+      /**
+       * Adventurousness
+       * @enum {string}
+       */
+      adventurousness: "familiar" | "some_local" | "street_food";
+      /** Allergies */
+      allergies: string | null;
+      /**
+       * Diet
+       * @enum {string}
+       */
+      diet:
+        | "veg"
+        | "vegan"
+        | "jain"
+        | "eggetarian"
+        | "non_veg"
+        | "halal"
+        | "kosher"
+        | "no_preference";
+    };
+    /** BriefPace */
+    BriefPace: {
+      /** Daily Walking Cap Km */
+      daily_walking_cap_km: number;
+      /**
+       * Effective
+       * @enum {string}
+       */
+      effective: "relaxed" | "balanced" | "packed";
+      /** Max Blocks Per Day */
+      max_blocks_per_day: number;
+      /**
+       * Requested
+       * @enum {string}
+       */
+      requested: "relaxed" | "balanced" | "packed";
+    };
+    /** BriefStay */
+    BriefStay: {
+      /** Amenities */
+      amenities: (
+        | "pool"
+        | "kitchen"
+        | "workspace"
+        | "parking"
+        | "pet_friendly"
+        | "view"
+        | "breakfast"
+      )[];
+      /**
+       * Changes
+       * @enum {string}
+       */
+      changes: "one_base" | "ok_to_move" | "love_variety";
+      /**
+       * Comfort Level
+       * @enum {string}
+       */
+      comfort_level: "budget" | "mid" | "premium" | "luxury";
+      /** Locations */
+      locations: ("central" | "quiet" | "near_nature" | "near_nightlife")[];
+      /** Types */
+      types: (
+        | "hotel"
+        | "resort"
+        | "homestay"
+        | "hostel"
+        | "villa"
+        | "camping"
+        | "boutique"
+      )[];
+    };
+    /** BriefTransport */
+    BriefTransport: {
+      /** Getting Around */
+      getting_around: (
+        "public_transport" | "cabs" | "self_drive" | "scooter" | "walking"
+      )[];
+      /**
+       * Getting There
+       * @enum {string}
+       */
+      getting_there:
+        "flight" | "train" | "bus" | "self_drive" | "no_preference";
+      /** Max Driving Hours Per Day */
+      max_driving_hours_per_day: number | null;
+      /** Max Travel Minutes Per Day */
+      max_travel_minutes_per_day: number | null;
+    };
+    /** BriefTravellers */
+    BriefTravellers: {
+      /** Adults */
+      adults: number;
+      /** Child Ages */
+      child_ages: number[];
+      /** Children */
+      children: number;
+      /** Seniors */
+      seniors: number;
+      /** Total */
+      total: number;
+    };
+    /** Budget */
+    Budget: {
+      /** Amount */
+      amount: number;
+      /**
+       * Currency
+       * @default INR
+       * @enum {string}
+       */
+      currency: "INR" | "USD" | "EUR" | "GBP" | "AED" | "SGD" | "THB";
+    };
+    /** DayRhythm */
+    DayRhythm: {
+      /**
+       * Night Owl
+       * @default false
+       */
+      night_owl: boolean;
+      /**
+       * Start
+       * @default normal
+       * @enum {string}
+       */
+      start: "early" | "normal" | "late";
+    };
+    /** DrivingComfort */
+    DrivingComfort: {
+      /** Max Hours Per Day */
+      max_hours_per_day: number;
+    };
+    /** ExactDates */
+    ExactDates: {
+      /**
+       * End
+       * Format: date
+       */
+      end: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: "exact";
+      /**
+       * Start
+       * Format: date
+       */
+      start: string;
+    };
+    /**
+     * FlexibleDates
+     * @description "Sometime in March, for 5 days." `month` is "YYYY-MM".
+     */
+    FlexibleDates: {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: "flexible";
+      /** Month */
+      month: string;
+      /** Num Days */
+      num_days: number;
+    };
     /** HealthStatus */
     HealthStatus: {
       /**
@@ -50,6 +537,35 @@ export interface components {
        * @constant
        */
       status: "ok";
+    };
+    /** InputsSaved */
+    InputsSaved: {
+      /** Input Version */
+      input_version: number;
+      trip_brief: components["schemas"]["TripBrief"];
+    };
+    /** MustDoAvoid */
+    MustDoAvoid: {
+      /** Must Avoid */
+      must_avoid?: string[];
+      /** Must Do */
+      must_do?: string[];
+    };
+    /**
+     * PlaceRef
+     * @description A place picked from autocomplete (copied from the places provider's result).
+     */
+    PlaceRef: {
+      /** Country Code */
+      country_code: string;
+      /** Name */
+      name: string;
+      /** Place Id */
+      place_id: string;
+      /** Region */
+      region?: string | null;
+      /** Tags */
+      tags?: string[];
     };
     /**
      * ProblemDetails
@@ -78,6 +594,106 @@ export interface components {
        */
       type: string;
     };
+    /**
+     * RawAnswers
+     * @description The questionnaire state the browser sends when saving.
+     */
+    RawAnswers: {
+      answers: components["schemas"]["Answers"];
+      /**
+       * Mode
+       * @enum {string}
+       */
+      mode: "quick" | "deep";
+      /**
+       * Schema Version
+       * @default 1
+       * @constant
+       */
+      schema_version: 1;
+      /** Skipped */
+      skipped?: (
+        | "destination"
+        | "starting_city"
+        | "dates"
+        | "travellers"
+        | "group_type"
+        | "aim"
+        | "mood"
+        | "trip_type"
+        | "budget"
+        | "budget_covers"
+        | "spend_priority"
+        | "budget_flexibility"
+        | "pace"
+        | "day_rhythm"
+        | "max_travel_time"
+        | "getting_there"
+        | "getting_around"
+        | "driving_comfort"
+        | "stay_type"
+        | "comfort_level"
+        | "amenities"
+        | "stay_location"
+        | "stay_changes"
+        | "activities"
+        | "must_do_avoid"
+        | "fitness"
+        | "altitude_comfort"
+        | "swimming"
+        | "diet"
+        | "food_adventure"
+        | "allergies"
+        | "accessibility"
+        | "crowd_tolerance"
+        | "weather_preference"
+        | "nationality"
+        | "special_occasions"
+        | "sustainability"
+        | "anything_else"
+      )[];
+      /** Surprise Me */
+      surprise_me?: (
+        | "destination"
+        | "starting_city"
+        | "dates"
+        | "travellers"
+        | "group_type"
+        | "aim"
+        | "mood"
+        | "trip_type"
+        | "budget"
+        | "budget_covers"
+        | "spend_priority"
+        | "budget_flexibility"
+        | "pace"
+        | "day_rhythm"
+        | "max_travel_time"
+        | "getting_there"
+        | "getting_around"
+        | "driving_comfort"
+        | "stay_type"
+        | "comfort_level"
+        | "amenities"
+        | "stay_location"
+        | "stay_changes"
+        | "activities"
+        | "must_do_avoid"
+        | "fitness"
+        | "altitude_comfort"
+        | "swimming"
+        | "diet"
+        | "food_adventure"
+        | "allergies"
+        | "accessibility"
+        | "crowd_tolerance"
+        | "weather_preference"
+        | "nationality"
+        | "special_occasions"
+        | "sustainability"
+        | "anything_else"
+      )[];
+    };
     /** ReadyStatus */
     ReadyStatus: {
       /**
@@ -86,6 +702,330 @@ export interface components {
        * @constant
        */
       status: "ready";
+    };
+    /**
+     * Shortlist
+     * @description "I'm choosing between these": 2 or 3 places; the planner picks one (Phase 4b).
+     */
+    Shortlist: {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: "shortlist";
+      /** Places */
+      places: components["schemas"]["PlaceRef"][];
+    };
+    /** SinglePlace */
+    SinglePlace: {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: "place";
+      place: components["schemas"]["PlaceRef"];
+    };
+    /** SpecialOccasion */
+    SpecialOccasion: {
+      /**
+       * Date
+       * Format: date
+       */
+      date: string;
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "birthday" | "anniversary" | "other";
+      /** Note */
+      note?: string | null;
+    };
+    /** SuggestForMe */
+    SuggestForMe: {
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: "suggest";
+    };
+    /** Travellers */
+    Travellers: {
+      /**
+       * Adults
+       * @default 1
+       */
+      adults: number;
+      /** Child Ages */
+      child_ages?: number[];
+      /**
+       * Children
+       * @default 0
+       */
+      children: number;
+      /**
+       * Seniors
+       * @default 0
+       */
+      seniors: number;
+    };
+    /** TripBrief */
+    TripBrief: {
+      /** Accessibility Needs */
+      accessibility_needs: (
+        "wheelchair" | "limited_walking" | "stroller" | "other"
+      )[];
+      /** Accessibility Other */
+      accessibility_other: string | null;
+      /** Activities */
+      activities: (
+        | "trekking"
+        | "water_sports"
+        | "museums"
+        | "markets"
+        | "cafes"
+        | "nightlife"
+        | "spa"
+        | "wildlife"
+        | "photography"
+        | "workshops"
+        | "religious_sites"
+        | "shopping"
+        | "scenic_drives"
+        | "food_walks"
+      )[];
+      /**
+       * Aim
+       * @enum {string}
+       */
+      aim:
+        | "honeymoon"
+        | "celebration"
+        | "recharge"
+        | "adventure"
+        | "culture"
+        | "food"
+        | "spiritual"
+        | "photography"
+        | "workation"
+        | "reunion"
+        | "other";
+      /** Aim Other */
+      aim_other: string | null;
+      /** Altitude Comfort */
+      altitude_comfort: ("comfortable" | "unsure" | "avoid") | null;
+      /** Anything Else */
+      anything_else: string | null;
+      budget: components["schemas"]["BriefBudget"];
+      /**
+       * Crowd Tolerance
+       * @enum {string}
+       */
+      crowd_tolerance: "avoid" | "dont_mind";
+      dates: components["schemas"]["BriefDates"];
+      day_rhythm: components["schemas"]["DayRhythm"];
+      /** Destination */
+      destination:
+        | components["schemas"]["SinglePlace"]
+        | components["schemas"]["Shortlist"]
+        | components["schemas"]["SuggestForMe"];
+      /**
+       * Fitness
+       * @enum {string}
+       */
+      fitness: "low" | "moderate" | "high";
+      food: components["schemas"]["BriefFood"];
+      /**
+       * Group Type
+       * @enum {string}
+       */
+      group_type:
+        "solo" | "couple" | "family" | "friends" | "colleagues" | "mixed";
+      /** Inferred Fields */
+      inferred_fields: (
+        | "destination"
+        | "starting_city"
+        | "dates"
+        | "travellers"
+        | "group_type"
+        | "aim"
+        | "mood"
+        | "trip_type"
+        | "budget"
+        | "budget_covers"
+        | "spend_priority"
+        | "budget_flexibility"
+        | "pace"
+        | "day_rhythm"
+        | "max_travel_time"
+        | "getting_there"
+        | "getting_around"
+        | "driving_comfort"
+        | "stay_type"
+        | "comfort_level"
+        | "amenities"
+        | "stay_location"
+        | "stay_changes"
+        | "activities"
+        | "must_do_avoid"
+        | "fitness"
+        | "altitude_comfort"
+        | "swimming"
+        | "diet"
+        | "food_adventure"
+        | "allergies"
+        | "accessibility"
+        | "crowd_tolerance"
+        | "weather_preference"
+        | "nationality"
+        | "special_occasions"
+        | "sustainability"
+        | "anything_else"
+      )[];
+      /** International */
+      international: boolean | null;
+      /**
+       * Mode
+       * @enum {string}
+       */
+      mode: "quick" | "deep";
+      /** Moods */
+      moods: (
+        | "calm"
+        | "romantic"
+        | "thrilling"
+        | "social"
+        | "reflective"
+        | "luxurious"
+        | "rustic"
+        | "playful"
+      )[];
+      /** Must Avoid */
+      must_avoid: string[];
+      /** Must Do */
+      must_do: string[];
+      /** Nationality */
+      nationality: string | null;
+      /** Notes */
+      notes: string[];
+      /** Open Preferences */
+      open_preferences: (
+        | "destination"
+        | "starting_city"
+        | "dates"
+        | "travellers"
+        | "group_type"
+        | "aim"
+        | "mood"
+        | "trip_type"
+        | "budget"
+        | "budget_covers"
+        | "spend_priority"
+        | "budget_flexibility"
+        | "pace"
+        | "day_rhythm"
+        | "max_travel_time"
+        | "getting_there"
+        | "getting_around"
+        | "driving_comfort"
+        | "stay_type"
+        | "comfort_level"
+        | "amenities"
+        | "stay_location"
+        | "stay_changes"
+        | "activities"
+        | "must_do_avoid"
+        | "fitness"
+        | "altitude_comfort"
+        | "swimming"
+        | "diet"
+        | "food_adventure"
+        | "allergies"
+        | "accessibility"
+        | "crowd_tolerance"
+        | "weather_preference"
+        | "nationality"
+        | "special_occasions"
+        | "sustainability"
+        | "anything_else"
+      )[];
+      pace: components["schemas"]["BriefPace"];
+      /** Prefers Low Impact */
+      prefers_low_impact: boolean;
+      /**
+       * Schema Version
+       * @default 1
+       * @constant
+       */
+      schema_version: 1;
+      /** Season Context */
+      season_context?: {
+        [key: string]: unknown;
+      } | null;
+      /** Special Occasions */
+      special_occasions: components["schemas"]["SpecialOccasion"][];
+      starting_city: components["schemas"]["PlaceRef"];
+      stay: components["schemas"]["BriefStay"];
+      /** Swimming */
+      swimming: boolean | null;
+      transport: components["schemas"]["BriefTransport"];
+      travellers: components["schemas"]["BriefTravellers"];
+      /** Trip Types */
+      trip_types: (
+        | "adventure"
+        | "offbeat"
+        | "luxury"
+        | "backpacking"
+        | "road_trip"
+        | "trek"
+        | "beach"
+        | "heritage"
+        | "wildlife"
+        | "nature"
+        | "city"
+        | "wellness"
+      )[];
+      /** Weather Avoid */
+      weather_avoid: ("rain" | "heat" | "cold")[];
+    };
+    /** TripCreated */
+    TripCreated: {
+      /** Anon Token */
+      anon_token: string;
+      /** Input Version */
+      input_version: number;
+      trip_brief: components["schemas"]["TripBrief"];
+      /**
+       * Trip Id
+       * Format: uuid
+       */
+      trip_id: string;
+    };
+    /** TripView */
+    TripView: {
+      answers: components["schemas"]["RawAnswers"];
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Input Version */
+      input_version: number;
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "draft" | "generating" | "ready" | "failed";
+      trip_brief: components["schemas"]["TripBrief"];
+      /**
+       * Trip Id
+       * Format: uuid
+       */
+      trip_id: string;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
     };
   };
   responses: never;
@@ -125,6 +1065,39 @@ export interface operations {
       };
     };
   };
+  autocomplete_api_v1_places_autocomplete_get: {
+    parameters: {
+      query: {
+        q: string;
+        kind?: "destination" | "city";
+        limit?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PlaceRef"][];
+        };
+      };
+      /** @description Error (RFC 9457) */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+    };
+  };
   ready_api_v1_ready_get: {
     parameters: {
       query?: never;
@@ -145,6 +1118,172 @@ export interface operations {
       };
       /** @description Service Unavailable */
       503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Error (RFC 9457) */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+    };
+  };
+  create_trip_api_v1_trips_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RawAnswers"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TripCreated"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Error (RFC 9457) */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+    };
+  };
+  get_trip_api_v1_trips__trip_id__get: {
+    parameters: {
+      query?: never;
+      header?: {
+        "x-trip-token"?: string | null;
+      };
+      path: {
+        trip_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TripView"];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Error (RFC 9457) */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+    };
+  };
+  save_inputs_api_v1_trips__trip_id__inputs_put: {
+    parameters: {
+      query?: never;
+      header?: {
+        "x-trip-token"?: string | null;
+      };
+      path: {
+        trip_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RawAnswers"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["InputsSaved"];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
         headers: {
           [name: string]: unknown;
         };
