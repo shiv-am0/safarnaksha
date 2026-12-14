@@ -16,9 +16,11 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from alembic import command
+from app.core.clock import today_anywhere
 from app.core.config import Settings
 from app.db.session import create_engine
 from app.main import create_app
+from tests.factories import TODAY
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 
@@ -114,5 +116,8 @@ def db_client(migrated_database_url: str) -> Iterator[TestClient]:
         env="test",
         database_url=migrated_database_url,
     )
-    with TestClient(create_app(settings)) as test_client:
+    app = create_app(settings)
+    # Freeze "today" so date checks don't depend on when the tests run.
+    app.dependency_overrides[today_anywhere] = lambda: TODAY
+    with TestClient(app) as test_client:
         yield test_client
