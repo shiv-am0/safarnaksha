@@ -30,7 +30,7 @@ Phase 1 Design ───┼─► Phase 2 Foundations ─► Phase 3 Questionnai
 | 0 Research | **Partly done.** RND-REPORT done. Not done: R2 (providers), R3 (cost), 12 VERIFY items, D-003/D-014 still `proposed` (D-007 accepted 2026-12-15), golden briefs, POI tags, accounts and spend limits. |
 | 1 Design | **Partly done.** D1 design system imported and committed (`c83f51a`). Not done: D2 screens, D3 prototype, 5-person test. |
 | 2 Foundations | **Done** (merged in PR #1, 2026-12-14; CI green on GitHub). Backend skeleton, DB + first migration, Docker Compose, frontend with design tokens, `gen:api`, CI, `.claude/` config. |
-| 3 Questionnaire | **In progress** on `feat/phase-3-questionnaire` (started 2026-12-15). UI built from the design system before the Claude Design screens exist. |
+| 3 Questionnaire | **Built** on `feat/phase-3-questionnaire` (2026-12-15), not merged yet. Trips API (anonymous tokens, versioned answers, TripBrief), fake place autocomplete, landing → questionnaire (Quick/Deep, branching, autosave) → review → saved trip. UI built from the design system before the Claude Design screens exist. |
 | 4–7 | Not started |
 
 **My recommended changes to the build plan's order** (*Opinion*):

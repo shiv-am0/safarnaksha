@@ -121,3 +121,9 @@ Add new entries at the bottom. Never delete old entries; supersede them instead.
 - **Decision:** `GET /api/v1/places/autocomplete` goes through a `PlacesProvider` interface. Phase 3 ships only the fake implementation: a hand-made list of places (India-heavy, some international) with country code and tags (`mountain`, `beach`, ...). `USE_FAKE_PROVIDERS=false` refuses to start until a real provider exists.
 - **Consequences:** No key or cost; limited place coverage in testing. Place IDs are prefixed `fake:` so they're never mistaken for real ones.
 - **Revisit when:** Phase 4b adds the real provider (after D-003 is decided).
+
+## D-021: Conditional questions are asked in Quick mode too · `accepted` · 2026-12-15
+- **Context:** PRD §5.1 says Quick mode asks about 8 essential questions and infers the rest. Some conditional questions (PRD §5.3: fitness, altitude comfort, swimming, driving comfort, passport) matter for safety or legality on the trips that trigger them.
+- **Decision:** A conditional question is asked in both modes whenever its rule holds (rules in `frontend/src/features/questionnaire/branching.ts`). A Quick-mode trek therefore also asks fitness and altitude comfort. Quick mode has 11 essential questions (PRD §5.2 "E"), plus any triggered conditionals.
+- **Consequences:** Quick mode can be 1–3 questions longer for some trips; safety-relevant answers aren't silently defaulted.
+- **Revisit when:** Testers find Quick mode too long; then keep only fitness and altitude in Quick mode.

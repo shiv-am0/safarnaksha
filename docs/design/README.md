@@ -35,6 +35,19 @@ Checked 2026-12-13 against the stack in DECISIONS D-001. No frontend existed yet
 
 **Suggested wiring (Opinion):** a small script reads `system/tokens.json` and generates `frontend/src/styles/tokens.css` (variables, Tailwind theme mapping, shadcn mapping) and `frontend/src/lib/tokens.ts` (hex values for charts and maps). A re-export from Claude Design then only needs a re-run, and nobody hand-edits generated files.
 
+## Components built so far (Phase 3)
+
+In `frontend/src/components/ui/`, rebuilt from the specs (D-016) and shown on `/design-check`:
+Button (primary / secondary / tertiary / delight, 44 px, loading), Icon (the 16 design icons,
+plus lucide at the same 1.8 px stroke for gaps), ChoiceGroup, ChipGroup (multi, with a max;
+`max={1}` = single choice for long lists), Counter, ProgressBar, TextField / TextArea,
+PlaceAutocomplete, Notice (the Toast look, shown in place).
+
+- Native radios, checkboxes and buttons are used where the design's reference does (keyboard and
+  screen-reader behaviour for free). Base UI is used only for the place search (Combobox).
+- No screens were designed yet: the landing, questionnaire, review and trip pages follow the
+  system's components and rules. Compare them with the Claude Design screens when they arrive.
+
 ## Updating
 
 Re-export from Claude Design and replace `system/` wholesale. Don't hand-edit the files: `api/` files are marked `@generated`.
