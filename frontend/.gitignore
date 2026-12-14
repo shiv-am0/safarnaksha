@@ -47,3 +47,4 @@ next-env.d.ts
 
 # intermediate file for pnpm gen:api (types.ts is the committed output)
 /openapi.json
+!.env.example

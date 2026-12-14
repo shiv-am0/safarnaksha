@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Anek_Latin, Mukta } from "next/font/google";
 
 import "./globals.css";
+import { Providers } from "./providers";
 
 // Fonts are downloaded at build time and served from our own domain (no request to Google
 // from the visitor's browser). Each sets a CSS variable that the design tokens use.
@@ -28,7 +29,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-theme="light"
       className={`${anekLatin.variable} ${mukta.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }
