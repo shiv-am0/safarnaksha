@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 import { Button } from "@/components/ui/button";
 
+import { ComponentsShowcase } from "./components-showcase";
+
 export const metadata: Metadata = {
   title: "Design check",
   robots: { index: false },
@@ -116,7 +118,7 @@ function ThemePanel({ theme }: { theme: "light" | "dark" }) {
         <div className="flex flex-wrap gap-2">
           <Button>Build my trip</Button>
           <Button variant="secondary">Edit answers</Button>
-          <Button variant="outline">Skip for now</Button>
+          <Button variant="tertiary">Skip for now</Button>
         </div>
       </div>
     </section>
@@ -135,6 +137,14 @@ export default function DesignCheckPage() {
       <div className="grid gap-6 md:grid-cols-2">
         <ThemePanel theme="light" />
         <ThemePanel theme="dark" />
+      </div>
+      <div className="grid gap-6 md:grid-cols-2">
+        <div data-theme="light">
+          <ComponentsShowcase />
+        </div>
+        <div data-theme="dark" className="text-ink">
+          <ComponentsShowcase />
+        </div>
       </div>
     </main>
   );
