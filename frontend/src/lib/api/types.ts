@@ -475,7 +475,7 @@ export interface components {
        * @default INR
        * @enum {string}
        */
-      currency: "INR" | "USD" | "EUR" | "GBP" | "AED" | "SGD" | "THB";
+      currency?: "INR" | "USD" | "EUR" | "GBP" | "AED" | "SGD" | "THB";
     };
     /** DayRhythm */
     DayRhythm: {
@@ -483,13 +483,13 @@ export interface components {
        * Night Owl
        * @default false
        */
-      night_owl: boolean;
+      night_owl?: boolean;
       /**
        * Start
        * @default normal
        * @enum {string}
        */
-      start: "early" | "normal" | "late";
+      start?: "early" | "normal" | "late";
     };
     /** DrivingComfort */
     DrivingComfort: {
@@ -536,7 +536,7 @@ export interface components {
        * @default ok
        * @constant
        */
-      status: "ok";
+      status?: "ok";
     };
     /** InputsSaved */
     InputsSaved: {
@@ -592,7 +592,7 @@ export interface components {
        * Type
        * @default about:blank
        */
-      type: string;
+      type?: string;
     };
     /**
      * RawAnswers
@@ -610,7 +610,7 @@ export interface components {
        * @default 1
        * @constant
        */
-      schema_version: 1;
+      schema_version?: 1;
       /** Skipped */
       skipped?: (
         | "destination"
@@ -701,7 +701,7 @@ export interface components {
        * @default ready
        * @constant
        */
-      status: "ready";
+      status?: "ready";
     };
     /**
      * Shortlist
@@ -754,19 +754,19 @@ export interface components {
        * Adults
        * @default 1
        */
-      adults: number;
+      adults?: number;
       /** Child Ages */
       child_ages?: number[];
       /**
        * Children
        * @default 0
        */
-      children: number;
+      children?: number;
       /**
        * Seniors
        * @default 0
        */
-      seniors: number;
+      seniors?: number;
     };
     /** TripBrief */
     TripBrief: {
@@ -956,7 +956,7 @@ export interface components {
        * @default 1
        * @constant
        */
-      schema_version: 1;
+      schema_version?: 1;
       /** Season Context */
       season_context?: {
         [key: string]: unknown;
