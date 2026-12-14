@@ -104,8 +104,8 @@ Add new entries at the bottom. Never delete old entries; supersede them instead.
 - **Consequences:** More, smaller migrations; no unused columns to fix later. The owner practises migrations several times.
 - **Revisit when:** never for MVP.
 
-## D-018: shadcn/ui components built on Base UI · `proposed` · 2026-12-14
+## D-018: shadcn/ui components built on Base UI · `accepted` · 2026-12-14
 - **Context:** The shadcn CLI (v4) asks which primitive library its components use: Base UI (its current default), Radix (the long-time default), React Aria or ui-sdk. Phase 2 initialised with the default.
-- **Decision (proposed):** Base UI. It is shadcn's current default, so new components and examples target it, and it is actively maintained. Radix has the most tutorials and Q&A online.
+- **Decision:** Base UI (owner accepted 2026-12-14). It is shadcn's current default, so new components and examples target it, and it is actively maintained. Radix has the most tutorials and Q&A online.
 - **Consequences:** Only the Button uses it so far; switching means re-running `shadcn init` with `--base radix` and re-adding components, which is cheap until Phase 3 adds more.
 - **Revisit when:** The owner prefers Radix's larger body of examples, or a component we need is missing from Base UI.
