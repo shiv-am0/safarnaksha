@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/* Design tokens from Claude Design (generated: pnpm gen:tokens). */
+@import "../styles/tokens.generated.css";
+
+/* `dark:` utilities follow the design system's data-theme attribute, not a .dark class. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@layer base {
+  body {
+    background-color: var(--surface-page);
+    color: var(--ink);
+    font-family: var(--font-body);
+  }
+
+  /* Design rule: a 3px focus ring, offset 2px, on every surface. */
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Design rule: with reduced motion on, animation and transitions are removed. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
