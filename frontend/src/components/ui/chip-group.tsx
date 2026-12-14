@@ -46,6 +46,12 @@ export function ChipGroup<V extends string>({
       onChange(value.filter((v) => v !== option));
       return;
     }
+    if (max === 1) {
+      // Single choice: a tap replaces the selection.
+      setLimitMessage("");
+      onChange([option]);
+      return;
+    }
     if (max !== undefined && value.length >= max) {
       setLimitMessage(
         `You can pick up to ${max}. Remove one to choose another.`,

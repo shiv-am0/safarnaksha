@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Anek_Latin, Mukta } from "next/font/google";
 
+import { AppHeader } from "@/components/app-header";
+
 import "./globals.css";
 import { Providers } from "./providers";
 
@@ -30,7 +32,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${anekLatin.variable} ${mukta.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <Providers>{children}</Providers>
+        <Providers>
+          <AppHeader />
+          {children}
+        </Providers>
       </body>
     </html>
   );

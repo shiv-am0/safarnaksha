@@ -182,3 +182,14 @@ describe("answerProblem", () => {
     ).toBeNull();
   });
 });
+
+describe("regression: answering doesn't move the position", () => {
+  it("a pinned position stays put after its question is answered", () => {
+    const pinned = draft({ current: resumeQuestion(draft()) });
+    const answered = {
+      ...pinned,
+      answers: { destination: { kind: "suggest" as const } },
+    };
+    expect(resumeQuestion(answered)).toBe("destination");
+  });
+});
