@@ -39,9 +39,13 @@ class AppError(Exception):
     status_code: int = HTTPStatus.INTERNAL_SERVER_ERROR
     title: str = "Internal Server Error"
 
-    def __init__(self, detail: str | None = None) -> None:
+    def __init__(
+        self, detail: str | None = None, *, errors: list[dict[str, Any]] | None = None
+    ) -> None:
         super().__init__(detail or self.title)
         self.detail = detail
+        # Optional per-field problems, same shape as validation errors: {loc, msg, type}.
+        self.errors = errors
 
 
 def problem_response(
@@ -68,7 +72,11 @@ def problem_response(
 async def _handle_app_error(request: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, AppError)  # noqa: S101  # registered for AppError only
     return problem_response(
-        exc.status_code, title=exc.title, detail=exc.detail, instance=request.url.path
+        exc.status_code,
+        title=exc.title,
+        detail=exc.detail,
+        instance=request.url.path,
+        errors=exc.errors,
     )
 
 
