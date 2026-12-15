@@ -33,10 +33,17 @@ class GeoPoint(FrozenModel):
 
 
 class CostRange(FrozenModel):
-    """Estimated cost per person, in rupees."""
+    """Estimated cost per person, in rupees. `high` defaults to `low` (a fixed price)."""
 
     low: Annotated[int, Field(ge=0)] = 0
     high: Annotated[int, Field(ge=0)] = 0
+
+    @model_validator(mode="before")
+    @classmethod
+    def _high_defaults_to_low(cls, data: object) -> object:
+        if isinstance(data, dict) and "high" not in data and "low" in data:
+            return {**data, "high": data["low"]}
+        return data
 
     @model_validator(mode="after")
     def _ordered(self) -> "CostRange":

@@ -41,3 +41,10 @@ def test_matrices_are_square_and_symmetric() -> None:
     assert minutes[0][1] == minutes[1][0]
     assert kms[0][0] == 0
     assert kms[0][2] > 400  # Manali to Delhi
+
+
+def test_cost_high_defaults_to_low() -> None:
+    from app.services.solver.models import CostRange
+
+    assert CostRange(low=300).high == 300
+    assert CostRange(low=100, high=250).high == 250
