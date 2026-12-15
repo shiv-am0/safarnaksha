@@ -98,6 +98,8 @@ Save each report into the Project knowledge as `research/R1.md`, `R2.md`, `R3.md
 
 ## 4. Phase 1: Design with Claude Design (≈2–4 days)
 
+> **Update 2026-12-15 (D-024):** standalone Claude Design closed on 14 Dec 2026 (design now lives inside Claude as an artifact type). For the MVP, only the design system (D1) is used; screens are built directly from it, so D2/D3 below are skipped.
+
 **Order matters:** design system first, then screens, then a prototype. Keep each request focused (your Design allowance is limited).
 
 **D1: Design system**
