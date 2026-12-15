@@ -37,7 +37,7 @@ for (const viewport of VIEWPORTS) {
     test("applies light and dark tokens, fonts and layout", async ({
       page,
     }, testInfo) => {
-      await page.goto("/");
+      await page.goto("/design-check");
       await expect(
         page.getByRole("heading", { level: 1, name: "TripWeaver" }),
       ).toBeVisible();

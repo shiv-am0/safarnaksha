@@ -15,6 +15,7 @@ curl localhost:8000/api/v1/health          # {"status":"ok"}
 curl localhost:8000/api/v1/ready           # {"status":"ready"}
 
 cd frontend
+cp .env.example .env.local                 # BACKEND_URL=http://localhost:<BACKEND_PORT>
 pnpm install
 pnpm dev                                   # http://localhost:3000
 ```

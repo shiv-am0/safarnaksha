@@ -24,9 +24,18 @@ run(
   ["run", "--quiet", "python", "-m", "scripts.export_openapi", schemaPath],
   backendDir,
 );
+// --default-non-nullable=false: a field with a default is optional in the generated type
+// (right for request bodies, where the backend fills it in) instead of always present.
 run(
   "pnpm",
-  ["exec", "openapi-typescript", schemaPath, "--output", typesPath],
+  [
+    "exec",
+    "openapi-typescript",
+    schemaPath,
+    "--output",
+    typesPath,
+    "--default-non-nullable=false",
+  ],
   frontendDir,
 );
 run(

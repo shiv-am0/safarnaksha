@@ -27,10 +27,11 @@ Phase 1 Design ───┼─► Phase 2 Foundations ─► Phase 3 Questionnai
 ## Where you are now (2026-12-13)
 | Phase | Status |
 |---|---|
-| 0 Research | **Partly done.** RND-REPORT done. Not done: R2 (providers), R3 (cost), 12 VERIFY items, D-003/D-007/D-014 still `proposed`, golden briefs, POI tags, accounts and spend limits. |
+| 0 Research | **Partly done.** RND-REPORT done. Not done: R2 (providers), R3 (cost), 12 VERIFY items, D-003/D-014 still `proposed` (D-007 accepted 2026-12-15), golden briefs, POI tags, accounts and spend limits. |
 | 1 Design | **Partly done.** D1 design system imported and committed (`c83f51a`). Not done: D2 screens, D3 prototype, 5-person test. |
-| 2 Foundations | **Built on branch `feat/phase-2-foundations` (2026-12-14), not merged yet.** Backend skeleton, DB + first migration, Docker Compose, frontend with design tokens, `gen:api`, CI config, `.claude/` config. Waiting on: first real CI run on GitHub (no remote yet). |
-| 3–7 | Not started |
+| 2 Foundations | **Done** (merged in PR #1, 2026-12-14; CI green on GitHub). Backend skeleton, DB + first migration, Docker Compose, frontend with design tokens, `gen:api`, CI, `.claude/` config. |
+| 3 Questionnaire | **Built** on `feat/phase-3-questionnaire` (2026-12-15), not merged yet. Trips API (anonymous tokens, versioned answers, TripBrief), fake place autocomplete, landing → questionnaire (Quick/Deep, branching, autosave) → review → saved trip. UI built from the design system before the Claude Design screens exist. |
+| 4–7 | Not started |
 
 **My recommended changes to the build plan's order** (*Opinion*):
 1. **Don't let Phase 0 block Phase 2.** Phase 2 (project skeleton, database, CI) uses no paid provider. Provider choices (Places, map, routing, tracing) are needed first in **Phase 4b** (Places, routing, tracing) and **Phase 5** (map). Finish R2/R3 while Phase 2 is underway.

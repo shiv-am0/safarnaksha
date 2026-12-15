@@ -42,9 +42,9 @@ Add new entries at the bottom. Never delete old entries; supersede them instead.
 - **Consequences:** A server restart kills in-flight jobs (they are marked failed and the user can retry). Single-instance friendly.
 - **Revisit when:** You run multiple backend instances or need guaranteed retries. Then move to arq or Celery + Redis.
 
-## D-007: Anonymous-first trips with a trip token · `proposed` · 2026-12-11
+## D-007: Anonymous-first trips with a trip token · `accepted` · 2026-12-11 (accepted 2026-12-15)
 - **Context:** Sign-up walls hurt questionnaire completion.
-- **Decision (proposed):** Creating a trip returns an `anon_token` (stored hashed) used for writes; a separate read-only `share_token` is used for sharing. Accounts come in v1, and anonymous trips can be claimed on sign-up.
+- **Decision:** Creating a trip returns an `anon_token` (stored as a SHA-256 hash, sent back in the `X-Trip-Token` header) used for reads and writes of that trip; a separate read-only `share_token` is used for sharing. Accounts come in v1, and anonymous trips can be claimed on sign-up.
 - **Revisit when:** The owner decides accounts are needed at MVP (PRD §18 Q4).
 
 ## D-008: TypeScript types generated from OpenAPI · `accepted` · 2026-12-11
@@ -109,3 +109,21 @@ Add new entries at the bottom. Never delete old entries; supersede them instead.
 - **Decision:** Base UI (owner accepted 2026-12-14). It is shadcn's current default, so new components and examples target it, and it is actively maintained. Radix has the most tutorials and Q&A online.
 - **Consequences:** Only the Button uses it so far; switching means re-running `shadcn init` with `--base radix` and re-adding components, which is cheap until Phase 3 adds more.
 - **Revisit when:** The owner prefers Radix's larger body of examples, or a component we need is missing from Base UI.
+
+## D-019: Questionnaire answers autosave in the browser until the review screen · `accepted` · 2026-12-15
+- **Context:** PRD §5.1 asks for autosave ("localStorage for anonymous users, DB once a trip is created") but doesn't say when a trip is created. Creating it on the first answer would leave many abandoned trips and many tiny versions.
+- **Decision:** While answering, the draft lives only in the browser (localStorage). "Save my answers" on the review screen creates the trip (input version 1); each later save creates a new version. Answers are stored as `{schema_version, mode, answers, skipped[], surprise_me[]}`, so old drafts and versions can be migrated when the shape changes. Answers to questions hidden by branching are dropped before sending.
+- **Consequences:** No half-finished trips in the database; a draft doesn't follow the user to another device until it is saved.
+- **Revisit when:** Accounts arrive (v1), or testers lose drafts often.
+
+## D-020: Fake curated place data for autocomplete in Phase 3 · `accepted` · 2026-12-15
+- **Context:** Destination and starting-city autocomplete need place data, and the branching rules need to know whether a destination is mountainous or abroad. The real provider (D-003) isn't chosen yet and costs money per call.
+- **Decision:** `GET /api/v1/places/autocomplete` goes through a `PlacesProvider` interface. Phase 3 ships only the fake implementation: a hand-made list of places (India-heavy, some international) with country code and tags (`mountain`, `beach`, ...). `USE_FAKE_PROVIDERS=false` refuses to start until a real provider exists.
+- **Consequences:** No key or cost; limited place coverage in testing. Place IDs are prefixed `fake:` so they're never mistaken for real ones.
+- **Revisit when:** Phase 4b adds the real provider (after D-003 is decided).
+
+## D-021: Conditional questions are asked in Quick mode too · `accepted` · 2026-12-15
+- **Context:** PRD §5.1 says Quick mode asks about 8 essential questions and infers the rest. Some conditional questions (PRD §5.3: fitness, altitude comfort, swimming, driving comfort, passport) matter for safety or legality on the trips that trigger them.
+- **Decision:** A conditional question is asked in both modes whenever its rule holds (rules in `frontend/src/features/questionnaire/branching.ts`). A Quick-mode trek therefore also asks fitness and altitude comfort. Quick mode has 11 essential questions (PRD §5.2 "E"), plus any triggered conditionals.
+- **Consequences:** Quick mode can be 1–3 questions longer for some trips; safety-relevant answers aren't silently defaulted.
+- **Revisit when:** Testers find Quick mode too long; then keep only fitness and altitude in Quick mode.

@@ -1,0 +1,1394 @@
+{
+ "_comment": "Fake place data for local dev and tests (D-020). Not real Places API data.",
+ "places": [
+  {
+   "place_id": "fake:manali",
+   "name": "Manali",
+   "region": "Himachal Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "mountain",
+    "hill_station"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:shimla",
+   "name": "Shimla",
+   "region": "Himachal Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "mountain",
+    "hill_station"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:kasol",
+   "name": "Kasol",
+   "region": "Himachal Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "mountain",
+    "offbeat"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": [
+    "Parvati Valley"
+   ]
+  },
+  {
+   "place_id": "fake:spiti",
+   "name": "Spiti Valley",
+   "region": "Himachal Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "mountain",
+    "high_altitude",
+    "offbeat"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": [
+    "Kaza"
+   ]
+  },
+  {
+   "place_id": "fake:dharamshala",
+   "name": "Dharamshala",
+   "region": "Himachal Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "mountain",
+    "hill_station",
+    "spiritual"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": [
+    "McLeod Ganj"
+   ]
+  },
+  {
+   "place_id": "fake:bir",
+   "name": "Bir Billing",
+   "region": "Himachal Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "mountain",
+    "offbeat"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:kasauli",
+   "name": "Kasauli",
+   "region": "Himachal Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "hill_station"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:leh",
+   "name": "Leh",
+   "region": "Ladakh",
+   "country_code": "IN",
+   "tags": [
+    "mountain",
+    "high_altitude"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": [
+    "Ladakh"
+   ]
+  },
+  {
+   "place_id": "fake:srinagar",
+   "name": "Srinagar",
+   "region": "Jammu and Kashmir",
+   "country_code": "IN",
+   "tags": [
+    "mountain",
+    "lake"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:gulmarg",
+   "name": "Gulmarg",
+   "region": "Jammu and Kashmir",
+   "country_code": "IN",
+   "tags": [
+    "mountain",
+    "high_altitude"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:pahalgam",
+   "name": "Pahalgam",
+   "region": "Jammu and Kashmir",
+   "country_code": "IN",
+   "tags": [
+    "mountain"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:rishikesh",
+   "name": "Rishikesh",
+   "region": "Uttarakhand",
+   "country_code": "IN",
+   "tags": [
+    "mountain",
+    "spiritual",
+    "river"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:mussoorie",
+   "name": "Mussoorie",
+   "region": "Uttarakhand",
+   "country_code": "IN",
+   "tags": [
+    "hill_station"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:nainital",
+   "name": "Nainital",
+   "region": "Uttarakhand",
+   "country_code": "IN",
+   "tags": [
+    "hill_station",
+    "lake"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:auli",
+   "name": "Auli",
+   "region": "Uttarakhand",
+   "country_code": "IN",
+   "tags": [
+    "mountain",
+    "high_altitude"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:dehradun",
+   "name": "Dehradun",
+   "region": "Uttarakhand",
+   "country_code": "IN",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:darjeeling",
+   "name": "Darjeeling",
+   "region": "West Bengal",
+   "country_code": "IN",
+   "tags": [
+    "hill_station"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:gangtok",
+   "name": "Gangtok",
+   "region": "Sikkim",
+   "country_code": "IN",
+   "tags": [
+    "mountain"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:tawang",
+   "name": "Tawang",
+   "region": "Arunachal Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "mountain",
+    "high_altitude",
+    "offbeat"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:ziro",
+   "name": "Ziro",
+   "region": "Arunachal Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "offbeat",
+    "nature"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:shillong",
+   "name": "Shillong",
+   "region": "Meghalaya",
+   "country_code": "IN",
+   "tags": [
+    "hill_station"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:sohra",
+   "name": "Sohra",
+   "region": "Meghalaya",
+   "country_code": "IN",
+   "tags": [
+    "nature",
+    "offbeat"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": [
+    "Cherrapunji"
+   ]
+  },
+  {
+   "place_id": "fake:munnar",
+   "name": "Munnar",
+   "region": "Kerala",
+   "country_code": "IN",
+   "tags": [
+    "hill_station"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:ooty",
+   "name": "Ooty",
+   "region": "Tamil Nadu",
+   "country_code": "IN",
+   "tags": [
+    "hill_station"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": [
+    "Udhagamandalam"
+   ]
+  },
+  {
+   "place_id": "fake:kodaikanal",
+   "name": "Kodaikanal",
+   "region": "Tamil Nadu",
+   "country_code": "IN",
+   "tags": [
+    "hill_station",
+    "lake"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:coorg",
+   "name": "Coorg",
+   "region": "Karnataka",
+   "country_code": "IN",
+   "tags": [
+    "hill_station",
+    "nature"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": [
+    "Kodagu",
+    "Madikeri"
+   ]
+  },
+  {
+   "place_id": "fake:chikmagalur",
+   "name": "Chikmagalur",
+   "region": "Karnataka",
+   "country_code": "IN",
+   "tags": [
+    "hill_station",
+    "nature"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": [
+    "Chikkamagaluru"
+   ]
+  },
+  {
+   "place_id": "fake:mount-abu",
+   "name": "Mount Abu",
+   "region": "Rajasthan",
+   "country_code": "IN",
+   "tags": [
+    "hill_station"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:goa",
+   "name": "Goa",
+   "region": "Goa",
+   "country_code": "IN",
+   "tags": [
+    "beach"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": [
+    "Panaji"
+   ]
+  },
+  {
+   "place_id": "fake:gokarna",
+   "name": "Gokarna",
+   "region": "Karnataka",
+   "country_code": "IN",
+   "tags": [
+    "beach",
+    "spiritual"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:varkala",
+   "name": "Varkala",
+   "region": "Kerala",
+   "country_code": "IN",
+   "tags": [
+    "beach"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:kovalam",
+   "name": "Kovalam",
+   "region": "Kerala",
+   "country_code": "IN",
+   "tags": [
+    "beach"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:alleppey",
+   "name": "Alleppey",
+   "region": "Kerala",
+   "country_code": "IN",
+   "tags": [
+    "backwaters"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": [
+    "Alappuzha"
+   ]
+  },
+  {
+   "place_id": "fake:puducherry",
+   "name": "Puducherry",
+   "region": "Puducherry",
+   "country_code": "IN",
+   "tags": [
+    "beach",
+    "heritage"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": [
+    "Pondicherry"
+   ]
+  },
+  {
+   "place_id": "fake:havelock",
+   "name": "Swaraj Dweep (Havelock)",
+   "region": "Andaman and Nicobar Islands",
+   "country_code": "IN",
+   "tags": [
+    "beach",
+    "island"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": [
+    "Havelock",
+    "Andaman"
+   ]
+  },
+  {
+   "place_id": "fake:port-blair",
+   "name": "Port Blair",
+   "region": "Andaman and Nicobar Islands",
+   "country_code": "IN",
+   "tags": [
+    "beach",
+    "island"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": [
+    "Andaman"
+   ]
+  },
+  {
+   "place_id": "fake:puri",
+   "name": "Puri",
+   "region": "Odisha",
+   "country_code": "IN",
+   "tags": [
+    "beach",
+    "spiritual"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:diu",
+   "name": "Diu",
+   "region": "Dadra and Nagar Haveli and Daman and Diu",
+   "country_code": "IN",
+   "tags": [
+    "beach",
+    "heritage"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:tarkarli",
+   "name": "Tarkarli",
+   "region": "Maharashtra",
+   "country_code": "IN",
+   "tags": [
+    "beach",
+    "offbeat"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:jaipur",
+   "name": "Jaipur",
+   "region": "Rajasthan",
+   "country_code": "IN",
+   "tags": [
+    "city",
+    "heritage"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:udaipur",
+   "name": "Udaipur",
+   "region": "Rajasthan",
+   "country_code": "IN",
+   "tags": [
+    "heritage",
+    "lake"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:jodhpur",
+   "name": "Jodhpur",
+   "region": "Rajasthan",
+   "country_code": "IN",
+   "tags": [
+    "heritage"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:jaisalmer",
+   "name": "Jaisalmer",
+   "region": "Rajasthan",
+   "country_code": "IN",
+   "tags": [
+    "heritage",
+    "desert"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:agra",
+   "name": "Agra",
+   "region": "Uttar Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "heritage"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:varanasi",
+   "name": "Varanasi",
+   "region": "Uttar Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "spiritual",
+    "heritage"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": [
+    "Banaras",
+    "Kashi"
+   ]
+  },
+  {
+   "place_id": "fake:hampi",
+   "name": "Hampi",
+   "region": "Karnataka",
+   "country_code": "IN",
+   "tags": [
+    "heritage",
+    "offbeat"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:khajuraho",
+   "name": "Khajuraho",
+   "region": "Madhya Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "heritage"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:mysuru",
+   "name": "Mysuru",
+   "region": "Karnataka",
+   "country_code": "IN",
+   "tags": [
+    "heritage"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": [
+    "Mysore"
+   ]
+  },
+  {
+   "place_id": "fake:amritsar",
+   "name": "Amritsar",
+   "region": "Punjab",
+   "country_code": "IN",
+   "tags": [
+    "spiritual",
+    "heritage"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:rann-of-kutch",
+   "name": "Rann of Kutch",
+   "region": "Gujarat",
+   "country_code": "IN",
+   "tags": [
+    "desert",
+    "offbeat"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": [
+    "Kutch",
+    "Bhuj"
+   ]
+  },
+  {
+   "place_id": "fake:jim-corbett",
+   "name": "Jim Corbett National Park",
+   "region": "Uttarakhand",
+   "country_code": "IN",
+   "tags": [
+    "wildlife",
+    "nature"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": [
+    "Corbett"
+   ]
+  },
+  {
+   "place_id": "fake:ranthambore",
+   "name": "Ranthambore",
+   "region": "Rajasthan",
+   "country_code": "IN",
+   "tags": [
+    "wildlife"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:kaziranga",
+   "name": "Kaziranga",
+   "region": "Assam",
+   "country_code": "IN",
+   "tags": [
+    "wildlife"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:bandhavgarh",
+   "name": "Bandhavgarh",
+   "region": "Madhya Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "wildlife"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:kabini",
+   "name": "Kabini",
+   "region": "Karnataka",
+   "country_code": "IN",
+   "tags": [
+    "wildlife",
+    "nature"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:delhi",
+   "name": "Delhi",
+   "region": "Delhi",
+   "country_code": "IN",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": [
+    "New Delhi"
+   ]
+  },
+  {
+   "place_id": "fake:mumbai",
+   "name": "Mumbai",
+   "region": "Maharashtra",
+   "country_code": "IN",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": [
+    "Bombay"
+   ]
+  },
+  {
+   "place_id": "fake:bengaluru",
+   "name": "Bengaluru",
+   "region": "Karnataka",
+   "country_code": "IN",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": [
+    "Bangalore"
+   ]
+  },
+  {
+   "place_id": "fake:chennai",
+   "name": "Chennai",
+   "region": "Tamil Nadu",
+   "country_code": "IN",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": [
+    "Madras"
+   ]
+  },
+  {
+   "place_id": "fake:kolkata",
+   "name": "Kolkata",
+   "region": "West Bengal",
+   "country_code": "IN",
+   "tags": [
+    "city",
+    "heritage"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": [
+    "Calcutta"
+   ]
+  },
+  {
+   "place_id": "fake:hyderabad",
+   "name": "Hyderabad",
+   "region": "Telangana",
+   "country_code": "IN",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:pune",
+   "name": "Pune",
+   "region": "Maharashtra",
+   "country_code": "IN",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:ahmedabad",
+   "name": "Ahmedabad",
+   "region": "Gujarat",
+   "country_code": "IN",
+   "tags": [
+    "city",
+    "heritage"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:kochi",
+   "name": "Kochi",
+   "region": "Kerala",
+   "country_code": "IN",
+   "tags": [
+    "city",
+    "heritage"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": [
+    "Cochin"
+   ]
+  },
+  {
+   "place_id": "fake:lucknow",
+   "name": "Lucknow",
+   "region": "Uttar Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "city",
+    "heritage"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:chandigarh",
+   "name": "Chandigarh",
+   "region": "Chandigarh",
+   "country_code": "IN",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:gurugram",
+   "name": "Gurugram",
+   "region": "Haryana",
+   "country_code": "IN",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "city"
+   ],
+   "aliases": [
+    "Gurgaon"
+   ]
+  },
+  {
+   "place_id": "fake:noida",
+   "name": "Noida",
+   "region": "Uttar Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:indore",
+   "name": "Indore",
+   "region": "Madhya Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:bhopal",
+   "name": "Bhopal",
+   "region": "Madhya Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "city",
+    "lake"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:guwahati",
+   "name": "Guwahati",
+   "region": "Assam",
+   "country_code": "IN",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:bhubaneswar",
+   "name": "Bhubaneswar",
+   "region": "Odisha",
+   "country_code": "IN",
+   "tags": [
+    "city",
+    "heritage"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:coimbatore",
+   "name": "Coimbatore",
+   "region": "Tamil Nadu",
+   "country_code": "IN",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:thiruvananthapuram",
+   "name": "Thiruvananthapuram",
+   "region": "Kerala",
+   "country_code": "IN",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": [
+    "Trivandrum"
+   ]
+  },
+  {
+   "place_id": "fake:visakhapatnam",
+   "name": "Visakhapatnam",
+   "region": "Andhra Pradesh",
+   "country_code": "IN",
+   "tags": [
+    "city",
+    "beach"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": [
+    "Vizag"
+   ]
+  },
+  {
+   "place_id": "fake:nagpur",
+   "name": "Nagpur",
+   "region": "Maharashtra",
+   "country_code": "IN",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:patna",
+   "name": "Patna",
+   "region": "Bihar",
+   "country_code": "IN",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:kathmandu",
+   "name": "Kathmandu",
+   "region": "Bagmati",
+   "country_code": "NP",
+   "tags": [
+    "city",
+    "heritage",
+    "mountain"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:pokhara",
+   "name": "Pokhara",
+   "region": "Gandaki",
+   "country_code": "NP",
+   "tags": [
+    "mountain",
+    "lake"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:paro",
+   "name": "Paro",
+   "region": "Paro",
+   "country_code": "BT",
+   "tags": [
+    "mountain",
+    "heritage"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": [
+    "Bhutan"
+   ]
+  },
+  {
+   "place_id": "fake:colombo",
+   "name": "Colombo",
+   "region": "Western Province",
+   "country_code": "LK",
+   "tags": [
+    "city",
+    "beach"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:male",
+   "name": "Malé",
+   "region": "Kaafu Atoll",
+   "country_code": "MV",
+   "tags": [
+    "beach",
+    "island"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": [
+    "Maldives"
+   ]
+  },
+  {
+   "place_id": "fake:bangkok",
+   "name": "Bangkok",
+   "region": "Bangkok",
+   "country_code": "TH",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:phuket",
+   "name": "Phuket",
+   "region": "Phuket",
+   "country_code": "TH",
+   "tags": [
+    "beach",
+    "island"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:bali",
+   "name": "Bali",
+   "region": "Bali",
+   "country_code": "ID",
+   "tags": [
+    "beach",
+    "island",
+    "spiritual"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": [
+    "Denpasar",
+    "Ubud"
+   ]
+  },
+  {
+   "place_id": "fake:singapore",
+   "name": "Singapore",
+   "region": "Singapore",
+   "country_code": "SG",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:kuala-lumpur",
+   "name": "Kuala Lumpur",
+   "region": "Federal Territory of Kuala Lumpur",
+   "country_code": "MY",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:dubai",
+   "name": "Dubai",
+   "region": "Dubai",
+   "country_code": "AE",
+   "tags": [
+    "city",
+    "desert"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:hanoi",
+   "name": "Hanoi",
+   "region": "Hanoi",
+   "country_code": "VN",
+   "tags": [
+    "city",
+    "heritage"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:tokyo",
+   "name": "Tokyo",
+   "region": "Tokyo",
+   "country_code": "JP",
+   "tags": [
+    "city"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:istanbul",
+   "name": "Istanbul",
+   "region": "Istanbul",
+   "country_code": "TR",
+   "tags": [
+    "city",
+    "heritage"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:paris",
+   "name": "Paris",
+   "region": "Île-de-France",
+   "country_code": "FR",
+   "tags": [
+    "city",
+    "heritage"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:london",
+   "name": "London",
+   "region": "England",
+   "country_code": "GB",
+   "tags": [
+    "city",
+    "heritage"
+   ],
+   "kinds": [
+    "destination",
+    "city"
+   ],
+   "aliases": []
+  },
+  {
+   "place_id": "fake:zermatt",
+   "name": "Zermatt",
+   "region": "Valais",
+   "country_code": "CH",
+   "tags": [
+    "mountain",
+    "high_altitude"
+   ],
+   "kinds": [
+    "destination"
+   ],
+   "aliases": [
+    "Swiss Alps"
+   ]
+  }
+ ]
+}

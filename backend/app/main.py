@@ -17,6 +17,7 @@ from app.core.errors import ProblemDetails, register_exception_handlers
 from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware
 from app.db.session import create_engine, create_sessionmaker
+from app.services.places.factory import build_places_provider
 
 API_PREFIX = "/api/v1"
 
@@ -43,6 +44,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         responses={"default": {"model": ProblemDetails, "description": "Error (RFC 9457)"}},
     )
     app.state.settings = settings
+    # Built here, not lazily, so a misconfiguration stops the app at startup.
+    app.state.places_provider = build_places_provider(settings)
 
     # Middleware added last runs first: RequestContext wraps CORS, so even CORS
     # responses carry a request ID.

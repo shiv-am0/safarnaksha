@@ -40,14 +40,16 @@ uv run pytest -q -m "not db"           # skip tests that need Postgres
 uv run pytest tests/unit/solver -q     # solver only (fast, pure)
 uv run pytest tests/evals -m evals     # LIVE LLM evals; costs money; only when asked
 
-# Frontend (from /frontend)
+# Frontend (from /frontend). First time: cp .env.example .env.local (BACKEND_URL = your backend port)
 pnpm install
-pnpm dev
+pnpm dev                                # http://localhost:3000; /api/* is forwarded to BACKEND_URL
 pnpm format:check && pnpm lint && pnpm typecheck
 pnpm test                               # Vitest
 pnpm exec playwright install chromium   # once, before the first e2e run
-pnpm e2e                                # Playwright, against a production build on port 3100
-pnpm gen:api                            # regenerate TS types from backend OpenAPI (no server needed)
+pnpm e2e                                # Playwright: starts backend :8100 (fake providers, tripweaver_e2e DB) + frontend :3100
+                                        # needs `docker compose up -d db` and E2E_DATABASE_URL (from the root .env)
+pnpm gen:api                            # regenerate TS types from backend OpenAPI (no server needed;
+                                        # fields with a backend default are optional in TS)
 pnpm gen:tokens                         # regenerate design tokens from docs/design/system/tokens.json
 ```
 Generated files (`src/lib/api/types.ts`, `src/styles/tokens.generated.css`, `src/lib/tokens.generated.ts`) are never edited by hand; CI fails if they are stale.

@@ -1,134 +1,56 @@
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
-// TEMPORARY design check (Phase 2): proves tokens, fonts, dark mode and the shadcn mapping
-// are wired correctly. Replaced by the landing page in Phase 3.
+import { Icon } from "@/components/ui/icon";
+import { ContinuePlanningClient } from "@/features/client-screens";
 
-const SURFACES = [
-  "surface-page",
-  "surface-card",
-  "surface-sunken",
-  "surface-raised",
-] as const;
-const FILLS = ["brand", "brand-soft", "accent", "accent-soft"] as const;
-const STATUSES = [
-  { name: "success", label: "On budget" },
-  { name: "warning", label: "Near limit" },
-  { name: "danger", label: "Over budget" },
-] as const;
-const DAYS = [1, 2, 3, 4, 5, 6, 7] as const;
-const TYPE_STYLES = [
-  { className: "type-display", sample: "Seven slow days in Kerala" },
-  { className: "type-h1", sample: "Your Ladakh plan" },
-  { className: "type-h2", sample: "Day 3 · Munnar" },
-  { className: "type-h3", sample: "Tea estate walk" },
-  { className: "type-stat", sample: "₹1,24,500" },
+const MODES = [
   {
-    className: "type-body-lg",
-    sample: "What does a good morning look like on holiday?",
+    href: "/plan/new?mode=quick&fresh=1",
+    title: "Quick plan",
+    body: "11 questions, about 3 minutes. We fill in sensible defaults for the rest.",
+    icon: "leaf" as const,
   },
   {
-    className: "type-body",
-    sample: "We kept day 2 light so you can adjust to the altitude.",
+    href: "/plan/new?mode=deep&fresh=1",
+    title: "Deep plan",
+    body: "Around 30 questions, about 10 minutes. Stays, food, transport and the details.",
+    icon: "mountain" as const,
   },
-  { className: "type-label", sample: "Lock this stop" },
-  { className: "type-caption", sample: "Price checked 2 Dec 2026" },
-] as const;
+];
 
-function Swatch({ token }: { token: string }) {
+export default function HomePage() {
   return (
-    <li className="flex items-center gap-2">
-      <span
-        data-token={token}
-        className="size-8 rounded-sm border border-line"
-        style={{ backgroundColor: `var(--${token})` }}
-      />
-      <code className="type-caption text-ink-muted">{token}</code>
-    </li>
-  );
-}
-
-function ThemePanel({ theme }: { theme: "light" | "dark" }) {
-  return (
-    <section
-      data-theme={theme}
-      aria-label={`${theme} theme`}
-      className="flex flex-col gap-6 rounded-xl bg-surface-page p-4 text-ink sm:p-6"
-    >
-      <h2 className="type-h2">{theme === "light" ? "Light" : "Dark"}</h2>
-
-      <div className="flex flex-col gap-1">
-        {TYPE_STYLES.map((style) => (
-          <p key={style.className} className={style.className}>
-            {style.sample}
-          </p>
-        ))}
-      </div>
-
-      <ul className="grid grid-cols-2 gap-2">
-        {[...SURFACES, ...FILLS].map((token) => (
-          <Swatch key={token} token={token} />
-        ))}
-      </ul>
-
-      <ul className="flex flex-wrap gap-2" aria-label="Day colours">
-        {DAYS.map((day) => (
-          <li
-            key={day}
-            data-day={day}
-            className="flex size-9 items-center justify-center rounded-pill ring-2 ring-surface-card type-label"
-            style={{
-              backgroundColor: `var(--day-${day})`,
-              color: `var(--on-day-${day})`,
-            }}
-          >
-            {day}
-          </li>
-        ))}
-      </ul>
-
-      <ul className="flex flex-wrap gap-2">
-        {STATUSES.map((status) => (
-          <li
-            key={status.name}
-            className="rounded-pill px-3 py-1 type-label"
-            style={{
-              backgroundColor: `var(--${status.name}-soft)`,
-              color: `var(--${status.name})`,
-            }}
-          >
-            {status.label}
-          </li>
-        ))}
-      </ul>
-
-      <div className="flex flex-col gap-3 rounded-lg bg-surface-card p-4 shadow-1">
-        <p className="type-h3">Tea estate walk</p>
-        <p className="type-body-sm text-ink-muted">
-          About 45 minutes by cab · Estimate
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-10">
+      <div className="flex flex-col gap-3">
+        <h1 className="type-display">Trips that fit the way you travel</h1>
+        <p className="type-body-lg text-ink-muted">
+          Tell us who&apos;s going, what you love and how you like your days.
+          We&apos;ll plan around your pace and budget, with real places only.
         </p>
-        <div className="flex flex-wrap gap-2">
-          <Button>Build my trip</Button>
-          <Button variant="secondary">Edit answers</Button>
-          <Button variant="outline">Skip for now</Button>
-        </div>
       </div>
-    </section>
-  );
-}
-
-export default function DesignCheckPage() {
-  return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8">
-      <header>
-        <h1 className="type-display">TripWeaver</h1>
-        <p className="type-body text-ink-muted">
-          Design token check (temporary page).
+      <ContinuePlanningClient />
+      <section aria-labelledby="start-title" className="flex flex-col gap-3">
+        <h2 id="start-title" className="type-h3">
+          Start a new plan
+        </h2>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {MODES.map((mode) => (
+            <li key={mode.href}>
+              <Link
+                href={mode.href}
+                className="flex h-full flex-col gap-2 rounded-lg border border-line-strong bg-surface-card p-5 shadow-1 transition-colors duration-(--duration-fast) hover:border-brand hover:bg-brand-soft"
+              >
+                <Icon icon={mode.icon} size={28} className="text-brand" />
+                <span className="type-h3">{mode.title}</span>
+                <span className="type-body text-ink-muted">{mode.body}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="type-caption text-ink-muted">
+          You can switch from quick to deep at any time. No sign-up needed.
         </p>
-      </header>
-      <div className="grid gap-6 md:grid-cols-2">
-        <ThemePanel theme="light" />
-        <ThemePanel theme="dark" />
-      </div>
+      </section>
     </main>
   );
 }
