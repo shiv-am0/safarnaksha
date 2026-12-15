@@ -230,7 +230,7 @@ TripBrief
 
 ### 6.1 Model & framework usage
 - **LLM layer: Pydantic AI** (D-010). Every LLM step is a Pydantic AI agent with a typed `output_type`, so outputs are validated and retried on schema failure. It is model-agnostic (fallback provider possible), and its test models allow no-network unit tests. Orchestration of P0–P8 is plain async Python, not a graph framework.
-- **Main model (P1, P5, edit interpretation):** Sonnet-class via `LLM_MODEL_MAIN`. **Fast model (P0 suggestions, P3 scoring, P7 text repair):** Haiku-class via `LLM_MODEL_FAST`. IDs only in config (current at time of writing: `claude-sonnet-5-5`, `claude-haiku-5-5`; **VERIFY** at build time).
+- **Main model (P1, P5, edit interpretation):** a mid/large model via `LLM_MODEL_MAIN`. **Fast model (P0 suggestions, P3 scoring, P7 text repair):** a small model via `LLM_MODEL_FAST`. Either may be OpenAI or Anthropic (`openai:…` / `anthropic:…`, D-022). IDs only in config; defaults are chosen by eval in Phase 4b.
 - **Prompt caching:** static system prompts and schemas come first in every request (cacheable prefix); TripBrief and candidates come after.
 - **Solver: Google OR-Tools** routing library (`ortools`), pure Python, CPU-only. Target: < 1 s per day (ESTIMATE, to be measured).
 - **Billing reminder:** Claude Pro does not cover API usage; the product needs an Anthropic Console key.
@@ -329,7 +329,7 @@ Layout: a sticky trip header (title, dates, travellers, budget gauge, match scor
 |---|---|---|
 | **Overview** | Hero image, why-this-plan, mood/type tags, match score breakdown (radar chart), weather snapshot, top 3 highlights | Click a highlight to jump to its block |
 | **Itinerary timeline** | Day tabs; vertical timeline of blocks with time, duration, cost, travel-to-next connector, "why this fits you" chips, preference score, rating | Drag to reorder (manual), lock/unlock, delete, "swap" (shows best unscheduled candidates from `candidate_pool`), "Edit with AI" on a day or block |
-| **Map** | Markers coloured by day, route polylines per day, stay markers | Hovering or clicking a marker highlights its card and vice versa; filter by day |
+| **Map** [v1] (D-023) | Markers coloured by day, route polylines per day, stay markers | Hovering or clicking a marker highlights its card and vice versa; filter by day |
 | **Budget** | Donut by category, bar chart per day, budget-vs-estimate gauge, assumptions, savings tips | [v1] "What-if" slider (−30%…+30%) that triggers an AI edit |
 | **Intensity curve** | Line chart of intensity per day against the user's pace preference | Click a day to open it |
 | **Stays** | Cards per stay base: area, price band, why recommended, trade-offs, map pin, search links | Swap stay (AI), lock |
@@ -398,12 +398,12 @@ When the user picks "Suggest for me", return 3 options, each with: name, why it 
 |---|---|---|
 | LLM | Claude API (Anthropic Console key) | Separate from Claude Pro billing. |
 | Places / POIs / grounding | **Google Places API (New)**: Text Search, Place Details, Photos | Free monthly usage per SKU, then pay-as-you-go. Use field masks. **Caching:** `place_id` may be stored; most other content only short-term per the Maps Service Terms, so don't build a permanent copy of Google data. **VERIFY** exact caching periods. |
-| Routing matrix (solver input) | Google Routes API (route matrix) **or** self-hosted OSRM on OpenStreetMap | Needed for realistic mountain and city travel times. Haversine × terrain factor is the fallback. Decide in Phase 0 by cost and terms (Google content may need to be shown with a Google map). **VERIFY**. |
+| Routing matrix (solver input) | **MVP: haversine × terrain speed factor + buffer** (D-023). [v1] OpenRouteService or self-hosted OSRM | A routing API returns in v1 for realistic mountain and city travel times. |
 | Solver | Google OR-Tools (open source, Apache-2.0) | Routing with time windows and optional visits. No external service. |
 | **Own POI enrichment** (moat) | `poi_enrichment` table keyed by place_id | Our own tags: altitude, permit needed, stroller-friendly, sunset spot, road condition notes, best season. Curated by the founder and testers, plus LLM-drafted and human-approved. This data is ours. |
 | Freshness check [v1] | Claude API web search tool | 1–3 targeted searches per trip (pass/road status, festivals, closures) → cited risk notes. $10 per 1,000 searches plus tokens (**VERIFY**). |
-| Maps rendering | Google Maps JS **or** MapLibre GL with a tile provider | Decide in Phase 0 by cost and terms. Google's terms may require Places data to be shown on a Google map; **VERIFY**. |
-| Weather / climate | Forecast for trips ≤ 14 days away; climate normals otherwise | Candidate providers: Open-Meteo and others. **VERIFY** commercial-use terms. |
+| Maps rendering [v1] | Google Maps JS (Google's terms require Places results shown on a map to be on a Google map) | No map in the MVP (D-023). |
+| Weather / climate [v1] | Forecast for trips ≤ 14 days away; climate normals otherwise | Not in the MVP (D-023). Candidate: Open-Meteo; check commercial-use terms. |
 | Hotels (live prices/booking) | **Not in MVP.** Show grounded hotels with *estimated* price bands plus search links | Amadeus closed its self-service APIs in July 2026, and Booking.com's Demand API needs a managed affiliate contract. Self-serve options such as LiteAPI exist; evaluate for v2. **VERIFY**. |
 | Flights | **Not in MVP**; show rough travel-time and cost estimates, labelled | Evaluate for v2. |
 | PDF export | Server-side HTML→PDF (e.g. Playwright/Chromium) or a client-side print stylesheet | Decide in Phase 5. |

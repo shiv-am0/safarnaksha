@@ -18,11 +18,11 @@ Add new entries at the bottom. Never delete old entries; supersede them instead.
 - **Consequences:** Easy to unit-test with fixtures, easy to measure per step. Less "magic" flexibility.
 - **Revisit when:** You need dynamic tool use the pipeline can't express (e.g. live booking negotiation). Then evaluate an agent loop for that one feature, and learn LangGraph there.
 
-## D-003: Google Places API (New) for grounding · `proposed` · 2026-12-11
+## D-003: Google Places API (New) for grounding · `accepted` · 2026-12-11 (accepted 2026-12-15)
 - **Context:** The top product risk is hallucinated places and hotels. We need real IDs, coordinates, hours and photos.
-- **Decision (proposed):** Places Text Search + Details + Photos with strict field masks, plus a Postgres cache.
+- **Decision:** Places Text Search + Details + Photos with strict field masks, plus a Postgres cache (`place_id` kept; other content short-lived, per Google's terms). Daily quota caps and a budget alert in Cloud Console keep usage inside the free monthly per-SKU allowance at tester scale. With no map in the MVP (D-023), Places content is shown with the Google logo and required attributions.
 - **Consequences:** Pay-as-you-go cost beyond the free monthly usage; caching and display terms must be respected.
-- **To resolve in Phase 0:** current pricing per SKU, caching limits, and whether a Google map is required for display. Compare with at least one alternative (e.g. Foursquare or OSM-based options).
+- **Resolved 2026-12-15:** compared with Geoapify, Foursquare Open Source Places and Photon (OpenStreetMap-based); Google has the best Indian opening hours, ratings and photos, which scoring and the solver depend on. Results shown on a map must use a Google map (relevant when a map returns, v1). The fake provider (D-020) stays for tests and local dev.
 
 ## D-004: No live hotel or flight booking in MVP · `accepted` · 2026-12-11
 - **Context:** Amadeus closed its self-service APIs in July 2026; Booking.com's Demand API requires a managed affiliate contract. Bookings add payments, refunds and support load.
@@ -127,3 +127,21 @@ Add new entries at the bottom. Never delete old entries; supersede them instead.
 - **Decision:** A conditional question is asked in both modes whenever its rule holds (rules in `frontend/src/features/questionnaire/branching.ts`). A Quick-mode trek therefore also asks fitness and altitude comfort. Quick mode has 11 essential questions (PRD §5.2 "E"), plus any triggered conditionals.
 - **Consequences:** Quick mode can be 1–3 questions longer for some trips; safety-relevant answers aren't silently defaulted.
 - **Revisit when:** Testers find Quick mode too long; then keep only fitness and altitude in Quick mode.
+
+## D-022: LLM provider from config; OpenAI and Anthropic both supported · `accepted` · 2026-12-15
+- **Context:** The owner has an OpenAI key and may also use Anthropic. D-010 made Pydantic AI the model-agnostic LLM layer.
+- **Decision:** `LLM_MODEL_MAIN` and `LLM_MODEL_FAST` hold Pydantic AI model strings with the provider prefix (`openai:<model>` or `anthropic:<model>`). Each provider's key (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`) is required only if a configured model uses it; the app refuses to start otherwise. Main and fast models may come from different providers.
+- **Consequences:** Switching providers is an `.env` change; Phase 4b evals compare models on the golden set before choosing defaults. Costs are logged per call with per-provider prices from config. Provider-only features (e.g. a vendor's web search) stay out of the MVP.
+- **Revisit when:** one provider is clearly better and simpler to keep alone.
+
+## D-023: No map, routing service or weather in the MVP · `accepted` · 2026-12-15
+- **Context:** The owner wants the leanest MVP. Map display, a travel-time matrix API and weather each add an account, keys, terms and cost.
+- **Decision:** For the MVP, travel times come from straight-line (haversine) distance × a terrain speed factor + buffer time, the solver's planned fallback. The dashboard has no map module; places link out by `place_id`/coordinates. No weather provider: `season_context` stays empty. All three return in v1 behind provider interfaces (Google Maps JS for display when Places data is mapped; OpenRouteService or self-hosted OSRM for travel times; Open-Meteo for weather were the candidates).
+- **Consequences:** Fewer moving parts and no extra costs. Mountain and city travel times are rougher; conservative terrain factors and buffers keep days feasible, and tester feedback tunes them. No visual map until v1.
+- **Revisit when:** testers report unrealistic travel times or ask for a map; then v1.
+
+## D-024: MVP screens built from the design system, without Claude Design screens · `accepted` · 2026-12-15
+- **Context:** Standalone Claude Design closed on 14 Dec 2026, and the owner prefers not to wait for screen designs.
+- **Decision:** Remaining screens (generating, dashboard, edit drawer) are built directly from the design system in `docs/design/system/` and its README rules, as the Phase 3 screens were. They are reviewed through Playwright screenshots at 375 px and 1280 px.
+- **Consequences:** No design step blocks Phases 5 and 6. Layouts may change if screens are designed later.
+- **Revisit when:** a designer or Claude Design screens are available after the MVP.
