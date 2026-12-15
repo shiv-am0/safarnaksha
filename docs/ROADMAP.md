@@ -31,7 +31,8 @@ Phase 1 Design ───┼─► Phase 2 Foundations ─► Phase 3 Questionnai
 | 1 Design | **Partly done.** D1 design system imported and committed (`c83f51a`). Not done: D2 screens, D3 prototype, 5-person test. |
 | 2 Foundations | **Done** (merged in PR #1, 2026-12-14; CI green on GitHub). Backend skeleton, DB + first migration, Docker Compose, frontend with design tokens, `gen:api`, CI, `.claude/` config. |
 | 3 Questionnaire | **Done** (merged in PR #2, 2026-12-15). Trips API (anonymous tokens, versioned answers, TripBrief), fake place autocomplete, landing → questionnaire (Quick/Deep, branching, autosave) → review → saved trip. UI built from the design system before the Claude Design screens exist. |
-| 4–7 | Not started. MVP scope cuts (D-023, D-024): no map, routing API or weather; screens built from the design system. |
+| 4a Solver | **Built** on `feat/phase-4a-solver` (2026-12-15): OR-Tools day scheduler, relaxation, trip scheduler, critics, TripBrief → day constraints. 30/30 synthetic days solve; max 0.65 s per day (D-025). |
+| 4b–7 | Not started. MVP scope cuts (D-023, D-024): no map, routing API or weather; screens built from the design system. |
 
 **My recommended changes to the build plan's order** (*Opinion*):
 1. **Don't let Phase 0 block Phase 2.** Phase 2 (project skeleton, database, CI) uses no paid provider. Provider choices (Places, map, routing, tracing) are needed first in **Phase 4b** (Places, routing, tracing) and **Phase 5** (map). Finish R2/R3 while Phase 2 is underway.

@@ -145,3 +145,15 @@ Add new entries at the bottom. Never delete old entries; supersede them instead.
 - **Decision:** Remaining screens (generating, dashboard, edit drawer) are built directly from the design system in `docs/design/system/` and its README rules, as the Phase 3 screens were. They are reviewed through Playwright screenshots at 375 px and 1280 px.
 - **Consequences:** No design step blocks Phases 5 and 6. Layouts may change if screens are designed later.
 - **Revisit when:** a designer or Claude Design screens are available after the MVP.
+
+## D-025: Solver rules and assumptions (Phase 4a) · `accepted` · 2026-12-15
+- **Context:** The day scheduler (OR-Tools routing, D-009) needs concrete numbers and rules; the owner asked for sensible defaults, recorded here so they can be tuned from tester feedback.
+- **Decision:**
+  - *Travel (D-023):* straight-line km × 1.35 detour ÷ speed (mountain 22, city 18, other 35 km/h) + 5 min per leg; places closer than 150 m are a 3-minute walk.
+  - *Day:* starts 7:00 / 9:00 / 10:30 by morning rhythm; back at the stay by 21:30 (night owls 23:00). Lunch 12:30–14:30, dinner 19:30–21:30 (night owls 20:00–22:30), 60 minutes each. Stops per day = effective pace (3/4/6, meals not counted). "No travel limit" = 8 hours.
+  - *Budget:* the per-day cap is 35% of the per-person daily budget and counts activities only; no cap when the budget doesn't cover activities.
+  - *Objective:* skipping a place costs 30 + 300 × its preference score (in travel minutes); skipping a meal costs 1,000,000; a meal placeholder (no known restaurant) costs 30 extra, so real restaurants win.
+  - *Relaxation order*, used only when locked or must-visit stops can't fit: lift the travel cap → end the day 60 min later → drop the budget cap → drop must-visits. Only the steps that were needed are kept and shown to the traveller. Locked stops are never moved.
+  - *Search:* parallel cheapest insertion, then guided local search stopped after 50 solutions (deterministic). A quick check of mandatory stops alone detects impossible days fast. 2 s safety cap.
+- **Consequences:** 30 synthetic days all solve and pass the critics; median 0.35 s, slowest 0.65 s per day. Numbers live in `services/solver/day_scheduler.py`, `matrix.py`, `relaxation.py` and `services/planner/day_constraints.py`.
+- **Revisit when:** testers report unrealistic days (tune speeds, windows, shares), or a routing API arrives (v1).
