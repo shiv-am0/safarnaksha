@@ -1,7 +1,8 @@
 """Inputs and outputs of the day scheduler (PRD §6 P4). Pure data, no I/O.
 
-Units: times are whole minutes since midnight (9:30 am = 570); money is whole rupees per
-person. The planner (Phase 4b) converts places, hours and prices into these.
+Units: times are whole minutes since midnight (9:30 am = 570); money is whole units of the
+trip's currency, per person (rupees for most trips). The planner (Phase 4b) converts
+places, hours and prices into these.
 """
 
 import itertools

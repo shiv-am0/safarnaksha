@@ -37,7 +37,8 @@ uv run uvicorn app.main:create_app --factory --reload
 uv run ruff check . && uv run ruff format --check . && uv run mypy app scripts tests
 uv run pytest -q                       # unit + integration (no live LLM); DB tests need `docker compose up -d db`
 uv run pytest -q -m "not db"           # skip tests that need Postgres
-uv run pytest tests/unit/solver -q     # solver only (fast, pure)
+uv run pytest tests/unit/solver -q     # solver only (pure; ~15 s incl. 30 synthetic days)
+uv run python -m scripts.solve_demo    # print a solved sample day as a timetable
 uv run pytest tests/evals -m evals     # LIVE LLM evals; costs money; only when asked
 
 # Frontend (from /frontend). First time: cp .env.example .env.local (BACKEND_URL = your backend port)

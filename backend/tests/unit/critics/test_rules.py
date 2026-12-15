@@ -4,7 +4,7 @@ import pytest
 
 from app.services.critics.rules import LockedSlot, check_day, check_trip, hard_violations
 from app.services.solver.day_scheduler import solve_day
-from app.services.solver.models import DaySchedule, LockedVisit, Visit
+from app.services.solver.models import DaySchedule, LockedVisit, Relaxation, Visit
 from tests.fixtures.solver.places import (
     CAFE_1947,
     HADIMBA,
@@ -75,9 +75,9 @@ def test_missing_meal_is_caught_unless_skipped_on_purpose(solved: DaySchedule) -
     assert "meals" in rules(no_lunch)
 
     skipped = no_lunch.model_copy(
-        update={"status": "relaxed", "relaxed": ({"code": "meal_skipped", "reason": "x"},)}
+        update={"status": "relaxed", "relaxed": (Relaxation(code="meal_skipped", reason="x"),)}
     )
-    assert "meals" not in rules(DaySchedule.model_validate(skipped.model_dump()))
+    assert "meals" not in rules(skipped)
 
 
 def test_too_many_stops_is_caught(solved: DaySchedule) -> None:

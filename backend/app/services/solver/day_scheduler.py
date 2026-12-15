@@ -286,7 +286,11 @@ def _solve(
     _one_meal_per_restaurant(routing, solver, manager, nodes)
 
     params = pywrapcp.DefaultRoutingSearchParameters()
-    params.first_solution_strategy = routing_enums_pb2.FirstSolutionStrategy.PATH_CHEAPEST_ARC
+    # Insertion copes with optional stops around pinned (locked) times; a greedy path
+    # (PATH_CHEAPEST_ARC) failed on 1 of 30 synthetic days that had a valid answer.
+    params.first_solution_strategy = (
+        routing_enums_pb2.FirstSolutionStrategy.PARALLEL_CHEAPEST_INSERTION
+    )
     params.local_search_metaheuristic = (
         routing_enums_pb2.LocalSearchMetaheuristic.GUIDED_LOCAL_SEARCH
     )
@@ -359,8 +363,25 @@ def _attempt(
             relaxed.append(result[1])
     problem = _build_problem(day, candidates, limits)
     minutes, kms = build_matrices([n.point for n in problem.nodes], travel)
-    solved = _solve(day, problem, limits, minutes)
+    # Quick check first: can the mandatory stops (locked, must-visit) fit on their own?
+    # If not, the full search would only spend its time budget proving that.
+    solved = (
+        _solve(day, problem, limits, minutes)
+        if _mandatory_fit(day, problem, limits, minutes)
+        else None
+    )
     return _Attempt(limits, tuple(relaxed), problem, minutes, kms, solved)
+
+
+def _mandatory_fit(
+    day: DayConstraints, problem: _Problem, limits: Limits, minutes: list[list[int]]
+) -> bool:
+    keep = [i for i, n in enumerate(problem.nodes) if n.kind in ("start", "end") or n.mandatory]
+    if len(keep) == 2:
+        return True  # nothing mandatory: dropping every optional stop is always possible
+    core = _Problem(tuple(problem.nodes[i] for i in keep), problem.meal_slots)
+    core_minutes = [[minutes[i][j] for j in keep] for i in keep]
+    return _solve(day, core, limits, core_minutes) is not None
 
 
 def solve_day(
