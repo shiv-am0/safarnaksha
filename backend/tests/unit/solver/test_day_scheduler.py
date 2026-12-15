@@ -126,6 +126,16 @@ def test_no_candidates_still_holds_meal_times() -> None:
     assert [v.meal for v in schedule.visits] == ["lunch", "dinner"]
 
 
+def test_one_restaurant_serves_one_meal_and_a_placeholder_holds_the_other() -> None:
+    schedule = solve_day(day(), [CAFE_1947])
+
+    meals = {v.meal: v for v in schedule.visits if v.meal}
+    assert set(meals) == {"lunch", "dinner"}
+    assert sum(m.place_id == "cafe_1947" for m in meals.values()) == 1
+    assert sum(m.kind == "meal_break" for m in meals.values()) == 1
+    assert schedule.relaxed == ()
+
+
 def test_restaurants_fill_meals_and_are_not_repeated() -> None:
     schedule = solve_day(day(), [CAFE_1947, JOHNSONS])
 

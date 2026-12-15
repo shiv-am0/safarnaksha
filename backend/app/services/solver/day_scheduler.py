@@ -46,6 +46,8 @@ PENALTY_PER_SCORE = 300
 MEAL_PENALTY = 1_000_000
 # A meal break placeholder (no restaurant known yet) assumes eating near the route.
 MEAL_BREAK_TRAVEL_MINUTES = 10
+# Objective cost of using a placeholder instead of a known restaurant.
+MEAL_BREAK_EXTRA_COST = 30
 # Measured on a 25-candidate day: 50 solutions reach the same quality as 300 in ~0.4 s
 # (300 runs into the 2 s cap, which would also make results timing-dependent).
 SOLUTION_LIMIT = 50
@@ -179,10 +181,11 @@ def _build_problem(
                 meal_nodes.append(
                     _Node("meal", candidate, day.meal_minutes, windows, candidate, slot)
                 )
-        if not meal_nodes:  # no restaurant known for this slot: hold the time with a placeholder
-            meal_nodes.append(
-                _Node("meal_break", day.start, day.meal_minutes, (slot_window,), None, slot)
-            )
+        # Always offer a placeholder too: if no restaurant fits (or the only one is taken by
+        # the other meal), the time is still held for eating near the route.
+        meal_nodes.append(
+            _Node("meal_break", day.start, day.meal_minutes, (slot_window,), None, slot)
+        )
         nodes.extend(meal_nodes)
 
     nodes.append(_Node("end", day.end_point, 0, ((day.day_start, limits.day_end),)))
@@ -235,7 +238,13 @@ def _solve(
 
     travel_index = routing.RegisterTransitCallback(travel_cb)
     time_index = routing.RegisterTransitCallback(time_cb)
-    routing.SetArcCostEvaluatorOfAllVehicles(travel_index)
+
+    def arc_cost_cb(i: int, j: int) -> int:
+        # Objective = travel, plus a small extra for placeholders so real restaurants win.
+        extra = MEAL_BREAK_EXTRA_COST if nodes[node(j)].kind == "meal_break" else 0
+        return travel_cb(i, j) + extra
+
+    routing.SetArcCostEvaluatorOfAllVehicles(routing.RegisterTransitCallback(arc_cost_cb))
 
     routing.AddDimension(time_index, MINUTES_PER_DAY, MINUTES_PER_DAY, False, "time")
     time_dim = routing.GetDimensionOrDie("time")
@@ -249,8 +258,9 @@ def _solve(
     if limits.budget_cap is not None:
 
         def cost_cb(i: int) -> int:
-            candidate = nodes[node(i)].candidate
-            return candidate.cost.low if candidate else 0
+            # The cap is the activities' share of the budget; meals are budgeted separately.
+            n = nodes[node(i)]
+            return n.candidate.cost.low if n.candidate and n.kind == "activity" else 0
 
         routing.AddDimension(
             routing.RegisterUnaryTransitCallback(cost_cb), 0, limits.budget_cap, True, "cost"

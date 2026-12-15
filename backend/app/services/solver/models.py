@@ -98,7 +98,8 @@ class DayConstraints(FrozenModel):
     meal_minutes: Annotated[int, Field(ge=20, le=180)] = 60
     max_stops: Annotated[int, Field(ge=0, le=12)]  # activities only; meals don't count
     max_travel_minutes: Annotated[int, Field(ge=0)] | None = None
-    budget_cap: Annotated[int, Field(ge=0)] | None = None  # rupees per person, this day
+    # Activities' share of the budget: rupees per person, this day (meals not included).
+    budget_cap: Annotated[int, Field(ge=0)] | None = None
     locked: tuple[LockedVisit, ...] = ()
     must_visit: tuple[str, ...] = ()
 
