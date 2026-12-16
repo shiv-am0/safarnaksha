@@ -1,4 +1,4 @@
-# PRD — TripWeaver (working name): Deep AI Travel Planner
+# PRD — Safarnaksha: Deep AI Travel Planner
 
 | Field | Value |
 |---|---|

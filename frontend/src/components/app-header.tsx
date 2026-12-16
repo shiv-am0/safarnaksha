@@ -6,7 +6,7 @@ export function AppHeader() {
     <header className="border-b border-line bg-surface-card">
       <div className="mx-auto flex max-w-3xl items-center px-4 py-3">
         <Link href="/" className="type-h3 text-ink">
-          TripWeaver
+          Safarnaksha
         </Link>
       </div>
     </header>

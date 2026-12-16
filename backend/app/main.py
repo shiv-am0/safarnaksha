@@ -37,7 +37,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         await engine.dispose()
 
     app = FastAPI(
-        title="TripWeaver API",
+        title="Safarnaksha API",
         version="0.1.0",
         lifespan=lifespan,
         # Every route may return a problem+json error; document that shape once.

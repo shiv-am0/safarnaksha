@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { TripClient } from "@/features/client-screens";
 
 export const metadata: Metadata = {
-  title: "Your trip · TripWeaver",
+  title: "Your trip · Safarnaksha",
   robots: { index: false },
 };
 

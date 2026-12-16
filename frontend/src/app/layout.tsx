@@ -20,7 +20,7 @@ const mukta = Mukta({
 });
 
 export const metadata: Metadata = {
-  title: "TripWeaver",
+  title: "Safarnaksha",
   description: "Deep AI travel planner for Indian travellers.",
 };
 

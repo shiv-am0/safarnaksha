@@ -1,6 +1,6 @@
 # Local development: Postgres + the backend API (frontend runs with `pnpm dev`).
 # Usage: cp .env.example .env && docker compose up -d
-name: tripweaver
+name: safarnaksha
 
 services:
   db:

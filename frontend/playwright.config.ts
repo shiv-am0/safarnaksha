@@ -5,7 +5,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 /*
  * End-to-end tests run the real stack with fake providers (no paid APIs):
- *   backend  uvicorn on :8100, against the separate tripweaver_e2e database
+ *   backend  uvicorn on :8100, against the separate safarnaksha_e2e database
  *   frontend production build (next build + next start) on :3100, forwarding /api to :8100
  * Ports differ from dev (8000/3000) so a running dev setup doesn't clash.
  * Needs Postgres running: `docker compose up -d db` (CI provides a service container).

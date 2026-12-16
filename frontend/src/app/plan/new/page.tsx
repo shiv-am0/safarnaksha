@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { PageSkeleton } from "@/components/page-skeleton";
 import { QuestionnaireClient } from "@/features/client-screens";
 
-export const metadata: Metadata = { title: "Plan your trip · TripWeaver" };
+export const metadata: Metadata = { title: "Plan your trip · Safarnaksha" };
 
 export default function NewPlanPage() {
   return (

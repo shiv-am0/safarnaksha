@@ -1,4 +1,4 @@
-# TripWeaver roadmap: phase-wise build plan and study list
+# Safarnaksha roadmap: phase-wise build plan and study list
 
 Written 2026-12-13. Companion to `BUILD_PLAN.md` (prompts per phase) and `PRD.md` (what to build).
 
