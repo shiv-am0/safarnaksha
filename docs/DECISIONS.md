@@ -157,3 +157,9 @@ Add new entries at the bottom. Never delete old entries; supersede them instead.
   - *Search:* parallel cheapest insertion, then guided local search stopped after 50 solutions (deterministic). A quick check of mandatory stops alone detects impossible days fast. 2 s safety cap.
 - **Consequences:** 30 synthetic days all solve and pass the critics; median 0.35 s, slowest 0.65 s per day. Numbers live in `services/solver/day_scheduler.py`, `matrix.py`, `relaxation.py` and `services/planner/day_constraints.py`.
 - **Revisit when:** testers report unrealistic days (tune speeds, windows, shares), or a routing API arrives (v1).
+
+## D-026: Product name is Safarnaksha · `accepted` · 2026-12-16
+- **Context:** "TripWeaver" was a working name and is already used by others; "Tripweave" (App Store) and "RoamWeave" (a travel planner) are also too close.
+- **Decision:** The product is **Safarnaksha** (*safar* = journey, *naksha* = map or layout). It replaces the old name everywhere the repo owns it: UI text, page titles, API title, package names, docs, the Docker Compose project, and the Postgres user and database names. The Claude Design export in `docs/design/system/` stays as exported; its `TripWeaver.*` names mean Safarnaksha (see `docs/design/README.md`).
+- **Consequences:** On 16 Dec 2026, safarnaksha.com, .in and .app were unregistered and a web search found no product with this name; a trademark search (IP India, classes 9, 39 and 42) is still to be done by the owner. Local setups must update `.env` and start a new Compose project, because the database volume name changes; the old volume is kept until deleted by hand. The GitHub repo and the local folder keep the name `tripweaver` until the owner renames them.
+- **Revisit when:** the trademark search finds a conflict.

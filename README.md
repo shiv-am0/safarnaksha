@@ -1,4 +1,4 @@
-# TripWeaver
+# Safarnaksha
 
 A deep AI travel planner: an adaptive questionnaire produces a grounded, validated itinerary shown as an interactive dashboard. See `docs/PRD.md` for what we're building and `docs/ROADMAP.md` for the phase plan.
 

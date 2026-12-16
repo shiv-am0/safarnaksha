@@ -1,4 +1,4 @@
-# R&D Report: How to build TripWeaver better
+# R&D Report: How to build Safarnaksha better
 
 | Field | Value |
 |---|---|
@@ -11,7 +11,7 @@
 
 ## 1. Executive summary
 
-1. **The core architecture should change.** The research is consistent: LLMs alone are bad at multi-constraint itinerary planning, and "LLM + solver/verifier" designs are dramatically better. TripWeaver should use an **LLM-Modulo / neuro-symbolic pipeline**. The LLM understands preferences, picks and scores candidates and writes the narrative. A deterministic **optimizer (Google OR-Tools)** decides order, timing and routing. Critics validate the result. *(This replaces "LLM writes the full schedule, validator checks it" in PRD v0.1.)*
+1. **The core architecture should change.** The research is consistent: LLMs alone are bad at multi-constraint itinerary planning, and "LLM + solver/verifier" designs are dramatically better. Safarnaksha should use an **LLM-Modulo / neuro-symbolic pipeline**. The LLM understands preferences, picks and scores candidates and writes the narrative. A deterministic **optimizer (Google OR-Tools)** decides order, timing and routing. Critics validate the result. *(This replaces "LLM writes the full schedule, validator checks it" in PRD v0.1.)*
 2. **Framework: Pydantic AI + plain Python orchestration for MVP.** Not LangGraph, not Pi, not the Claude Agent SDK. The workflow is mostly a fixed pipeline, not an open-ended agent; Pydantic AI fits our FastAPI/Pydantic stack, and it supports durable execution and the AG-UI streaming protocol when we need them. LangGraph is a strong second choice; you can learn it through a planned spike on the edit agent (§5.6).
 3. **Edits become constraint changes, not rewrites.** "Make day 3 relaxed" becomes `{day: 3, pace: relaxed}`, the solver re-plans, and the LLM rewrites the text. This is more reliable and cheaper than regenerating JSON.
 4. **Positioning:** Google (Canvas in AI Mode), Mindtrip, Layla and MakeMyTrip's Myra all compete on *conversation + booking*. Our gap is **constraint-correct, explainable plans for complex groups and hard terrain** (families with kids or seniors, treks, road trips, offbeat Himalayan travel), where generic planners fail. **Recommended launch wedge: offbeat mountain and road trips in India.**
@@ -42,7 +42,7 @@ These are exactly where constraint-solving beats chat, and they are under-served
 
 ## 3. What the research says about LLM trip planning
 
-| Finding | Evidence | Implication for TripWeaver |
+| Finding | Evidence | Implication for Safarnaksha |
 |---|---|---|
 | Pure LLM agents fail at multi-constraint travel planning | TravelPlanner benchmark: GPT-4-Turbo + ReAct reached **0.6%** final pass rate (Xie et al., 2024) | Don't let the LLM own the schedule |
 | LLM + formal solver nearly solves that benchmark | Neuro-symbolic SMT approach: **97%** pass rate on TravelPlanner (Hao et al., cited in ChinaTravel) | Use a solver for the hard constraints |
@@ -110,7 +110,7 @@ Generation is a **known, fixed sequence** (P1–P7). An autonomous tool-calling 
 
 ### 5.2 Comparison
 
-| Option | What it is (FACT) | Fit for TripWeaver (OPINION) |
+| Option | What it is (FACT) | Fit for Safarnaksha (OPINION) |
 |---|---|---|
 | **Pydantic AI** | Python, MIT. Typed agents and structured outputs; durable execution on Temporal, DBOS, Prefect or Restate; supports the AG-UI protocol; Pydantic Evals | **Best fit.** Same mental model as FastAPI/Pydantic; typed outputs; model-agnostic (fallback provider possible); test models for no-network tests; growth path to durability and AG-UI without a rewrite |
 | **LangGraph** | Graph-based agent runtime; 1.0 (Oct 2025) with durable state, streaming and human-in-the-loop as first-class, no breaking changes until 2.0. Temporal notes checkpoints alone are not full durable execution (a run lives in one process) | **Strong second.** Great when control flow branches and loops with interrupts. More concepts to learn; overkill for a linear pipeline. High job-market signal. Good candidate for the edit agent if it grows |

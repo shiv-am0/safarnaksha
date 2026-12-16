@@ -1,4 +1,4 @@
-# BUILD_PLAN: Building TripWeaver end-to-end with Claude
+# BUILD_PLAN: Building Safarnaksha end-to-end with Claude
 
 This is the "how" companion to `PRD.md` (the "what"). It maps each phase to the Claude tool that fits it best and gives you **paste-ready prompts**.
 
@@ -21,7 +21,7 @@ This is the "how" companion to `PRD.md` (the "what"). It maps each phase to the 
 
 | Tool | Use it for | Don't use it for |
 |---|---|---|
-| **Claude Project** ("TripWeaver HQ") | Your product brain: holds PRD, decisions, research reports, prompt drafts. All PM discussion, prompt iteration and "should we…?" questions happen here. | Writing app code |
+| **Claude Project** ("Safarnaksha HQ") | Your product brain: holds PRD, decisions, research reports, prompt drafts. All PM discussion, prompt iteration and "should we…?" questions happen here. | Writing app code |
 | **Research** (in a chat inside the Project) | Multi-source, cited research: competitors, APIs, pricing and terms, costs | Quick single facts (normal web search is enough) |
 | **Claude Design** | Design system + high-fidelity screens + clickable prototype; hands designs to Claude Code | Final production code |
 | **Claude Docs** (optional) | Keeping PRD/specs as shareable docs that testers or a co-founder can comment on | The repo copy (the repo stays the source of truth for Claude Code) |
@@ -35,12 +35,12 @@ This is the "how" companion to `PRD.md` (the "what"). It maps each phase to the 
 ## 3. Phase 0: Research & decisions (≈2–3 days)
 
 ### 3.1 Set up the Project
-1. Create a Claude Project called **TripWeaver HQ**.
+1. Create a Claude Project called **Safarnaksha HQ**.
 2. Upload `PRD.md`, `DECISIONS.md` and this `BUILD_PLAN.md` to its knowledge.
 3. Paste these **Project instructions**:
 
 ```
-You are my AI product manager and technical advisor for TripWeaver, a deep AI travel planner.
+You are my AI product manager and technical advisor for Safarnaksha, a deep AI travel planner.
 The project knowledge contains the PRD, decision log and build plan: treat them as the current truth.
 - Challenge my assumptions; point out scope creep against the MVP list in PRD §3.
 - Separate verified facts (with source and date), estimates, and opinions.
@@ -56,12 +56,12 @@ The project knowledge contains the PRD, decision log and build plan: treat them 
 Research AI and offline trip-planning products used by Indian travellers in December 2026 for Himalayan, offbeat
 and road trips (e.g. MakeMyTrip Myra, Thrillophilia, Indiahikes, local tour operators' planners, YouTube/Instagram
 creator itineraries). For each: how plans are built, how they handle altitude, permits, road status and weather,
-pricing, and what users complain about. List 5 underserved needs TripWeaver can own. Cite sources with dates.
+pricing, and what users complain about. List 5 underserved needs Safarnaksha can own. Cite sources with dates.
 ```
 
 **R2: Data providers & terms**
 ```
-For TripWeaver's MVP (PRD §11), compare providers for: (1) places/POI grounding (Google Places API New,
+For Safarnaksha's MVP (PRD §11), compare providers for: (1) places/POI grounding (Google Places API New,
 Foursquare, OSM-based options), (2) map rendering (Google Maps JS, Mapbox, MapLibre + tile providers),
 (3) weather forecast + climate normals (Open-Meteo and alternatives), (4) self-serve hotel content/prices
 for v2 (e.g. LiteAPI, Hotelbeds, Expedia Rapid), (5) a routing travel-time MATRIX for a solver (Google Routes
@@ -75,7 +75,7 @@ and give dates. Finish with a recommended combination for MVP and the monthly co
 **R3: Cost model**
 ```
 Using current official Claude API pricing for the Sonnet and Haiku models, and the provider pricing from my
-R2 report, estimate the cost per generated plan and per AI edit for TripWeaver's pipeline (PRD §6):
+R2 report, estimate the cost per generated plan and per AI edit for Safarnaksha's pipeline (PRD §6):
 assume P1 strategy ≈ 3k in / 2k out (Sonnet), P3 scoring ≈ 12k in / 4k out (Haiku, batched),
 P5 compose ≈ 8k in / 6k out (Sonnet), repair ≈ 2k/1k (Haiku) in 30% of runs, edit interpretation ≈ 3k/0.5k (Sonnet),
 ~15 Places Text Search calls + 1 routing matrix of ~15×15 per day per plan (before caching), static prompt prefix cached. Show the arithmetic in a table,
@@ -104,7 +104,7 @@ Save each report into the Project knowledge as `research/R1.md`, `R2.md`, `R3.md
 
 **D1: Design system**
 ```
-Create a design system for "TripWeaver", a premium-but-friendly AI travel planner for Indian travellers
+Create a design system for "Safarnaksha", a premium-but-friendly AI travel planner for Indian travellers
 planning domestic and international trips. Personality: calm, curious, trustworthy, a little playful.
 Needs: colour tokens (light + dark), a categorical palette of 7 colours for "days" on maps and charts
 (distinguishable for colour-blind users), typography scale, spacing, radii, shadows, motion durations.
@@ -124,7 +124,7 @@ lock icon), stat tiles, a budget gauge, toast, drawer, skeleton loaders. WCAG 2.
 
 Prompt pattern for each:
 ```
-Using the TripWeaver design system, design the <screen> described in PRD §<N> (attached).
+Using the Safarnaksha design system, design the <screen> described in PRD §<N> (attached).
 Use realistic sample data: a 5-day Himachal trip for 2 adults + 1 child (age 7), ₹90,000 budget,
 moods "calm" + "playful". Show the empty, loading and error states as well.
 ```

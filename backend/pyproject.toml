@@ -1,7 +1,7 @@
 [project]
-name = "tripweaver-backend"
+name = "safarnaksha-backend"
 version = "0.1.0"
-description = "TripWeaver API: FastAPI backend for the AI travel planner"
+description = "Safarnaksha API: FastAPI backend for the AI travel planner"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.20.1,<2",

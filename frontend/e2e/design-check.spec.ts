@@ -39,7 +39,7 @@ for (const viewport of VIEWPORTS) {
     }, testInfo) => {
       await page.goto("/design-check");
       await expect(
-        page.getByRole("heading", { level: 1, name: "TripWeaver" }),
+        page.getByRole("heading", { level: 1, name: "Safarnaksha" }),
       ).toBeVisible();
 
       for (const theme of ["light", "dark"] as const) {

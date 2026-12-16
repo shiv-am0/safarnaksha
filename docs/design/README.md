@@ -2,6 +2,8 @@
 
 Exports from Claude Design. The UI must follow them (see CLAUDE.md).
 
+**Product name (D-026):** the exports predate the rename and say "TripWeaver" (including the `TripWeaver.*` component namespace in the bundle). Read it as **Safarnaksha**; don't edit the exported files.
+
 | Folder | What | Status |
 | --- | --- | --- |
 | `system/` | Design system (BUILD_PLAN D1): tokens, voice and usage rules, 13 component specs | Imported 2026-12-13 |

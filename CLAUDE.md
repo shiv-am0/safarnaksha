@@ -1,6 +1,6 @@
-# CLAUDE.md: TripWeaver (AI Travel Planner)
+# CLAUDE.md: Safarnaksha (AI Travel Planner)
 
-You are working on **TripWeaver**, a deep AI travel planner. Users answer an adaptive questionnaire. A grounded, validated itinerary is generated and shown as an interactive dashboard, and any section can be edited with AI or by hand.
+You are working on **Safarnaksha**, a deep AI travel planner. Users answer an adaptive questionnaire. A grounded, validated itinerary is generated and shown as an interactive dashboard, and any section can be edited with AI or by hand.
 
 ## Source of truth (read before planning any task)
 - `docs/PRD.md`: what to build. Section numbers are referenced as "PRD §N".
@@ -47,7 +47,7 @@ pnpm dev                                # http://localhost:3000; /api/* is forwa
 pnpm format:check && pnpm lint && pnpm typecheck
 pnpm test                               # Vitest
 pnpm exec playwright install chromium   # once, before the first e2e run
-pnpm e2e                                # Playwright: starts backend :8100 (fake providers, tripweaver_e2e DB) + frontend :3100
+pnpm e2e                                # Playwright: starts backend :8100 (fake providers, safarnaksha_e2e DB) + frontend :3100
                                         # needs `docker compose up -d db` and E2E_DATABASE_URL (from the root .env)
 pnpm gen:api                            # regenerate TS types from backend OpenAPI (no server needed;
                                         # fields with a backend default are optional in TS)

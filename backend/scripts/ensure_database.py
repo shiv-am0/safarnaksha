@@ -2,7 +2,7 @@
 
 Usage (from backend/): uv run python -m scripts.ensure_database
 Postgres only runs docker-entrypoint init scripts when the volume is first created, so a
-database added later (like tripweaver_e2e) has to be created by a script like this.
+database added later (like safarnaksha_e2e) has to be created by a script like this.
 """
 
 import asyncio
