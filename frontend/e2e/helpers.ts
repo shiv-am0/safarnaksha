@@ -29,6 +29,8 @@ export async function pickPlace(
   await expect(page.getByRole("combobox", { name: field })).not.toHaveValue(
     text,
   );
+  // Picking asks the server for the place's details; wait until that's done.
+  await expect(page.getByText("Checking place…")).toHaveCount(0);
 }
 
 /** Quick-mode essentials for BUILD_PLAN's sample: 5 days in Manali, 2 adults + a 7-year-old. */

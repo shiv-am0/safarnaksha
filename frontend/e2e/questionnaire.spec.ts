@@ -199,6 +199,7 @@ test("keyboard only: the first questions work without a mouse", async ({
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await expect(search).toHaveValue("Rishikesh");
+  await expect(page.getByText("Checking place…")).toHaveCount(0);
 
   // Tab to Next and press Enter.
   const nextButton = page.getByRole("button", { name: "Next" });

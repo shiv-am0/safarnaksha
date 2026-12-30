@@ -7,6 +7,7 @@ validates its type, and fails fast at startup if a required value is missing.
 from functools import lru_cache
 from typing import Literal
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -25,7 +26,15 @@ class Settings(BaseSettings):
     test_database_url: str | None = None
     # JSON list in the env var, e.g. CORS_ORIGINS=["http://localhost:3000"]
     cors_origins: list[str] = []
+    # True: our curated fake data, no network (tests, CI, offline dev). False: real providers.
     use_fake_providers: bool = True
+
+    # Google Places API (New), D-003. SecretStr hides the value in logs and reprs.
+    google_places_api_key: SecretStr | None = None
+    # Our own daily call limits per Places method, kept below the caps set in Google Cloud
+    # (JSON in the env var). A method missing here is never called.
+    places_daily_limits: dict[str, int] = {"SearchText": 250, "GetPlace": 450, "Autocomplete": 900}
+    places_timeout_s: float = 10.0
 
 
 @lru_cache

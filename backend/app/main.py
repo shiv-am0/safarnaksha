@@ -17,7 +17,11 @@ from app.core.errors import ProblemDetails, register_exception_handlers
 from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware
 from app.db.session import create_engine, create_sessionmaker
-from app.services.places.factory import build_places_provider
+from app.services.places.factory import (
+    build_places_http_client,
+    build_places_provider,
+    check_places_settings,
+)
 
 API_PREFIX = "/api/v1"
 
@@ -32,8 +36,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         # on the first query, so startup doesn't fail if the DB is briefly down.
         engine = create_engine(settings.database_url)
         app.state.sessionmaker = create_sessionmaker(engine)
+        places_http = build_places_http_client(settings)
+        app.state.places_provider = build_places_provider(
+            settings, app.state.sessionmaker, places_http
+        )
         yield
         # Shutdown: close pooled connections cleanly.
+        await places_http.aclose()
         await engine.dispose()
 
     app = FastAPI(
@@ -44,8 +53,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         responses={"default": {"model": ProblemDetails, "description": "Error (RFC 9457)"}},
     )
     app.state.settings = settings
-    # Built here, not lazily, so a misconfiguration stops the app at startup.
-    app.state.places_provider = build_places_provider(settings)
+    # Checked here, before startup, so a misconfiguration stops the app at once.
+    check_places_settings(settings)
 
     # Middleware added last runs first: RequestContext wraps CORS, so even CORS
     # responses carry a request ID.

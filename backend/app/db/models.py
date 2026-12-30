@@ -1,6 +1,7 @@
 """Database tables, as SQLAlchemy 2 typed models (PRD §13).
 
-Phase 2 defines only `trips` and `trip_inputs` (D-017); later phases add their own tables.
+Each phase adds its own tables (D-017): `trips` and `trip_inputs` (Phase 2), `provider_usage`
+(Phase 4b).
 
 How to read a column line:
     name: Mapped[python_type] = mapped_column(options...)
@@ -9,11 +10,20 @@ is nullable; anything else is NOT NULL.
 """
 
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from enum import StrEnum
 from typing import Any
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, UniqueConstraint, func
+from sqlalchemy import (
+    CheckConstraint,
+    Date,
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -106,3 +116,19 @@ class TripInput(Base):
         UniqueConstraint("trip_id", "version"),
         CheckConstraint("version >= 1", name="version_positive"),
     )
+
+
+class ProviderUsage(Base):
+    """Calls made to a paid provider per day and method, so we stop before our own daily
+    limit (set below Google's quota caps). One row per (day, provider, method)."""
+
+    __tablename__ = "provider_usage"
+
+    # A composite primary key: the three columns together identify a row. It is also the
+    # conflict target of the "insert or add one" upsert in services/places/usage.py.
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
+    provider: Mapped[str] = mapped_column(String(32), primary_key=True)  # "google_places"
+    method: Mapped[str] = mapped_column(String(32), primary_key=True)  # "Autocomplete"
+    count: Mapped[int] = mapped_column(Integer)
+
+    __table_args__ = (CheckConstraint("count >= 0", name="count_not_negative"),)

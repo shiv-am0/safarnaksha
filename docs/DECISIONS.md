@@ -82,9 +82,9 @@ Add new entries at the bottom. Never delete old entries; supersede them instead.
 - **Consequences:** Progressive dashboard rendering; easy migration to AG-UI tooling later.
 - **Revisit when:** We add a chat-style co-pilot panel. Then evaluate CopilotKit + AG-UI.
 
-## D-014: Launch wedge: offbeat & mountain India + classic family trips · `proposed` · 2026-12-11
+## D-014: Launch wedge: offbeat & mountain India + classic family trips · `accepted` · 2026-12-11 (accepted 2026-12-31)
 - **Context:** Google, Mindtrip, Layla and MakeMyTrip compete on conversation and booking. Our advantage (solver + deep questionnaire) matters most for hard-constraint trips.
-- **Decision (proposed):** Focus evals, POI enrichment, questionnaire defaults and marketing on Himalayan, offbeat and road-trip travel in India, plus 3–4 mainstream family destinations.
+- **Decision:** Focus evals, POI enrichment, questionnaire defaults and marketing on Himalayan, offbeat and road-trip travel in India, plus 3–4 mainstream family destinations.
 - **Revisit when:** The owner decides (PRD §18 Q6), or tester data shows demand elsewhere.
 
 ## D-015: Time-boxed LangGraph spike on the edit assistant · `accepted` · 2026-12-11
@@ -163,3 +163,27 @@ Add new entries at the bottom. Never delete old entries; supersede them instead.
 - **Decision:** The product is **Safarnaksha** (*safar* = journey, *naksha* = map or layout). It replaces the old name everywhere the repo owns it: UI text, page titles, API title, package names, docs, the Docker Compose project, and the Postgres user and database names. The Claude Design export in `docs/design/system/` stays as exported; its `TripWeaver.*` names mean Safarnaksha (see `docs/design/README.md`).
 - **Consequences:** On 16 Dec 2026, safarnaksha.com, .in and .app were unregistered and a web search found no product with this name; a trademark search (IP India, classes 9, 39 and 42) is still to be done by the owner. Local setups must update `.env` and start a new Compose project, because the database volume name changes; the old volume is kept until deleted by hand. The GitHub repo and the local folder keep the name `tripweaver` until the owner renames them.
 - **Revisit when:** the trademark search finds a conflict.
+
+## D-027: Google Places usage, storage and attribution · `accepted` · 2026-12-31
+- **Context:** Phase 4b switches the app from fake place data to Google Places API (New) (D-003). Google's terms limit what may be stored, and Google bills by the most expensive field requested.
+- **Decision:**
+  - *Storage* (Places policies and Maps Service Terms §15, read 2026-12-31): we store Google **place IDs** indefinitely (allowed). Latitude/longitude may be cached for at most **30 days**; when the pipeline needs them (slice 3) they go into a cache with `expires_at`, never into plan versions. Names, addresses, ratings, opening hours and photos are **not stored**: they are used during a request or generation job and dropped. Plans keep place IDs and our own fields (LLM-written titles and text, times, costs); place links use Google's Maps URL with the place ID.
+  - *Picked destinations:* the questionnaire saves a `PlaceRef` (place ID, the suggestion's name, region, country, our tags). Assumption: a locality name the traveller picked is their answer, not a copy of Google's business data. Revisit if Google's terms are read otherwise.
+  - *Autocomplete:* sessions (a browser-made token per search) end with a Place Details call for `id,addressComponents` only (Essentials tier). The name comes from the picked suggestion, avoiding the Pro-tier `displayName`. Destinations use the types `locality`, `administrative_area_level_1`, `colloquial_area`, `natural_feature`, `national_park` (found Spiti Valley, Kullu, Valley of Flowers in live tests); starting cities use `(cities)`.
+  - *Tags:* Google has no "mountain" tag, so our tags come from our curated list (`services/places/data/known_places.json`, matched by name or alias and country) plus a Himalayan-region rule (`services/places/tags.py`).
+  - *Limits:* every call counts against our own daily limit (`provider_usage`, `PLACES_DAILY_LIMITS`, default SearchText 250, GetPlace 450, Autocomplete 900), below the caps set in Google Cloud (300 / 500 / 1,000; other methods 0). Our day follows Google's quota day (UTC−8). A used-up quota is never retried; 5xx and network errors are retried twice with backoff and jitter.
+  - *Attribution:* wherever Places content is shown without a Google map, the text "Google Maps" (`translate="no"`, Roboto 400, 12 px, #5E5E5E or white) sits inside the same box, e.g. the suggestions list (`.google-attribution`).
+- **Consequences:** No long-lived copy of Google data; plan pages show our own text and link out to Google Maps. Re-solving a plan later (Phase 6) re-fetches coordinates and opening hours. Opening hours, rating and price level are Enterprise-tier fields for Text Search (7,000 free calls a month for India billing), which the pipeline needs.
+- **Revisit when:** Google's terms change, or we add a Google map (then the Maps JS attribution rules apply).
+
+## D-028: Phase 4b defaults chosen by the owner · `accepted` · 2026-12-31
+- **Context:** Before Phase 4b, the owner accepted Claude's recommendations on six open questions.
+- **Decision:**
+  - Running the app uses real providers (`USE_FAKE_PROVIDERS=false`); tests, CI and Playwright stay on fakes and recorded LLM replies (CLAUDE.md testing rules).
+  - LLM observability through our own `llm_calls` table (tokens, cost, latency, prompt version) and structured logs; no hosted tracing service in the MVP.
+  - `poi_enrichment`: table and join built, no tags written yet.
+  - Cost caps: a generation stops after $0.25 of LLM calls (to be tuned once real costs are measured); about $10 of live calls for the whole phase; every eval run is still approved separately.
+  - Scope: one region per trip with at most 2 stay bases (PRD §18 Q5).
+  - Mountain safety: a cautious altitude rule from published medical guidance, shown as general guidance (details and sources in a later entry).
+- **Consequences:** No external tracing account; debugging relies on `llm_calls` and logs. Multi-city trips wait for v1.
+- **Revisit when:** debugging generation gets hard without traces (consider Logfire), or testers ask for multi-city trips.
