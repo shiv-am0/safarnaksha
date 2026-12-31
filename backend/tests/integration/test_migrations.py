@@ -14,7 +14,7 @@ from tests.conftest import alembic_config
 
 pytestmark = pytest.mark.db
 
-EXPECTED_TABLES = {"trips", "trip_inputs"}
+EXPECTED_TABLES = {"trips", "trip_inputs", "provider_usage"}
 
 
 async def _table_names(database_url: str) -> set[str]:

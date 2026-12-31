@@ -505,7 +505,8 @@ All routes are under `/api/v1`. JSON only. Errors use RFC 9457 problem+json.
 | POST | `/trips` | Create a trip from questionnaire answers → `{trip_id, anon_token}` |
 | GET | `/trips/{id}` | Trip status, latest answers and TripBrief (token required) |
 | PUT | `/trips/{id}/inputs` | Update answers (new input version) |
-| GET | `/places/autocomplete?q=&kind=` | Destination / starting-city autocomplete via the places provider (keeps provider keys server-side) |
+| GET | `/places/autocomplete?q=&kind=&session=` | Destination / starting-city suggestions via the places provider (keeps provider keys server-side); returns suggestions and the attribution to show |
+| POST | `/places/resolve` | `{place_id, name, session}` → the picked place as a `PlaceRef` (country, region, our tags); ends the autocomplete session (D-027) |
 | POST | `/destinations/suggest` | Body: answers → 3 destination options |
 | POST | `/trips/{id}/generate` | Start generation → `{job_id}` |
 | GET | `/jobs/{job_id}` | Job status (polling fallback) |

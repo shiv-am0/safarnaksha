@@ -1,5 +1,5 @@
 {
- "_comment": "Fake place data for local dev and tests (D-020). Not real Places API data.",
+ "_comment": "Our own curated list (D-020, D-027): names, aliases and tags we wrote ourselves, not Google data. Used for tags on real places (services/places/tags.py) and as the fake provider's data in tests and offline dev. Fake place IDs start with 'fake:'.",
  "places": [
   {
    "place_id": "fake:manali",

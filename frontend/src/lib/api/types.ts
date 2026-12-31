@@ -38,6 +38,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/places/resolve": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Resolve
+     * @description The picked suggestion with its country, region and our tags.
+     */
+    post: operations["resolve_api_v1_places_resolve_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/ready": {
     parameters: {
       query?: never;
@@ -313,6 +333,13 @@ export interface components {
       /** Weather Preference */
       weather_preference?: ("rain" | "heat" | "cold")[] | null;
     };
+    /** AutocompleteResult */
+    AutocompleteResult: {
+      /** Attribution */
+      attribution: string | null;
+      /** Suggestions */
+      suggestions: components["schemas"]["PlaceSuggestion"][];
+    };
     /** BriefBudget */
     BriefBudget: {
       /** Amount */
@@ -567,6 +594,15 @@ export interface components {
       /** Tags */
       tags?: string[];
     };
+    /** PlaceSuggestion */
+    PlaceSuggestion: {
+      /** Main Text */
+      main_text: string;
+      /** Place Id */
+      place_id: string;
+      /** Secondary Text */
+      secondary_text?: string | null;
+    };
     /**
      * ProblemDetails
      * @description Error response body. Documented in OpenAPI so the frontend gets a typed shape.
@@ -702,6 +738,15 @@ export interface components {
        * @constant
        */
       status?: "ready";
+    };
+    /** ResolveRequest */
+    ResolveRequest: {
+      /** Name */
+      name: string;
+      /** Place Id */
+      place_id: string;
+      /** Session */
+      session?: string | null;
     };
     /**
      * Shortlist
@@ -1070,7 +1115,7 @@ export interface operations {
       query: {
         q: string;
         kind?: "destination" | "city";
-        limit?: number;
+        session?: string | null;
       };
       header?: never;
       path?: never;
@@ -1084,7 +1129,40 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          "application/json": components["schemas"]["PlaceRef"][];
+          "application/json": components["schemas"]["AutocompleteResult"];
+        };
+      };
+      /** @description Error (RFC 9457) */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+    };
+  };
+  resolve_api_v1_places_resolve_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ResolveRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PlaceRef"];
         };
       };
       /** @description Error (RFC 9457) */

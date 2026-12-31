@@ -20,6 +20,7 @@ Exports from Claude Design. The UI must follow them (see CLAUDE.md).
 ## How the code uses it
 
 - **Tokens:** the frontend maps `tokens.css` variables into the Tailwind theme, so classes like `bg-surface-card` or `text-ink` resolve to tokens. No ad-hoc hex values (PRD §8).
+- **Exception, Google attribution (D-027):** the "Google Maps" text next to Places content uses Google's required style (Roboto 400, 12 px, `#5E5E5E`, white in dark mode, no wrapping) via the `.google-attribution` class in `globals.css`. Don't restyle it with tokens.
 - **Components:** `components/bundle.js` is a reference implementation that runs on a global `window.React`. It is **not** imported into the Next.js app. We rebuild each component as typed React + Tailwind (on shadcn/ui primitives where one fits), matching the specs and previews.
 - **Previews:** `components/*/preview.html` need the Claude Design host to inject React and the bundle, so they do not render when opened directly from disk. View them in Claude Design.
 - **Fonts:** Anek Latin (headings, stats) and Mukta (body), from Google Fonts. In Next.js, load them with `next/font/google` rather than the CSS `@import` in `tokens.css`.

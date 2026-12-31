@@ -1,10 +1,9 @@
 import pytest
 
-from app.core.config import Settings
-from app.services.places.base import PlaceKind
-from app.services.places.factory import NoRealProviderError, build_places_provider
-from app.services.places.fake import FakePlacesProvider, load_places, normalise
-from tests.conftest import UNUSED_DB_URL
+from app.services.places.base import MAX_SUGGESTIONS, PlaceKind
+from app.services.places.errors import PlaceNotFoundError
+from app.services.places.fake import FakePlacesProvider
+from app.services.places.known import load_known_places, normalise
 
 
 @pytest.fixture
@@ -15,12 +14,12 @@ def provider() -> FakePlacesProvider:
 async def _names(
     provider: FakePlacesProvider, query: str, kind: PlaceKind = "destination"
 ) -> list[str]:
-    results = await provider.autocomplete(query, kind, 8)
-    return [place.name for place in results]
+    results = await provider.autocomplete(query, kind, None)
+    return [suggestion.main_text for suggestion in results]
 
 
 def test_data_file_is_valid_and_ids_are_unique_and_fake() -> None:
-    places = load_places()
+    places = load_known_places()
     ids = [place.ref.place_id for place in places]
 
     assert len(places) >= 80
@@ -47,28 +46,32 @@ async def test_kind_filters_results(provider: FakePlacesProvider) -> None:
     assert "Spiti Valley" not in await _names(provider, "spiti", kind="city")
 
 
-async def test_results_are_limited_and_unknown_text_finds_nothing(
-    provider: FakePlacesProvider,
-) -> None:
-    assert len(await provider.autocomplete("a", "destination", 3)) <= 3
+async def test_at_most_five_suggestions_like_google(provider: FakePlacesProvider) -> None:
+    assert len(await provider.autocomplete("a", "destination", None)) <= MAX_SUGGESTIONS
     assert await _names(provider, "zzzz") == []
     assert await _names(provider, "   ") == []
 
 
-async def test_results_carry_country_and_tags(provider: FakePlacesProvider) -> None:
-    (leh,) = await provider.autocomplete("leh", "destination", 1)
+async def test_suggestion_shows_region_and_country(provider: FakePlacesProvider) -> None:
+    (manali, *_) = await provider.autocomplete("manali", "destination", "session-123")
+    assert manali.place_id == "fake:manali"
+    assert manali.secondary_text == "Himachal Pradesh, IN"
+
+
+async def test_resolve_returns_the_curated_place(provider: FakePlacesProvider) -> None:
+    leh = await provider.resolve("fake:leh", "Leh", "session-123")
     assert leh.country_code == "IN"
     assert "high_altitude" in leh.tags
 
 
+async def test_resolve_unknown_id_is_not_found(provider: FakePlacesProvider) -> None:
+    with pytest.raises(PlaceNotFoundError):
+        await provider.resolve("fake:atlantis", "Atlantis", None)
+
+
+def test_fake_has_no_attribution(provider: FakePlacesProvider) -> None:
+    assert provider.attribution is None
+
+
 def test_normalise() -> None:
     assert normalise("  ÎLE-de-France ") == "ile-de-france"
-
-
-def test_factory_refuses_real_providers_until_one_exists() -> None:
-    fake = Settings(_env_file=None, database_url=UNUSED_DB_URL, use_fake_providers=True)
-    real = Settings(_env_file=None, database_url=UNUSED_DB_URL, use_fake_providers=False)
-
-    assert isinstance(build_places_provider(fake), FakePlacesProvider)
-    with pytest.raises(NoRealProviderError):
-        build_places_provider(real)

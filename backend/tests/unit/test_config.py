@@ -29,3 +29,26 @@ def test_rejects_unknown_log_level(monkeypatch: pytest.MonkeyPatch) -> None:
 
     with pytest.raises(ValidationError, match="log_level"):
         Settings(_env_file=None)
+
+
+def test_places_settings_from_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("DATABASE_URL", "postgresql+asyncpg://u:p@db:5432/x")
+    monkeypatch.setenv("GOOGLE_PLACES_API_KEY", "secret-places-key")
+    monkeypatch.setenv("PLACES_DAILY_LIMITS", '{"Autocomplete": 10}')
+
+    settings = Settings(_env_file=None)
+
+    assert settings.google_places_api_key is not None
+    assert settings.google_places_api_key.get_secret_value() == "secret-places-key"
+    assert "secret-places-key" not in repr(settings)  # SecretStr hides it
+    assert settings.places_daily_limits == {"Autocomplete": 10}
+
+
+def test_places_limits_default_below_google_caps() -> None:
+    settings = Settings(_env_file=None, database_url="postgresql+asyncpg://u:p@db:5432/x")
+    # Google Cloud caps (2026-12-31): SearchText 300, GetPlace 500, Autocomplete 1,000 a day.
+    assert settings.places_daily_limits == {
+        "SearchText": 250,
+        "GetPlace": 450,
+        "Autocomplete": 900,
+    }

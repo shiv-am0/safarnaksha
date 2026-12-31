@@ -1,30 +1,16 @@
-"""Fake places provider over a curated JSON list (D-020). No network, deterministic."""
+"""Fake places provider over our curated list (D-020). No network, deterministic.
 
-import json
-import unicodedata
-from dataclasses import dataclass
-from pathlib import Path
+Used in tests, CI and the Playwright runs (USE_FAKE_PROVIDERS=true).
+"""
 
+from app.schemas.places import PlaceSuggestion
 from app.schemas.trip_input import PlaceRef
-from app.services.places.base import PlaceKind
-
-DATA_FILE = Path(__file__).parent / "fake_data" / "places.json"
-
-
-def normalise(text: str) -> str:
-    """Lowercase and strip accents, so "male" finds "Malé" and "ILE" finds "Île"."""
-    decomposed = unicodedata.normalize("NFKD", text.casefold())
-    return "".join(char for char in decomposed if not unicodedata.combining(char)).strip()
+from app.services.places.base import MAX_SUGGESTIONS, PlaceKind
+from app.services.places.errors import PlaceNotFoundError
+from app.services.places.known import KnownPlace, load_known_places, normalise
 
 
-@dataclass(frozen=True)
-class FakePlace:
-    ref: PlaceRef
-    kinds: frozenset[str]
-    names: tuple[str, ...]  # normalised name first, then aliases
-
-
-def match_rank(place: FakePlace, query: str) -> int | None:
+def match_rank(place: KnownPlace, query: str) -> int | None:
     """Lower is better: 0 name starts with the query, 1 an alias does, 2 a word in a name
     does. None = no match."""
     name, *aliases = place.names
@@ -37,27 +23,24 @@ def match_rank(place: FakePlace, query: str) -> int | None:
     return None
 
 
-def load_places(path: Path = DATA_FILE) -> list[FakePlace]:
-    raw = json.loads(path.read_text(encoding="utf-8"))
-    places: list[FakePlace] = []
-    for item in raw["places"]:
-        ref = PlaceRef(
-            place_id=item["place_id"],
-            name=item["name"],
-            region=item["region"],
-            country_code=item["country_code"],
-            tags=item["tags"],
-        )
-        names = tuple(normalise(text) for text in [item["name"], *item["aliases"]])
-        places.append(FakePlace(ref=ref, kinds=frozenset(item["kinds"]), names=names))
-    return places
+def _suggestion(place: PlaceRef) -> PlaceSuggestion:
+    return PlaceSuggestion(
+        place_id=place.place_id,
+        main_text=place.name,
+        secondary_text=", ".join(part for part in (place.region, place.country_code) if part),
+    )
 
 
 class FakePlacesProvider:
-    def __init__(self, places: list[FakePlace] | None = None) -> None:
-        self._places = places if places is not None else load_places()
+    attribution: str | None = None  # our own data: nothing to attribute
 
-    async def autocomplete(self, query: str, kind: PlaceKind, limit: int) -> list[PlaceRef]:
+    def __init__(self, places: list[KnownPlace] | None = None) -> None:
+        self._places = places if places is not None else load_known_places()
+        self._by_id = {place.ref.place_id: place.ref for place in self._places}
+
+    async def autocomplete(
+        self, query: str, kind: PlaceKind, session: str | None
+    ) -> list[PlaceSuggestion]:
         needle = normalise(query)
         if not needle:
             return []
@@ -67,4 +50,10 @@ class FakePlacesProvider:
             if kind in place.kinds and (rank := match_rank(place, needle)) is not None
         ]
         ranked.sort(key=lambda item: (item[0], item[1]))
-        return [ref for _, _, ref in ranked[:limit]]
+        return [_suggestion(ref) for _, _, ref in ranked[:MAX_SUGGESTIONS]]
+
+    async def resolve(self, place_id: str, name: str, session: str | None) -> PlaceRef:
+        place = self._by_id.get(place_id)
+        if place is None:
+            raise PlaceNotFoundError(f"No place with ID {place_id!r}.")
+        return place

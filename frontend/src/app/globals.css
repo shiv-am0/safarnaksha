@@ -30,3 +30,18 @@
     transition: none !important;
   }
 }
+
+/* Google Maps attribution, shown with Places content when there's no Google map (D-027).
+   Google's rules fix its font, weight, size and colour and forbid wrapping it, so this is the
+   one style outside the design tokens (see docs/design/README.md). */
+.google-attribution {
+  font-family: Roboto, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  color: #5e5e5e;
+}
+[data-theme="dark"] .google-attribution {
+  color: #ffffff;
+}
