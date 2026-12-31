@@ -17,6 +17,7 @@ from app.core.errors import ProblemDetails, register_exception_handlers
 from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware
 from app.db.session import create_engine, create_sessionmaker
+from app.services.llm.models import check_llm_settings
 from app.services.places.factory import (
     build_places_http_client,
     build_places_provider,
@@ -55,6 +56,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     # Checked here, before startup, so a misconfiguration stops the app at once.
     check_places_settings(settings)
+    check_llm_settings(settings)
 
     # Middleware added last runs first: RequestContext wraps CORS, so even CORS
     # responses carry a request ID.

@@ -1,7 +1,7 @@
 """Database tables, as SQLAlchemy 2 typed models (PRD §13).
 
 Each phase adds its own tables (D-017): `trips` and `trip_inputs` (Phase 2), `provider_usage`
-(Phase 4b).
+and `llm_calls` (Phase 4b).
 
 How to read a column line:
     name: Mapped[python_type] = mapped_column(options...)
@@ -11,15 +11,19 @@ is nullable; anything else is NOT NULL.
 
 import uuid
 from datetime import date, datetime
+from decimal import Decimal
 from enum import StrEnum
 from typing import Any
 
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     Date,
     DateTime,
     ForeignKey,
+    Index,
     Integer,
+    Numeric,
     String,
     UniqueConstraint,
     func,
@@ -132,3 +136,37 @@ class ProviderUsage(Base):
     count: Mapped[int] = mapped_column(Integer)
 
     __table_args__ = (CheckConstraint("count >= 0", name="count_not_negative"),)
+
+
+class LlmCall(Base):
+    """One LLM call: what it cost and how long it took (PRD §13; D-028: our only tracing).
+
+    No prompt or output text is stored, because both can contain the traveller's answers.
+    """
+
+    __tablename__ = "llm_calls"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    # SET NULL, not CASCADE: cost records outlive a deleted trip (for cost reports).
+    trip_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("trips.id", ondelete="SET NULL"))
+    # The generation job; a foreign key is added when generation_jobs exists (Phase 4b slice 4).
+    job_id: Mapped[uuid.UUID | None]
+    step: Mapped[str] = mapped_column(String(32))
+    model: Mapped[str] = mapped_column(String(96))
+    prompt_version: Mapped[str] = mapped_column(String(48))
+    input_tokens: Mapped[int] = mapped_column(Integer)
+    cached_input_tokens: Mapped[int] = mapped_column(Integer)
+    output_tokens: Mapped[int] = mapped_column(Integer)
+    requests: Mapped[int] = mapped_column(Integer)
+    # Numeric(10, 6): exact decimal dollars to a millionth (floats would drift when summed).
+    cost_usd: Mapped[Decimal] = mapped_column(Numeric(10, 6))
+    latency_ms: Mapped[int] = mapped_column(Integer)
+    success: Mapped[bool] = mapped_column(Boolean)
+    error: Mapped[str | None] = mapped_column(String(120))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    __table_args__ = (
+        # "What did trip X's generations cost?" and "what did we spend today?"
+        Index("ix_llm_calls_trip_id", "trip_id"),
+        Index("ix_llm_calls_created_at", "created_at"),
+    )
