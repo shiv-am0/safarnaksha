@@ -199,3 +199,16 @@ Add new entries at the bottom. Never delete old entries; supersede them instead.
 - **Consequences:** A live check (`scripts.llm_ping`, 2026-12-31): Terra 103 in / 30 out tokens, $0.000253, 5.5 s; Luna 103 / 27, $0.000024, 1.9 s. Prices must be updated by hand when OpenAI changes them or a model changes.
 - **Revisit when:** the Phase 4b evals pick other models, or OpenAI changes prices.
 
+## D-030: Planner steps P0-P4: rules and assumptions · `accepted` · 2026-12-31
+- **Context:** Slice 3a of Phase 4b builds the first half of the pipeline (PRD §6): destination, strategy, retrieval, scoring and scheduling. Real Google data showed problems the fake data hid.
+- **Decision:**
+  - *P0:* a single place is located (no LLM). A shortlist is decided by the fast model, which can only answer with a ref from the list (anything else falls back to the first option). "Suggest for me" needs the traveller's pick first (slice 4).
+  - *P1:* the main model's strategy is normalised in code instead of re-asked: exactly one day entry per trip day, base and query numbers clamped, duplicate queries dropped, a stay and a meal search added per base if missing. No times or ordering (D-009).
+  - *P2:* queries are searched as "<query> in <destination>" within 25 km of their base (4 at a time). Google's types decide the purpose: lodging is a stay, food places are meals, anything else is an activity. Service businesses (car rental, travel agents, banks…) are dropped. Duplicate listings are merged into the most-rated one: same distinctive name words within 2 km, or one name containing the other within 600 m. At most 150 candidates. Names are NFKC-normalised.
+  - *P3:* the fast model scores places to visit and eat in batches of 25 (3 at a time), seeing short refs ("c7"), never place IDs; answers for unknown refs are ignored. Exclusions (must-avoid, diet, accessibility, safety) are applied in code. Stays are not scored by the model.
+  - *P4:* a day's pool is every scored place within 25 km of its base and open on that date; places from the day's focus queries get +0.2. Rest days allow one activity. Stays: rating + popularity − distance − price-level gap to the comfort level. Flexible dates use the month's first days (Assumption: only decides which weekdays' hours apply).
+  - *Coordinates:* kept in `places_cache` for at most 30 days (D-027), refreshed by every search, expired rows deleted on each write.
+  - *Tests:* real LLM replies are recorded on our fake place data (`scripts.record_llm_fixtures`) and replayed by a fake model keyed by a hash of instructions + prompt; a changed prompt fails loudly until re-recorded.
+- **Consequences:** Live run on real Google data (2026-12-31, Manali family, 5 days): 126 places considered, every day feasible with real restaurants at lunch and dinner, 5 LLM calls, $0.0071, 29 s for P0-P4. Known gaps, for the evals: a day can sit idle until lunch when its stop limit is reached early; restaurants are never repeated across days; must-dos only steer searches (not enforced as must-visits); the altitude rule comes with the critics (P6).
+- **Revisit when:** eval results or testers point at one of the gaps.
+

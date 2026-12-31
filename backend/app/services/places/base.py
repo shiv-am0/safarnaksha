@@ -7,14 +7,17 @@ methods will do", checked by mypy without inheritance.
 
 from typing import Literal, Protocol
 
-from app.schemas.places import PlaceSuggestion
+from app.schemas.places import PlaceRecord, PlaceSuggestion
 from app.schemas.trip_input import PlaceRef
+from app.services.solver.models import GeoPoint
 
 # "destination": places to travel to. "city": places to start from.
 PlaceKind = Literal["destination", "city"]
 
 # Google returns at most 5 suggestions per request; the fake matches it.
 MAX_SUGGESTIONS = 5
+# Google returns at most 20 places per text-search page.
+MAX_SEARCH_RESULTS = 20
 
 
 class PlacesProvider(Protocol):
@@ -29,4 +32,15 @@ class PlacesProvider(Protocol):
 
     async def resolve(self, place_id: str, name: str, session: str | None) -> PlaceRef:
         """The picked suggestion as a PlaceRef (country, region, tags). Ends the session."""
+        ...
+
+    async def locate(self, place_id: str) -> GeoPoint:
+        """Where a place is (from the 30-day geo cache when possible)."""
+        ...
+
+    async def search_text(
+        self, query: str, near: GeoPoint | None, radius_m: int, limit: int
+    ) -> list[PlaceRecord]:
+        """Places matching a text query, preferring those within `radius_m` of `near`.
+        Permanently or temporarily closed places are left out."""
         ...

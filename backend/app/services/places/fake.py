@@ -3,11 +3,50 @@
 Used in tests, CI and the Playwright runs (USE_FAKE_PROVIDERS=true).
 """
 
-from app.schemas.places import PlaceSuggestion
+import json
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+from app.schemas.places import PlaceRecord, PlaceSuggestion
 from app.schemas.trip_input import PlaceRef
-from app.services.places.base import MAX_SUGGESTIONS, PlaceKind
+from app.services.places.base import MAX_SEARCH_RESULTS, MAX_SUGGESTIONS, PlaceKind
 from app.services.places.errors import PlaceNotFoundError
 from app.services.places.known import KnownPlace, load_known_places, normalise
+from app.services.solver.matrix import haversine_km
+from app.services.solver.models import GeoPoint
+
+POIS_FILE = Path(__file__).parent / "data" / "fake_pois.json"
+# Words that say nothing about which place is meant.
+STOPWORDS = frozenset({"a", "an", "the", "in", "near", "for", "with", "and", "of", "to", "best"})
+
+
+@dataclass(frozen=True)
+class FakePoi:
+    record: PlaceRecord
+    words: frozenset[str]  # keywords, name words and types, normalised
+
+
+@dataclass(frozen=True)
+class FakePois:
+    destinations: dict[str, GeoPoint]
+    places: list[FakePoi]
+
+
+def _words(text: str) -> set[str]:
+    return {word for word in re.split(r"[^a-z0-9]+", normalise(text)) if word} - STOPWORDS
+
+
+def load_fake_pois(path: Path = POIS_FILE) -> FakePois:
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    places = []
+    for item in raw["places"]:
+        keywords = item.pop("keywords")
+        record = PlaceRecord.model_validate(item)
+        words = _words(" ".join([record.name, *keywords, *record.types]).replace("_", " "))
+        places.append(FakePoi(record=record, words=frozenset(words)))
+    destinations = {pid: GeoPoint(**point) for pid, point in raw["destinations"].items()}
+    return FakePois(destinations=destinations, places=places)
 
 
 def match_rank(place: KnownPlace, query: str) -> int | None:
@@ -34,9 +73,12 @@ def _suggestion(place: PlaceRef) -> PlaceSuggestion:
 class FakePlacesProvider:
     attribution: str | None = None  # our own data: nothing to attribute
 
-    def __init__(self, places: list[KnownPlace] | None = None) -> None:
+    def __init__(
+        self, places: list[KnownPlace] | None = None, pois: FakePois | None = None
+    ) -> None:
         self._places = places if places is not None else load_known_places()
         self._by_id = {place.ref.place_id: place.ref for place in self._places}
+        self._pois = pois or load_fake_pois()
 
     async def autocomplete(
         self, query: str, kind: PlaceKind, session: str | None
@@ -57,3 +99,30 @@ class FakePlacesProvider:
         if place is None:
             raise PlaceNotFoundError(f"No place with ID {place_id!r}.")
         return place
+
+    async def locate(self, place_id: str) -> GeoPoint:
+        if place_id in self._pois.destinations:
+            return self._pois.destinations[place_id]
+        for poi in self._pois.places:
+            if poi.record.place_id == place_id:
+                return GeoPoint(lat=poi.record.lat, lng=poi.record.lng)
+        raise PlaceNotFoundError(f"No location for {place_id!r} in the fake data.")
+
+    async def search_text(
+        self, query: str, near: GeoPoint | None, radius_m: int, limit: int
+    ) -> list[PlaceRecord]:
+        """Places sharing the most words with the query, best rated first among equals.
+        "… in <place>" only says where to look (as with Google), so those words don't count.
+        A bias point keeps only places within the radius (Google merely prefers them)."""
+        what, _, _where = query.partition(" in ")
+        wanted = _words(what)
+        ranked: list[tuple[int, float, PlaceRecord]] = []
+        for poi in self._pois.places:
+            record = poi.record
+            if near and haversine_km(near.lat, near.lng, record.lat, record.lng) * 1000 > radius_m:
+                continue
+            matches = len(wanted & poi.words)
+            if matches:
+                ranked.append((matches, record.rating or 0.0, record))
+        ranked.sort(key=lambda item: (-item[0], -item[1], item[2].place_id))
+        return [record for _, _, record in ranked[: min(limit, MAX_SEARCH_RESULTS)]]

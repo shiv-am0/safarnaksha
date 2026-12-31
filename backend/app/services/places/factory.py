@@ -7,6 +7,7 @@ from app.core.config import Settings
 from app.services.places.base import PlacesProvider
 from app.services.places.errors import MissingPlacesKeyError
 from app.services.places.fake import FakePlacesProvider
+from app.services.places.geo_cache import GeoCache
 from app.services.places.google import BASE_URL, PROVIDER, GooglePlacesProvider
 from app.services.places.usage import UsageCounter
 
@@ -33,4 +34,9 @@ def build_places_provider(
     if settings.use_fake_providers or settings.google_places_api_key is None:
         return FakePlacesProvider()
     usage = UsageCounter(sessionmaker, PROVIDER, settings.places_daily_limits)
-    return GooglePlacesProvider(http, settings.google_places_api_key.get_secret_value(), usage)
+    return GooglePlacesProvider(
+        http,
+        settings.google_places_api_key.get_secret_value(),
+        usage,
+        geo_cache=GeoCache(sessionmaker, PROVIDER),
+    )
