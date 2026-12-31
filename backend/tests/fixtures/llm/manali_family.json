@@ -1,0 +1,504 @@
+{
+ "572904783de64a488bbd": {
+  "input_tokens": 2617,
+  "output": {
+   "scores": [
+    {
+     "cost_high": 100,
+     "cost_low": 0,
+     "intensity": 4,
+     "match_reasons": [
+      "activity:nature",
+      "mood:calm",
+      "group:family"
+     ],
+     "preference_score": 0.72,
+     "ref": "c1",
+     "visit_minutes": 150
+    },
+    {
+     "cost_high": 100,
+     "cost_low": 20,
+     "intensity": 1,
+     "match_reasons": [
+      "activity:nature",
+      "mood:calm",
+      "group:family"
+     ],
+     "preference_score": 0.75,
+     "ref": "c2",
+     "visit_minutes": 75
+    },
+    {
+     "cost_high": 500,
+     "cost_low": 0,
+     "intensity": 2,
+     "match_reasons": [
+      "activity:nature",
+      "activity:scenic_drives",
+      "mood:playful",
+      "group:family"
+     ],
+     "preference_score": 0.86,
+     "ref": "c3",
+     "visit_minutes": 150
+    },
+    {
+     "cost_high": 1500,
+     "cost_low": 800,
+     "intensity": 1,
+     "match_reasons": [
+      "activity:nature",
+      "mood:playful",
+      "group:family"
+     ],
+     "preference_score": 0.73,
+     "ref": "c4",
+     "visit_minutes": 60
+    },
+    {
+     "cost_high": 600,
+     "cost_low": 100,
+     "intensity": 2,
+     "match_reasons": [
+      "mood:playful",
+      "group:family"
+     ],
+     "preference_score": 0.58,
+     "ref": "c5",
+     "visit_minutes": 90
+    },
+    {
+     "cost_high": 450,
+     "cost_low": 200,
+     "intensity": 1,
+     "match_reasons": [
+      "budget:mid",
+      "diet:no_preference"
+     ],
+     "preference_score": 0.58,
+     "ref": "c6",
+     "visit_minutes": 60
+    },
+    {
+     "cost_high": 500,
+     "cost_low": 250,
+     "intensity": 1,
+     "match_reasons": [
+      "food:local",
+      "budget:mid"
+     ],
+     "preference_score": 0.57,
+     "ref": "c7",
+     "visit_minutes": 60
+    },
+    {
+     "cost_high": 0,
+     "cost_low": 0,
+     "intensity": 2,
+     "match_reasons": [
+      "activity:nature",
+      "mood:calm",
+      "group:family"
+     ],
+     "preference_score": 0.77,
+     "ref": "c8",
+     "visit_minutes": 45
+    },
+    {
+     "cost_high": 500,
+     "cost_low": 0,
+     "intensity": 1,
+     "match_reasons": [
+      "pace:balanced",
+      "group:family"
+     ],
+     "preference_score": 0.51,
+     "ref": "c9",
+     "visit_minutes": 60
+    },
+    {
+     "cost_high": 500,
+     "cost_low": 0,
+     "intensity": 2,
+     "match_reasons": [
+      "activity:scenic_drives",
+      "activity:nature",
+      "mood:calm"
+     ],
+     "preference_score": 0.78,
+     "ref": "c10",
+     "visit_minutes": 90
+    },
+    {
+     "cost_high": 300,
+     "cost_low": 0,
+     "intensity": 2,
+     "match_reasons": [
+      "activity:cafes",
+      "activity:nature",
+      "mood:calm"
+     ],
+     "preference_score": 0.69,
+     "ref": "c11",
+     "visit_minutes": 90
+    },
+    {
+     "cost_high": 300,
+     "cost_low": 0,
+     "intensity": 2,
+     "match_reasons": [
+      "activity:nature",
+      "mood:calm",
+      "group:family"
+     ],
+     "preference_score": 0.62,
+     "ref": "c12",
+     "visit_minutes": 60
+    },
+    {
+     "cost_high": 800,
+     "cost_low": 400,
+     "intensity": 1,
+     "match_reasons": [
+      "activity:cafes",
+      "mood:calm",
+      "group:family"
+     ],
+     "preference_score": 0.74,
+     "ref": "c13",
+     "visit_minutes": 75
+    },
+    {
+     "cost_high": 800,
+     "cost_low": 400,
+     "intensity": 1,
+     "match_reasons": [
+      "activity:cafes",
+      "mood:calm",
+      "group:family"
+     ],
+     "preference_score": 0.72,
+     "ref": "c14",
+     "visit_minutes": 75
+    },
+    {
+     "cost_high": 300,
+     "cost_low": 50,
+     "intensity": 2,
+     "match_reasons": [
+      "activity:scenic_drives",
+      "activity:nature",
+      "group:family"
+     ],
+     "preference_score": 0.71,
+     "ref": "c15",
+     "visit_minutes": 90
+    },
+    {
+     "cost_high": 400,
+     "cost_low": 150,
+     "intensity": 1,
+     "match_reasons": [
+      "activity:cafes",
+      "budget:mid"
+     ],
+     "preference_score": 0.66,
+     "ref": "c16",
+     "visit_minutes": 45
+    },
+    {
+     "cost_high": 800,
+     "cost_low": 400,
+     "intensity": 1,
+     "match_reasons": [
+      "activity:cafes",
+      "diet:no_preference"
+     ],
+     "preference_score": 0.62,
+     "ref": "c17",
+     "visit_minutes": 60
+    },
+    {
+     "cost_high": 450,
+     "cost_low": 200,
+     "intensity": 1,
+     "match_reasons": [
+      "activity:cafes",
+      "mood:calm",
+      "budget:mid"
+     ],
+     "preference_score": 0.64,
+     "ref": "c18",
+     "visit_minutes": 60
+    },
+    {
+     "cost_high": 0,
+     "cost_low": 0,
+     "intensity": 1,
+     "match_reasons": [
+      "activity:scenic_drives",
+      "activity:nature",
+      "pace:balanced"
+     ],
+     "preference_score": 0.66,
+     "ref": "c19",
+     "visit_minutes": 25
+    },
+    {
+     "cost_high": 450,
+     "cost_low": 200,
+     "intensity": 1,
+     "match_reasons": [
+      "activity:scenic_drives",
+      "budget:mid"
+     ],
+     "preference_score": 0.49,
+     "ref": "c20",
+     "visit_minutes": 60
+    },
+    {
+     "cost_high": 50,
+     "cost_low": 0,
+     "intensity": 2,
+     "match_reasons": [
+      "group:family",
+      "activity:nature"
+     ],
+     "preference_score": 0.71,
+     "ref": "c21",
+     "visit_minutes": 60
+    },
+    {
+     "cost_high": 50,
+     "cost_low": 0,
+     "intensity": 2,
+     "match_reasons": [
+      "group:family",
+      "activity:nature"
+     ],
+     "preference_score": 0.59,
+     "ref": "c22",
+     "visit_minutes": 45
+    },
+    {
+     "cost_high": 800,
+     "cost_low": 400,
+     "intensity": 1,
+     "match_reasons": [
+      "group:family",
+      "diet:no_preference"
+     ],
+     "preference_score": 0.63,
+     "ref": "c23",
+     "visit_minutes": 60
+    },
+    {
+     "cost_high": 300,
+     "cost_low": 50,
+     "intensity": 3,
+     "match_reasons": [
+      "activity:wildlife",
+      "activity:nature",
+      "group:family"
+     ],
+     "preference_score": 0.78,
+     "ref": "c24",
+     "visit_minutes": 120
+    },
+    {
+     "cost_high": 100,
+     "cost_low": 0,
+     "intensity": 2,
+     "match_reasons": [
+      "mood:calm",
+      "activity:nature",
+      "group:family"
+     ],
+     "preference_score": 0.61,
+     "ref": "c25",
+     "visit_minutes": 60
+    }
+   ]
+  },
+  "output_tokens": 1400
+ },
+ "ef5226eeb36404e2bdaa": {
+  "input_tokens": 1257,
+  "output": {
+   "bases": [
+    {
+     "area": "Manali town",
+     "why": "Convenient single base for a family, with access to cafés, nature and winter road trips without changing stays."
+    }
+   ],
+   "days": [
+    {
+     "base": 1,
+     "day_number": 1,
+     "focus_queries": [
+      1,
+      9,
+      10
+     ],
+     "rest_day": true,
+     "theme": "Easy mountain recharge"
+    },
+    {
+     "base": 1,
+     "day_number": 2,
+     "focus_queries": [
+      2,
+      3,
+      9
+     ],
+     "theme": "Forest and wildlife"
+    },
+    {
+     "base": 1,
+     "day_number": 3,
+     "focus_queries": [
+      4,
+      5,
+      10
+     ],
+     "theme": "Snowy valley outing"
+    },
+    {
+     "base": 1,
+     "day_number": 4,
+     "focus_queries": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "theme": "Naggar scenic road trip"
+    },
+    {
+     "base": 1,
+     "day_number": 5,
+     "focus_queries": [
+      1,
+      8,
+      10
+     ],
+     "theme": "Gentle riverside and cafés"
+    }
+   ],
+   "queries": [
+    {
+     "base": 1,
+     "purpose": "activity",
+     "text": "easy riverside walk"
+    },
+    {
+     "base": 1,
+     "purpose": "activity",
+     "text": "Manali wildlife sanctuary gentle nature walk winter access"
+    },
+    {
+     "base": 1,
+     "purpose": "activity",
+     "text": "ethical Himalayan birdwatching family winter"
+    },
+    {
+     "base": 1,
+     "purpose": "activity",
+     "text": "Solang Valley scenic drive winter road conditions"
+    },
+    {
+     "base": 1,
+     "purpose": "activity",
+     "text": "family snow play safe accessible areas weather permitting"
+    },
+    {
+     "base": 1,
+     "purpose": "activity",
+     "text": "Naggar scenic drive winter road conditions"
+    },
+    {
+     "base": 1,
+     "purpose": "activity",
+     "text": "Naggar heritage village easy walk"
+    },
+    {
+     "base": 1,
+     "purpose": "activity",
+     "text": "family-friendly cultural attractions"
+    },
+    {
+     "base": 1,
+     "purpose": "meal",
+     "text": "family restaurant Himachali local food"
+    },
+    {
+     "base": 1,
+     "purpose": "meal",
+     "text": "cosy family-friendly café"
+    },
+    {
+     "base": 1,
+     "purpose": "stay",
+     "text": "mid-range family hotel heated rooms"
+    }
+   ],
+   "weights": [
+    {
+     "tag": "nature",
+     "weight": 0.9
+    },
+    {
+     "tag": "relaxation",
+     "weight": 0.9
+    },
+    {
+     "tag": "family",
+     "weight": 0.9
+    },
+    {
+     "tag": "scenic drives",
+     "weight": 0.8
+    },
+    {
+     "tag": "wildlife",
+     "weight": 0.7
+    },
+    {
+     "tag": "cafes",
+     "weight": 0.7
+    },
+    {
+     "tag": "local food",
+     "weight": 0.6
+    },
+    {
+     "tag": "adventure",
+     "weight": 0.3
+    }
+   ]
+  },
+  "output_tokens": 587
+ },
+ "f10a06d73176ce7ce609": {
+  "input_tokens": 1153,
+  "output": {
+   "scores": [
+    {
+     "cost_high": 500,
+     "cost_low": 250,
+     "intensity": 1,
+     "match_reasons": [
+      "group:family",
+      "budget:inexpensive",
+      "food:some_local"
+     ],
+     "preference_score": 0.58,
+     "ref": "c26",
+     "visit_minutes": 60
+    }
+   ]
+  },
+  "output_tokens": 156
+ }
+}

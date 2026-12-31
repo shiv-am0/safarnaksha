@@ -1,7 +1,7 @@
 """Database tables, as SQLAlchemy 2 typed models (PRD §13).
 
-Each phase adds its own tables (D-017): `trips` and `trip_inputs` (Phase 2), `provider_usage`
-and `llm_calls` (Phase 4b).
+Each phase adds its own tables (D-017): `trips` and `trip_inputs` (Phase 2); `provider_usage`,
+`llm_calls`, `places_cache` and `poi_enrichment` (Phase 4b).
 
 How to read a column line:
     name: Mapped[python_type] = mapped_column(options...)
@@ -20,6 +20,7 @@ from sqlalchemy import (
     CheckConstraint,
     Date,
     DateTime,
+    Float,
     ForeignKey,
     Index,
     Integer,
@@ -169,4 +170,46 @@ class LlmCall(Base):
         # "What did trip X's generations cost?" and "what did we spend today?"
         Index("ix_llm_calls_trip_id", "trip_id"),
         Index("ix_llm_calls_created_at", "created_at"),
+    )
+
+
+class PlaceGeoCache(Base):
+    """Coordinates of Google places, kept at most 30 days (Maps Service Terms §15.3; D-027).
+
+    Only the place ID (which may be kept forever) and latitude/longitude are stored, never
+    names, ratings or hours. Rows past `expires_at` are deleted on every write.
+    """
+
+    __tablename__ = "places_cache"
+
+    place_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    provider: Mapped[str] = mapped_column(String(32))
+    lat: Mapped[float] = mapped_column(Float)
+    lng: Mapped[float] = mapped_column(Float)
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+    __table_args__ = (Index("ix_places_cache_expires_at", "expires_at"),)
+
+
+class PoiEnrichment(Base):
+    """Our own tags for places (altitude, permits, stroller-friendly…): our data, our moat.
+
+    Written only through an approval flow (CLAUDE.md rule 12); empty in the MVP (D-028).
+    """
+
+    __tablename__ = "poi_enrichment"
+
+    place_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    tags: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    source: Mapped[str] = mapped_column(String(16))  # founder | tester | llm_draft
+    status: Mapped[str] = mapped_column(String(16), server_default="draft")
+    approved_by: Mapped[str | None] = mapped_column(String(64))
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+    __table_args__ = (
+        CheckConstraint("source IN ('founder', 'tester', 'llm_draft')", name="source_valid"),
+        CheckConstraint("status IN ('draft', 'approved')", name="status_valid"),
     )

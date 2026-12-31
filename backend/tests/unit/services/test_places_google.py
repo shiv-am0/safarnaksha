@@ -4,7 +4,7 @@ Response bodies copy the shape of real Places API (New) answers (checked 2026-12
 """
 
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from typing import Any
 
 import httpx
@@ -19,9 +19,12 @@ from app.services.places.google import (
     BASE_URL,
     CITY_TYPES,
     DESTINATION_TYPES,
+    LOCATE_FIELDS,
     RESOLVE_FIELDS,
+    SEARCH_FIELDS,
     GooglePlacesProvider,
 )
+from app.services.solver.models import GeoPoint
 
 KEY = "test-key-not-real"
 
@@ -239,3 +242,111 @@ async def test_key_is_never_logged(caplog: pytest.LogCaptureFixture) -> None:
     logged = " ".join(f"{record.getMessage()} {record.__dict__}" for record in caplog.records)
     assert "PERMISSION_DENIED" in logged
     assert KEY not in logged
+
+
+SEARCH_RESULT = {
+    "places": [
+        {
+            "id": "ChIJ-jogini",
+            "displayName": {"text": "Jogini Waterfall"},
+            "location": {"latitude": 32.2735, "longitude": 77.1965},
+            "types": ["tourist_attraction"],
+            "primaryType": "tourist_attraction",
+            "rating": 4.6,
+            "userRatingCount": 6000,
+            "regularOpeningHours": {
+                "periods": [{"open": {"day": 0, "hour": 0, "minute": 0}}],
+                "weekdayDescriptions": ["Open 24 hours"],
+            },
+            "businessStatus": "OPERATIONAL",
+        },
+        {
+            "id": "ChIJ-closed",
+            "displayName": {"text": "Closed Cafe"},
+            "location": {"latitude": 32.25, "longitude": 77.18},
+            "businessStatus": "CLOSED_PERMANENTLY",
+        },
+        {"id": "ChIJ-nowhere", "displayName": {"text": "No Location"}},
+    ]
+}
+
+
+class MemoryCache:
+    def __init__(self) -> None:
+        self.points: dict[str, tuple[float, float]] = {}
+
+    async def get(self, place_id: str) -> GeoPoint | None:
+        point = self.points.get(place_id)
+        return GeoPoint(lat=point[0], lng=point[1]) if point else None
+
+    async def put_many(self, points: Iterable[tuple[str, float, float]]) -> None:
+        for place_id, lat, lng in points:
+            self.points[place_id] = (lat, lng)
+
+
+async def test_search_text_sends_bias_and_fields_and_skips_closed_places() -> None:
+    seen: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(200, json=SEARCH_RESULT)
+
+    cache = MemoryCache()
+    http = httpx.AsyncClient(base_url=BASE_URL, transport=httpx.MockTransport(handler))
+    provider = GooglePlacesProvider(http, KEY, Budget(), geo_cache=cache)
+    near = GeoPoint(lat=32.24, lng=77.19)
+    records = await provider.search_text("waterfall in Manali", near, 80_000, 30)
+
+    (request,) = seen
+    body = json.loads(request.content)
+    assert request.headers["X-Goog-FieldMask"] == SEARCH_FIELDS
+    assert body["pageSize"] == 20  # Google's maximum
+    assert body["locationBias"]["circle"]["radius"] == 50_000.0  # Google's maximum
+    assert [r.place_id for r in records] == ["ChIJ-jogini"]
+    assert records[0].opening_periods is not None and records[0].opening_periods[0].close is None
+    assert cache.points == {"ChIJ-jogini": (32.2735, 77.1965)}  # coordinates cached (D-027)
+
+
+async def test_locate_uses_the_cache_before_calling_google() -> None:
+    calls: list[int] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(1)
+        assert request.headers["X-Goog-FieldMask"] == LOCATE_FIELDS
+        return httpx.Response(
+            200, json={"id": "x", "location": {"latitude": 1.5, "longitude": 2.5}}
+        )
+
+    cache = MemoryCache()
+    http = httpx.AsyncClient(base_url=BASE_URL, transport=httpx.MockTransport(handler))
+    provider = GooglePlacesProvider(http, KEY, Budget(), geo_cache=cache)
+
+    first = await provider.locate("x")
+    second = await provider.locate("x")
+    assert (first.lat, second.lng) == (1.5, 2.5)
+    assert calls == [1]  # the second answer came from the cache
+
+
+def _maths_bold(text: str) -> str:
+    """Plain letters as Unicode "maths sans-serif bold" ones, like some listing names use."""
+    return "".join(
+        chr(0x1D5EE + ord(c) - ord("a"))
+        if c.islower()
+        else chr(0x1D5D4 + ord(c) - ord("A"))
+        if c.isupper()
+        else c
+        for c in text
+    )
+
+
+def test_decorative_unicode_names_become_plain_text() -> None:
+    from app.services.places.google import parse_place_records
+
+    fancy = _maths_bold("The healthy kitchen")
+    assert fancy != "The healthy kitchen"
+    data = {
+        "places": [
+            {"id": "x", "displayName": {"text": fancy}, "location": {"latitude": 1, "longitude": 2}}
+        ]
+    }
+    assert parse_place_records(data)[0].name == "The healthy kitchen"

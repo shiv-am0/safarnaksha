@@ -7,7 +7,7 @@ traveller types are cheap, and the session ends with one look-up of the place th
 
 from typing import Annotated
 
-from pydantic import StringConstraints
+from pydantic import Field, StringConstraints
 
 from app.schemas.common import StrictModel
 
@@ -34,3 +34,34 @@ class ResolveRequest(StrictModel):
     # pricier look-up; D-027).
     name: Annotated[str, StringConstraints(min_length=1, max_length=120)]
     session: SessionToken | None = None
+
+
+class OpeningPoint(StrictModel):
+    """A moment in the week, as Google gives it: day 0 = Sunday … 6 = Saturday."""
+
+    day: Annotated[int, Field(ge=0, le=6)]
+    hour: Annotated[int, Field(ge=0, le=23)]
+    minute: Annotated[int, Field(ge=0, le=59)]
+
+
+class OpeningPeriod(StrictModel):
+    open: OpeningPoint
+    close: OpeningPoint | None = None  # None: open 24 hours (Google's convention)
+
+
+class PlaceRecord(StrictModel):
+    """A place found by text search, used during one generation and never stored (D-027),
+    except its place ID (forever) and coordinates (geo cache, 30 days)."""
+
+    place_id: PlaceId
+    name: str
+    lat: Annotated[float, Field(ge=-90, le=90)]
+    lng: Annotated[float, Field(ge=-180, le=180)]
+    types: list[str] = Field(default_factory=list)
+    primary_type: str | None = None
+    rating: Annotated[float, Field(ge=0, le=5)] | None = None
+    rating_count: Annotated[int, Field(ge=0)] | None = None
+    price_level: str | None = None  # Google's PRICE_LEVEL_* value
+    # None: hours unknown. []: never open. Otherwise the weekly opening periods.
+    opening_periods: list[OpeningPeriod] | None = None
+    address: str | None = None

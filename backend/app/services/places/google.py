@@ -11,22 +11,25 @@
 import asyncio
 import logging
 import random
+import unicodedata
 from collections.abc import Awaitable, Callable
 from typing import Any
 from urllib.parse import quote
 
 import httpx
 
-from app.schemas.places import PlaceSuggestion
+from app.schemas.places import OpeningPeriod, PlaceRecord, PlaceSuggestion
 from app.schemas.trip_input import PlaceRef
-from app.services.places.base import MAX_SUGGESTIONS, PlaceKind
+from app.services.places.base import MAX_SEARCH_RESULTS, MAX_SUGGESTIONS, PlaceKind
 from app.services.places.errors import (
     PlaceNotFoundError,
     PlacesLimitReachedError,
     PlacesUnavailableError,
 )
+from app.services.places.geo_cache import PointCache
 from app.services.places.tags import place_tags
 from app.services.places.usage import CallBudget
+from app.services.solver.models import GeoPoint
 
 logger = logging.getLogger(__name__)
 
@@ -47,6 +50,26 @@ CITY_TYPES = ["(cities)"]  # Google's collection of places it treats as cities
 
 # Essentials-tier fields only (cheapest Place Details SKU): enough for country and region.
 RESOLVE_FIELDS = "id,addressComponents"
+LOCATE_FIELDS = "id,location"  # Essentials
+# Text Search fields the pipeline needs. Rating, price level and opening hours make this the
+# Enterprise SKU (7,000 free calls a month with India billing; D-027).
+SEARCH_FIELDS = ",".join(
+    f"places.{field}"
+    for field in (
+        "id",
+        "displayName",
+        "location",
+        "types",
+        "primaryType",
+        "rating",
+        "userRatingCount",
+        "priceLevel",
+        "regularOpeningHours",
+        "shortFormattedAddress",
+        "businessStatus",
+    )
+)
+MAX_BIAS_RADIUS_M = 50_000  # Google's limit for a location-bias circle
 
 LANGUAGE = "en"
 REGION = "in"  # format results for Indian travellers (not a filter)
@@ -64,6 +87,7 @@ class GooglePlacesProvider:
         retries: int = 2,
         backoff_s: float = 0.5,
         sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+        geo_cache: PointCache | None = None,
     ) -> None:
         self._http = http
         self._api_key = api_key
@@ -71,6 +95,7 @@ class GooglePlacesProvider:
         self._retries = retries
         self._backoff_s = backoff_s
         self._sleep = sleep
+        self._geo_cache = geo_cache
 
     async def autocomplete(
         self, query: str, kind: PlaceKind, session: str | None
@@ -98,6 +123,49 @@ class GooglePlacesProvider:
             field_mask=RESOLVE_FIELDS,
         )
         return parse_place_ref(data, name)
+
+    async def locate(self, place_id: str) -> GeoPoint:
+        if self._geo_cache and (cached := await self._geo_cache.get(place_id)):
+            return cached
+        data = await self._call(
+            "GetPlace",
+            "GET",
+            f"/places/{quote(place_id, safe='')}",
+            params={"languageCode": LANGUAGE},
+            field_mask=LOCATE_FIELDS,
+        )
+        location = data.get("location")
+        if not location:
+            raise PlaceNotFoundError("Google has no location for that place.")
+        point = GeoPoint(lat=location["latitude"], lng=location["longitude"])
+        if self._geo_cache:
+            await self._geo_cache.put_many([(place_id, point.lat, point.lng)])
+        return point
+
+    async def search_text(
+        self, query: str, near: GeoPoint | None, radius_m: int, limit: int
+    ) -> list[PlaceRecord]:
+        body: dict[str, Any] = {
+            "textQuery": query,
+            "pageSize": min(limit, MAX_SEARCH_RESULTS),
+            "languageCode": LANGUAGE,
+            "regionCode": REGION,
+        }
+        if near:
+            body["locationBias"] = {
+                "circle": {
+                    "center": {"latitude": near.lat, "longitude": near.lng},
+                    "radius": float(min(radius_m, MAX_BIAS_RADIUS_M)),
+                }
+            }
+        data = await self._call(
+            "SearchText", "POST", "/places:searchText", json=body, field_mask=SEARCH_FIELDS
+        )
+        records = parse_place_records(data)
+        if self._geo_cache and records:
+            # Free refresh of the 30-day coordinates for places we may schedule.
+            await self._geo_cache.put_many((r.place_id, r.lat, r.lng) for r in records)
+        return records
 
     async def _call(
         self,
@@ -210,3 +278,38 @@ def parse_place_ref(data: dict[str, Any], name: str) -> PlaceRef:
         country_code=country_code,
         tags=place_tags(name, state_name, country_code),
     )
+
+
+CLOSED_STATUSES = frozenset({"CLOSED_PERMANENTLY", "CLOSED_TEMPORARILY"})
+
+
+def parse_place_records(data: dict[str, Any]) -> list[PlaceRecord]:
+    records: list[PlaceRecord] = []
+    for place in data.get("places", []):
+        location = place.get("location")
+        if not location or place.get("businessStatus") in CLOSED_STATUSES:
+            continue
+        hours = place.get("regularOpeningHours")
+        records.append(
+            PlaceRecord(
+                place_id=place["id"],
+                # NFKC turns decorative "maths bold" letters some listings use into plain ones.
+                name=unicodedata.normalize(
+                    "NFKC", place.get("displayName", {}).get("text") or place["id"]
+                ),
+                lat=location["latitude"],
+                lng=location["longitude"],
+                types=place.get("types", []),
+                primary_type=place.get("primaryType"),
+                rating=place.get("rating"),
+                rating_count=place.get("userRatingCount"),
+                price_level=place.get("priceLevel"),
+                opening_periods=(
+                    [OpeningPeriod.model_validate(p) for p in hours.get("periods", [])]
+                    if hours is not None
+                    else None
+                ),
+                address=place.get("shortFormattedAddress"),
+            )
+        )
+    return records

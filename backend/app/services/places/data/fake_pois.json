@@ -1,0 +1,2908 @@
+{
+ "_comment": "Fake points of interest around Manali (our own data, approximate coordinates) for tests, CI and offline runs. Same shape as Google Text Search results after parsing. Not Google data.",
+ "destinations": {
+  "fake:manali": {
+   "lat": 32.2432,
+   "lng": 77.1892
+  },
+  "fake:shimla": {
+   "lat": 31.1048,
+   "lng": 77.1734
+  },
+  "fake:kasol": {
+   "lat": 32.01,
+   "lng": 77.315
+  }
+ },
+ "places": [
+  {
+   "place_id": "fake:poi:hadimba",
+   "name": "Hadimba Devi Temple",
+   "lat": 32.2484,
+   "lng": 77.1806,
+   "types": [
+    "hindu_temple",
+    "tourist_attraction"
+   ],
+   "primary_type": "hindu_temple",
+   "rating": 4.6,
+   "rating_count": 21000,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 18,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "temple",
+    "heritage",
+    "forest",
+    "cedar",
+    "culture",
+    "history",
+    "calm"
+   ]
+  },
+  {
+   "place_id": "fake:poi:vashisht",
+   "name": "Vashisht Hot Springs",
+   "lat": 32.2653,
+   "lng": 77.1874,
+   "types": [
+    "tourist_attraction",
+    "hindu_temple"
+   ],
+   "primary_type": "tourist_attraction",
+   "rating": 4.3,
+   "rating_count": 9000,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 6,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 21,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 6,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 21,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 6,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 21,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 6,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 21,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 6,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 21,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 6,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 21,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 6,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 21,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "hot",
+    "spring",
+    "springs",
+    "temple",
+    "bath",
+    "relax",
+    "village"
+   ]
+  },
+  {
+   "place_id": "fake:poi:jogini",
+   "name": "Jogini Waterfall",
+   "lat": 32.2735,
+   "lng": 77.1965,
+   "types": [
+    "tourist_attraction",
+    "natural_feature"
+   ],
+   "primary_type": "tourist_attraction",
+   "rating": 4.6,
+   "rating_count": 6000,
+   "price_level": null,
+   "opening_periods": null,
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "waterfall",
+    "hike",
+    "trek",
+    "nature",
+    "walk",
+    "easy",
+    "trail",
+    "family"
+   ]
+  },
+  {
+   "place_id": "fake:poi:old_manali",
+   "name": "Old Manali Village",
+   "lat": 32.2532,
+   "lng": 77.1778,
+   "types": [
+    "tourist_attraction"
+   ],
+   "primary_type": "tourist_attraction",
+   "rating": 4.5,
+   "rating_count": 8000,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 0,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "village",
+    "walk",
+    "stroll",
+    "cafes",
+    "old",
+    "offbeat",
+    "rustic"
+   ]
+  },
+  {
+   "place_id": "fake:poi:folk_museum",
+   "name": "Himachal Culture and Folk Art Museum",
+   "lat": 32.2441,
+   "lng": 77.1857,
+   "types": [
+    "museum"
+   ],
+   "primary_type": "museum",
+   "rating": 4.1,
+   "rating_count": 1500,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 17,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "museum",
+    "culture",
+    "folk",
+    "art",
+    "history",
+    "kids",
+    "indoor"
+   ]
+  },
+  {
+   "place_id": "fake:poi:manu_temple",
+   "name": "Manu Temple",
+   "lat": 32.258,
+   "lng": 77.176,
+   "types": [
+    "hindu_temple"
+   ],
+   "primary_type": "hindu_temple",
+   "rating": 4.5,
+   "rating_count": 4000,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 7,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 7,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 7,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 7,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 7,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 7,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 7,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 19,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "temple",
+    "heritage",
+    "old",
+    "village",
+    "history"
+   ]
+  },
+  {
+   "place_id": "fake:poi:van_vihar",
+   "name": "Van Vihar National Park",
+   "lat": 32.241,
+   "lng": 77.189,
+   "types": [
+    "park",
+    "tourist_attraction"
+   ],
+   "primary_type": "park",
+   "rating": 4.2,
+   "rating_count": 7000,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 18,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "park",
+    "forest",
+    "nature",
+    "walk",
+    "kids",
+    "playful",
+    "boating",
+    "family",
+    "calm"
+   ]
+  },
+  {
+   "place_id": "fake:poi:club_house",
+   "name": "Manali Club House",
+   "lat": 32.251,
+   "lng": 77.182,
+   "types": [
+    "amusement_park"
+   ],
+   "primary_type": "amusement_park",
+   "rating": 3.9,
+   "rating_count": 3000,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 19,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "kids",
+    "games",
+    "playful",
+    "amusement",
+    "family",
+    "fun"
+   ]
+  },
+  {
+   "place_id": "fake:poi:solang",
+   "name": "Solang Valley",
+   "lat": 32.3166,
+   "lng": 77.1576,
+   "types": [
+    "tourist_attraction",
+    "natural_feature"
+   ],
+   "primary_type": "tourist_attraction",
+   "rating": 4.5,
+   "rating_count": 30000,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 17,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 17,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 17,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 17,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 17,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 17,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 17,
+      "minute": 30
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "adventure",
+    "paragliding",
+    "snow",
+    "ropeway",
+    "thrilling",
+    "scenic",
+    "valley",
+    "mountains",
+    "family"
+   ]
+  },
+  {
+   "place_id": "fake:poi:ropeway",
+   "name": "Solang Ropeway",
+   "lat": 32.318,
+   "lng": 77.155,
+   "types": [
+    "tourist_attraction"
+   ],
+   "primary_type": "tourist_attraction",
+   "rating": 4.2,
+   "rating_count": 5000,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 17,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "ropeway",
+    "cable",
+    "car",
+    "scenic",
+    "views",
+    "mountains",
+    "snow",
+    "family"
+   ]
+  },
+  {
+   "place_id": "fake:poi:nehru_kund",
+   "name": "Nehru Kund",
+   "lat": 32.295,
+   "lng": 77.17,
+   "types": [
+    "tourist_attraction"
+   ],
+   "primary_type": "tourist_attraction",
+   "rating": 4.0,
+   "rating_count": 2500,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 0,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "spring",
+    "scenic",
+    "drive",
+    "viewpoint",
+    "road",
+    "trip"
+   ]
+  },
+  {
+   "place_id": "fake:poi:monastery",
+   "name": "Gadhan Thekchhokling Gompa",
+   "lat": 32.244,
+   "lng": 77.188,
+   "types": [
+    "place_of_worship",
+    "tourist_attraction"
+   ],
+   "primary_type": "place_of_worship",
+   "rating": 4.4,
+   "rating_count": 3500,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 7,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 7,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 7,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 7,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 7,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 7,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 19,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 7,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 19,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "monastery",
+    "buddhist",
+    "tibetan",
+    "calm",
+    "reflective",
+    "culture"
+   ]
+  },
+  {
+   "place_id": "fake:poi:mall_road",
+   "name": "Mall Road",
+   "lat": 32.2432,
+   "lng": 77.1892,
+   "types": [
+    "shopping_mall",
+    "tourist_attraction"
+   ],
+   "primary_type": "shopping_mall",
+   "rating": 4.2,
+   "rating_count": 25000,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 0,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "shopping",
+    "market",
+    "stroll",
+    "walk",
+    "evening"
+   ]
+  },
+  {
+   "place_id": "fake:poi:sanctuary",
+   "name": "Manali Wildlife Sanctuary",
+   "lat": 32.26,
+   "lng": 77.165,
+   "types": [
+    "park",
+    "tourist_attraction"
+   ],
+   "primary_type": "park",
+   "rating": 4.3,
+   "rating_count": 1200,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 17,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "wildlife",
+    "sanctuary",
+    "trek",
+    "nature",
+    "forest",
+    "birds",
+    "animals"
+   ]
+  },
+  {
+   "place_id": "fake:poi:river_walk",
+   "name": "Beas Riverside Walk",
+   "lat": 32.247,
+   "lng": 77.19,
+   "types": [
+    "park"
+   ],
+   "primary_type": "park",
+   "rating": 4.3,
+   "rating_count": 900,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 0,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "river",
+    "walk",
+    "scenic",
+    "calm",
+    "nature",
+    "riverside"
+   ]
+  },
+  {
+   "place_id": "fake:poi:sethan",
+   "name": "Sethan Village Viewpoint",
+   "lat": 32.224,
+   "lng": 77.242,
+   "types": [
+    "tourist_attraction"
+   ],
+   "primary_type": "tourist_attraction",
+   "rating": 4.6,
+   "rating_count": 800,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 0,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "offbeat",
+    "viewpoint",
+    "scenic",
+    "snow",
+    "drive",
+    "road",
+    "trip",
+    "village"
+   ]
+  },
+  {
+   "place_id": "fake:poi:arjun_gufa",
+   "name": "Arjun Gufa",
+   "lat": 32.212,
+   "lng": 77.188,
+   "types": [
+    "tourist_attraction"
+   ],
+   "primary_type": "tourist_attraction",
+   "rating": 4.0,
+   "rating_count": 600,
+   "price_level": null,
+   "opening_periods": null,
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "cave",
+    "hike",
+    "offbeat",
+    "trek"
+   ]
+  },
+  {
+   "place_id": "fake:poi:naggar_castle",
+   "name": "Naggar Castle",
+   "lat": 32.115,
+   "lng": 77.168,
+   "types": [
+    "tourist_attraction",
+    "museum"
+   ],
+   "primary_type": "tourist_attraction",
+   "rating": 4.3,
+   "rating_count": 9000,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 18,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "castle",
+    "heritage",
+    "art",
+    "scenic",
+    "drive",
+    "history",
+    "road",
+    "trip"
+   ]
+  },
+  {
+   "place_id": "fake:poi:roerich",
+   "name": "Nicholas Roerich Art Gallery",
+   "lat": 32.114,
+   "lng": 77.174,
+   "types": [
+    "art_gallery",
+    "museum"
+   ],
+   "primary_type": "art_gallery",
+   "rating": 4.4,
+   "rating_count": 3000,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 18,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "art",
+    "gallery",
+    "museum",
+    "culture",
+    "painting"
+   ]
+  },
+  {
+   "place_id": "fake:poi:apple_orchard",
+   "name": "Apple Orchard Walk",
+   "lat": 32.23,
+   "lng": 77.195,
+   "types": [
+    "farm"
+   ],
+   "primary_type": "farm",
+   "rating": 4.4,
+   "rating_count": 400,
+   "price_level": null,
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 17,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 17,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "orchard",
+    "apple",
+    "farm",
+    "walk",
+    "nature",
+    "kids",
+    "rustic"
+   ]
+  },
+  {
+   "place_id": "fake:poi:cafe_1947",
+   "name": "Cafe 1947",
+   "lat": 32.254,
+   "lng": 77.177,
+   "types": [
+    "cafe",
+    "italian_restaurant"
+   ],
+   "primary_type": "cafe",
+   "rating": 4.4,
+   "rating_count": 5000,
+   "price_level": "PRICE_LEVEL_MODERATE",
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 23,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "cafe",
+    "italian",
+    "riverside",
+    "music",
+    "vegetarian",
+    "food",
+    "lunch",
+    "dinner"
+   ]
+  },
+  {
+   "place_id": "fake:poi:johnsons",
+   "name": "Johnson's Cafe",
+   "lat": 32.247,
+   "lng": 77.183,
+   "types": [
+    "restaurant"
+   ],
+   "primary_type": "restaurant",
+   "rating": 4.3,
+   "rating_count": 4500,
+   "price_level": "PRICE_LEVEL_MODERATE",
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 12,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 12,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 12,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 12,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 12,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 12,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 12,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 23,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "restaurant",
+    "trout",
+    "continental",
+    "dinner",
+    "food"
+   ]
+  },
+  {
+   "place_id": "fake:poi:lazy_dog",
+   "name": "Lazy Dog Lounge",
+   "lat": 32.2535,
+   "lng": 77.1775,
+   "types": [
+    "cafe",
+    "restaurant"
+   ],
+   "primary_type": "cafe",
+   "rating": 4.4,
+   "rating_count": 3000,
+   "price_level": "PRICE_LEVEL_MODERATE",
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 11,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 11,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 11,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 11,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 11,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 11,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 11,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 23,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "cafe",
+    "riverside",
+    "lounge",
+    "food",
+    "lunch",
+    "dinner"
+   ]
+  },
+  {
+   "place_id": "fake:poi:chopsticks",
+   "name": "Chopsticks",
+   "lat": 32.243,
+   "lng": 77.1895,
+   "types": [
+    "restaurant",
+    "chinese_restaurant"
+   ],
+   "primary_type": "restaurant",
+   "rating": 4.2,
+   "rating_count": 4000,
+   "price_level": "PRICE_LEVEL_INEXPENSIVE",
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 22,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 22,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 22,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 22,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 22,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 22,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 10,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 22,
+      "minute": 30
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "restaurant",
+    "tibetan",
+    "chinese",
+    "momos",
+    "food",
+    "lunch",
+    "dinner"
+   ]
+  },
+  {
+   "place_id": "fake:poi:sher_e_punjab",
+   "name": "Sher-e-Punjab",
+   "lat": 32.2433,
+   "lng": 77.1893,
+   "types": [
+    "restaurant",
+    "indian_restaurant"
+   ],
+   "primary_type": "restaurant",
+   "rating": 4.1,
+   "rating_count": 6000,
+   "price_level": "PRICE_LEVEL_INEXPENSIVE",
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 23,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 23,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "restaurant",
+    "indian",
+    "north",
+    "indian",
+    "vegetarian",
+    "family",
+    "food",
+    "lunch",
+    "dinner",
+    "thali"
+   ]
+  },
+  {
+   "place_id": "fake:poi:il_forno",
+   "name": "Il Forno",
+   "lat": 32.249,
+   "lng": 77.181,
+   "types": [
+    "restaurant",
+    "pizza_restaurant"
+   ],
+   "primary_type": "restaurant",
+   "rating": 4.3,
+   "rating_count": 2500,
+   "price_level": "PRICE_LEVEL_MODERATE",
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 12,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 22,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 12,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 22,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 12,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 22,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 12,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 22,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 12,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 22,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 12,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 22,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 12,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 22,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "restaurant",
+    "italian",
+    "pizza",
+    "food",
+    "lunch",
+    "dinner"
+   ]
+  },
+  {
+   "place_id": "fake:poi:shiva_garden",
+   "name": "Shiva Garden Cafe",
+   "lat": 32.2655,
+   "lng": 77.188,
+   "types": [
+    "cafe"
+   ],
+   "primary_type": "cafe",
+   "rating": 4.2,
+   "rating_count": 1500,
+   "price_level": "PRICE_LEVEL_INEXPENSIVE",
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 22,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 22,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 22,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 22,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 22,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 22,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 22,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "cafe",
+    "vegetarian",
+    "israeli",
+    "food",
+    "lunch",
+    "breakfast"
+   ]
+  },
+  {
+   "place_id": "fake:poi:dylans",
+   "name": "Dylan's Toasted and Roasted",
+   "lat": 32.2528,
+   "lng": 77.178,
+   "types": [
+    "cafe",
+    "coffee_shop"
+   ],
+   "primary_type": "cafe",
+   "rating": 4.6,
+   "rating_count": 3500,
+   "price_level": "PRICE_LEVEL_INEXPENSIVE",
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 21,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 21,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 21,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 21,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 21,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 21,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 21,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "cafe",
+    "coffee",
+    "breakfast",
+    "cookies",
+    "food",
+    "lunch"
+   ]
+  },
+  {
+   "place_id": "fake:poi:mayur",
+   "name": "Mayur Restaurant",
+   "lat": 32.2436,
+   "lng": 77.1888,
+   "types": [
+    "restaurant",
+    "vegetarian_restaurant"
+   ],
+   "primary_type": "restaurant",
+   "rating": 4.2,
+   "rating_count": 3200,
+   "price_level": "PRICE_LEVEL_INEXPENSIVE",
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 22,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 22,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 22,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 22,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 22,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 22,
+      "minute": 30
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 9,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 22,
+      "minute": 30
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "restaurant",
+    "indian",
+    "vegetarian",
+    "thali",
+    "family",
+    "food",
+    "lunch",
+    "dinner"
+   ]
+  },
+  {
+   "place_id": "fake:poi:solang_dhaba",
+   "name": "Solang Dhaba",
+   "lat": 32.316,
+   "lng": 77.158,
+   "types": [
+    "restaurant"
+   ],
+   "primary_type": "restaurant",
+   "rating": 4.0,
+   "rating_count": 700,
+   "price_level": "PRICE_LEVEL_INEXPENSIVE",
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 0,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 1,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 1,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 2,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 2,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 3,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 3,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 4,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 4,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 5,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 5,
+      "hour": 18,
+      "minute": 0
+     }
+    },
+    {
+     "open": {
+      "day": 6,
+      "hour": 8,
+      "minute": 0
+     },
+     "close": {
+      "day": 6,
+      "hour": 18,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "dhaba",
+    "restaurant",
+    "indian",
+    "snacks",
+    "food",
+    "lunch"
+   ]
+  },
+  {
+   "place_id": "fake:poi:span_resort",
+   "name": "Span Resort and Spa",
+   "lat": 32.205,
+   "lng": 77.186,
+   "types": [
+    "lodging",
+    "resort_hotel"
+   ],
+   "primary_type": "lodging",
+   "rating": 4.5,
+   "rating_count": 3000,
+   "price_level": "PRICE_LEVEL_VERY_EXPENSIVE",
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 0,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "resort",
+    "spa",
+    "luxury",
+    "premium",
+    "hotel",
+    "stay",
+    "riverside"
+   ]
+  },
+  {
+   "place_id": "fake:poi:johnson_lodge",
+   "name": "Johnson Lodge",
+   "lat": 32.2465,
+   "lng": 77.1835,
+   "types": [
+    "lodging",
+    "hotel"
+   ],
+   "primary_type": "lodging",
+   "rating": 4.4,
+   "rating_count": 2500,
+   "price_level": "PRICE_LEVEL_MODERATE",
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 0,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "hotel",
+    "stay",
+    "mid",
+    "family",
+    "central"
+   ]
+  },
+  {
+   "place_id": "fake:poi:zostel",
+   "name": "Zostel Manali",
+   "lat": 32.255,
+   "lng": 77.1765,
+   "types": [
+    "lodging",
+    "hostel"
+   ],
+   "primary_type": "lodging",
+   "rating": 4.5,
+   "rating_count": 3500,
+   "price_level": "PRICE_LEVEL_INEXPENSIVE",
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 0,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "hostel",
+    "budget",
+    "backpacker",
+    "stay"
+   ]
+  },
+  {
+   "place_id": "fake:poi:the_himalayan",
+   "name": "The Himalayan",
+   "lat": 32.256,
+   "lng": 77.182,
+   "types": [
+    "lodging",
+    "hotel"
+   ],
+   "primary_type": "lodging",
+   "rating": 4.6,
+   "rating_count": 2200,
+   "price_level": "PRICE_LEVEL_EXPENSIVE",
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 0,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "hotel",
+    "luxury",
+    "castle",
+    "premium",
+    "stay"
+   ]
+  },
+  {
+   "place_id": "fake:poi:homestay",
+   "name": "Old Manali Homestay",
+   "lat": 32.254,
+   "lng": 77.176,
+   "types": [
+    "lodging"
+   ],
+   "primary_type": "lodging",
+   "rating": 4.7,
+   "rating_count": 300,
+   "price_level": "PRICE_LEVEL_INEXPENSIVE",
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 0,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "homestay",
+    "budget",
+    "stay",
+    "rustic",
+    "village"
+   ]
+  },
+  {
+   "place_id": "fake:poi:snow_valley",
+   "name": "Snow Valley Resorts",
+   "lat": 32.25,
+   "lng": 77.184,
+   "types": [
+    "lodging",
+    "resort_hotel"
+   ],
+   "primary_type": "lodging",
+   "rating": 4.2,
+   "rating_count": 4000,
+   "price_level": "PRICE_LEVEL_MODERATE",
+   "opening_periods": [
+    {
+     "open": {
+      "day": 0,
+      "hour": 0,
+      "minute": 0
+     }
+    }
+   ],
+   "address": "Manali, Himachal Pradesh",
+   "keywords": [
+    "resort",
+    "hotel",
+    "family",
+    "mid",
+    "stay",
+    "mountain",
+    "view"
+   ]
+  }
+ ]
+}
