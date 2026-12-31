@@ -41,6 +41,7 @@ uv run pytest tests/unit/solver -q     # solver only (pure; ~15 s incl. 30 synth
 uv run python -m scripts.solve_demo    # print a solved sample day as a timetable
 uv run python -m scripts.llm_ping --yes  # one tiny real call per configured model (fraction of a cent)
 uv run python -m scripts.record_llm_fixtures --yes  # re-record planner LLM replies (fake places; a few cents)
+                                                    # --only suggest_round (etc.) re-records one scenario
 uv run python -m scripts.generate_demo --yes        # plan the sample trip for real (Google + LLMs; a few cents)
 uv run pytest tests/evals -m evals     # LIVE LLM evals; costs money; only when asked
 

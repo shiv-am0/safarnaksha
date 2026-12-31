@@ -350,3 +350,27 @@ def test_decorative_unicode_names_become_plain_text() -> None:
         ]
     }
     assert parse_place_records(data)[0].name == "The healthy kitchen"
+
+
+async def test_find_place_asks_for_ids_only_and_takes_the_best_match() -> None:
+    seen: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(200, json={"places": [{"id": "ChIJ-spiti"}, {"id": "ChIJ-other"}]})
+
+    budget = Budget()
+    provider, _ = make_provider(handler, budget)
+
+    assert await provider.find_place("Spiti Valley, Himachal Pradesh") == "ChIJ-spiti"
+    (request,) = seen
+    assert request.url.path == "/v1/places:searchText"
+    assert request.headers["X-Goog-FieldMask"] == "places.id"  # the cheapest Text Search SKU
+    assert json.loads(request.content)["pageSize"] == 1
+    assert budget.taken == ["SearchText"]
+
+
+async def test_find_place_with_no_match_is_none() -> None:
+    provider, _ = make_provider(lambda request: httpx.Response(200, json={}))
+
+    assert await provider.find_place("Atlantis") is None

@@ -51,6 +51,9 @@ CITY_TYPES = ["(cities)"]  # Google's collection of places it treats as cities
 # Essentials-tier fields only (cheapest Place Details SKU): enough for country and region.
 RESOLVE_FIELDS = "id,addressComponents"
 LOCATE_FIELDS = "id,location"  # Essentials
+# Only the place ID: Text Search's cheapest SKU ("Essentials IDs Only"). Used to check that a
+# suggested destination exists (D-034).
+FIND_FIELDS = "places.id"
 # Text Search fields the pipeline needs. Rating, price level and opening hours make this the
 # Enterprise SKU (7,000 free calls a month with India billing; D-027).
 SEARCH_FIELDS = ",".join(
@@ -166,6 +169,15 @@ class GooglePlacesProvider:
             # Free refresh of the 30-day coordinates for places we may schedule.
             await self._geo_cache.put_many((r.place_id, r.lat, r.lng) for r in records)
         return records
+
+    async def find_place(self, query: str) -> str | None:
+        body = {"textQuery": query, "pageSize": 1, "languageCode": LANGUAGE, "regionCode": REGION}
+        data = await self._call(
+            "SearchText", "POST", "/places:searchText", json=body, field_mask=FIND_FIELDS
+        )
+        found = data.get("places") or []
+        place_id = found[0].get("id") if found else None
+        return place_id if isinstance(place_id, str) and place_id else None
 
     async def _call(
         self,

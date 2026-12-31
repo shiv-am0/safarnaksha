@@ -33,10 +33,20 @@ export async function pickPlace(
   await expect(page.getByText("Checking place…")).toHaveCount(0);
 }
 
-/** Quick-mode essentials for BUILD_PLAN's sample: 5 days in Manali, 2 adults + a 7-year-old. */
-export async function answerFamilyEssentials(page: Page): Promise<void> {
+/**
+ * Quick-mode essentials for BUILD_PLAN's sample: 5 days in Manali, 2 adults + a 7-year-old.
+ * With `suggest`, the traveller asks us to suggest the destination instead.
+ */
+export async function answerFamilyEssentials(
+  page: Page,
+  { suggest = false }: { suggest?: boolean } = {},
+): Promise<void> {
   await expectQuestion(page, "Where would you like to go?");
-  await pickPlace(page, "Where would you like to go?", "manal", /Manali/);
+  if (suggest) {
+    await page.getByRole("radio", { name: /^Suggest for me/ }).check();
+  } else {
+    await pickPlace(page, "Where would you like to go?", "manal", /Manali/);
+  }
   await next(page);
 
   await expectQuestion(page, "Where will you start from?");

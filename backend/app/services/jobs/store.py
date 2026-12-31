@@ -44,6 +44,14 @@ class GenerationLimitError(AppError):
     title = "Daily planning limit reached"
 
 
+class GlobalLimitError(AppError):
+    status_code = 429
+    title = "Planning is paused for today"
+
+
+GLOBAL_LIMIT_MESSAGE = "Safarnaksha has made all its plans for today. Please try again tomorrow."
+
+
 class JobNotFoundError(AppError):
     """Unknown job OR wrong token: the same answer, so IDs can't be probed."""
 
@@ -57,8 +65,13 @@ class StartedJob:
     brief: TripBrief
 
 
-async def start_generation(session: AsyncSession, trip: Trip, daily_limit: int) -> StartedJob:
-    """Create a running job for the trip's latest answers, or say why it can't start."""
+async def start_generation(
+    session: AsyncSession, trip: Trip, daily_limit: int, global_limit: int
+) -> StartedJob:
+    """Create a running job for the trip's latest answers, or say why it can't start.
+
+    Two starts at the same moment can both pass the global count and overshoot it by one;
+    that's accepted (it's a cost guard, not an exact quota)."""
     trip_input = await latest_input(session, trip.id)
     brief = brief_of(trip_input)
     if isinstance(brief.destination, SuggestForMe):
@@ -69,6 +82,7 @@ async def start_generation(session: AsyncSession, trip: Trip, daily_limit: int) 
         raise GenerationLimitError(
             f"This trip can be planned {daily_limit} times a day. Try again tomorrow."
         )
+    await ensure_global_room(session, global_limit)
     job = GenerationJob(
         trip_id=trip.id,
         kind="generate",
@@ -89,17 +103,22 @@ async def start_generation(session: AsyncSession, trip: Trip, daily_limit: int) 
     return StartedJob(job=job, brief=brief)
 
 
-async def _started_today(session: AsyncSession, trip_id: uuid.UUID) -> int:
-    count = await session.scalar(
+async def ensure_global_room(session: AsyncSession, global_limit: int) -> None:
+    """Raise once all trips together have started `global_limit` plans in 24 hours."""
+    if await _started_today(session) >= global_limit:
+        raise GlobalLimitError(GLOBAL_LIMIT_MESSAGE)
+
+
+async def _started_today(session: AsyncSession, trip_id: uuid.UUID | None = None) -> int:
+    """Plan generations started in the last 24 hours: by one trip, or by all of them."""
+    query = (
         select(func.count())
         .select_from(GenerationJob)
-        .where(
-            GenerationJob.trip_id == trip_id,
-            GenerationJob.kind == "generate",
-            GenerationJob.created_at > func.now() - DAY,
-        )
+        .where(GenerationJob.kind == "generate", GenerationJob.created_at > func.now() - DAY)
     )
-    return count or 0
+    if trip_id is not None:
+        query = query.where(GenerationJob.trip_id == trip_id)
+    return await session.scalar(query) or 0
 
 
 def progress_pct(steps: list[dict[str, Any]]) -> int:

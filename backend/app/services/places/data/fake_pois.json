@@ -12,6 +12,10 @@
   "fake:kasol": {
    "lat": 32.01,
    "lng": 77.315
+  },
+  "fake:delhi": {
+   "lat": 28.6139,
+   "lng": 77.209
   }
  },
  "places": [

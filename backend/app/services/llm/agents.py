@@ -11,7 +11,14 @@ from dataclasses import dataclass
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
 
-from app.schemas.pipeline import DayText, DestinationPick, ScoreBatch, Strategy, TripText
+from app.schemas.pipeline import (
+    DayText,
+    DestinationIdeas,
+    DestinationPick,
+    ScoreBatch,
+    Strategy,
+    TripText,
+)
 from app.services.llm.prompts import Prompt, load_prompt
 
 # How often Pydantic AI may ask the model again when its output fails validation.
@@ -45,6 +52,9 @@ PING = step_agent("ping", Ping, load_prompt("ping", 1))
 
 # --- Planner steps (PRD §6). Output types: app/schemas/pipeline.py --------------------
 
+DESTINATION_SUGGEST = step_agent(
+    "destination_suggest", DestinationIdeas, load_prompt("destination_suggest", 1)
+)
 DESTINATION_PICK = step_agent(
     "destination_pick", DestinationPick, load_prompt("destination_pick", 1)
 )

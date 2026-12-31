@@ -1,0 +1,62 @@
+{
+ "07ca7f86ec4ec1504a1a": {
+  "input_tokens": 1122,
+  "output": {
+   "ideas": [
+    {
+     "budget_fit": "tight",
+     "budget_note": "Your budget may feel tight once Delhi travel, a comfortable family stay and safari costs are included.",
+     "name": "Ramnagar",
+     "region": "Uttarakhand",
+     "search_query": "Ramnagar, Uttarakhand",
+     "season_fit": "February is generally cool and comfortable for forest outings, though mornings and evenings can be chilly.",
+     "why": [
+      "You can make wildlife the highlight with a guided Corbett-area safari.",
+      "Forest scenery and relaxed cafés suit your calm, nature-focused family break.",
+      "A road-based stay keeps the trip to one compact area."
+     ]
+    },
+    {
+     "budget_fit": "fits",
+     "budget_note": "A simple mid-range stay and local transport should leave room in your budget for travel and park visits.",
+     "name": "Bharatpur",
+     "region": "Rajasthan",
+     "search_query": "Bharatpur, Rajasthan",
+     "season_fit": "February is a particularly good time for birdwatching, with mild days and cool mornings.",
+     "why": [
+      "You can explore Keoladeo’s wetlands and birdlife at an easy family pace.",
+      "Flat paths and cycle-rickshaw options can make nature outings manageable for you with a child.",
+      "It offers a quieter, wildlife-focused change from a hill or beach break."
+     ]
+    },
+    {
+     "budget_fit": "fits",
+     "budget_note": "Your budget should be workable with a mid-range stay and a mix of simple meals and local outings.",
+     "name": "Rishikesh",
+     "region": "Uttarakhand",
+     "search_query": "Rishikesh, Uttarakhand",
+     "season_fit": "February usually brings pleasant daytime weather for river walks and café stops, with chilly evenings.",
+     "why": [
+      "Riverside scenery, forested surroundings and cafés give you a calm but playful change of pace.",
+      "You can enjoy short walks and scenic local drives without needing a strenuous itinerary.",
+      "It works well as a single-base family trip, with plenty to do at your own pace."
+     ]
+    },
+    {
+     "budget_fit": "tight",
+     "budget_note": "The hill stay and Delhi-to-Nainital transport could make the all-in budget tight, particularly for a comfortable room.",
+     "name": "Nainital",
+     "region": "Uttarakhand",
+     "search_query": "Nainital, Uttarakhand",
+     "season_fit": "February is crisp and can be quite cold, especially at night, so pack warm layers.",
+     "why": [
+      "You can mix lakefront strolls and cafés with scenic drives through the surrounding hills.",
+      "The relaxed lake setting suits your recharge mood, while boating and town walks add family-friendly variety.",
+      "It gives you a hill-and-lake trip distinct from the forest and wetland options."
+     ]
+    }
+   ]
+  },
+  "output_tokens": 1714
+ }
+}

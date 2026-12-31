@@ -44,18 +44,21 @@ class PlannerServices:
     cost_cap_usd: Decimal
     llm_timeout_s: float
 
-    def deps_for(self, job_id: uuid.UUID, trip_id: uuid.UUID) -> PipelineDeps:
-        calls = CallContext(
-            budget=CostBudget(self.cost_cap_usd),  # a fresh cap per plan (D-028)
+    def calls_for(self, trip_id: uuid.UUID, job_id: uuid.UUID | None = None) -> CallContext:
+        """LLM call tracking for one run: a fresh cost cap (D-028), logged to llm_calls."""
+        return CallContext(
+            budget=CostBudget(self.cost_cap_usd),
             recorder=DbCallRecorder(self.sessionmaker),
             timeout_s=self.llm_timeout_s,
             trip_id=trip_id,
             job_id=job_id,
         )
+
+    def deps_for(self, job_id: uuid.UUID, trip_id: uuid.UUID) -> PipelineDeps:
         return PipelineDeps(
             places=self.places,
             llms=self.llms,
-            calls=calls,
+            calls=self.calls_for(trip_id, job_id),
             enrichment=db_enrichment(self.sessionmaker),
             report=JobProgress(self.sessionmaker, job_id),
         )
