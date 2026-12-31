@@ -88,7 +88,7 @@ class DayCost(PlanModel):
     high: Money
 
 
-class Budget(PlanModel):
+class PlanBudget(PlanModel):
     currency: str
     user_budget_total: Money
     flexibility_pct: int
@@ -239,7 +239,7 @@ class Validation(PlanModel):
 class TripPlan(PlanModel):
     meta: PlanMeta
     summary: Summary
-    budget: Budget
+    budget: PlanBudget
     days: list[Day]
     stays: list[Stay]
     places: dict[str, PlaceInfo]

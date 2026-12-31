@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import {
   daysBetween,
+  formatClock,
   formatDate,
   formatMoney,
+  formatMoneyRange,
   formatMonth,
   plural,
 } from "./format";
@@ -39,4 +41,21 @@ describe("dates", () => {
 it("pluralises", () => {
   expect(plural(1, "adult")).toBe("1 adult");
   expect(plural(3, "child", "children")).toBe("3 children");
+});
+
+describe("formatClock", () => {
+  it("uses 12-hour time with am and pm", () => {
+    expect(formatClock("07:30")).toBe("7:30 am");
+    expect(formatClock("12:00")).toBe("12:00 pm");
+    expect(formatClock("13:05")).toBe("1:05 pm");
+    expect(formatClock("00:00")).toBe("12:00 am");
+    expect(formatClock("24:00")).toBe("12:00 am");
+  });
+});
+
+describe("formatMoneyRange", () => {
+  it("shows one amount when both ends match", () => {
+    expect(formatMoneyRange(500, 500)).toBe("₹500");
+    expect(formatMoneyRange(55870, 151200)).toBe("₹55,870 to ₹1,51,200");
+  });
 });

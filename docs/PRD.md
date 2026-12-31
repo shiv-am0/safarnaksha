@@ -247,7 +247,7 @@ TripBrief
 
 | Rule | Type | Check |
 |---|---|---|
-| Budget fit | Hard | `estimated_total.high ≤ budget × (1 + flexibility)` |
+| Budget fit | Warning (D-032) | `estimated_total.high ≤ budget × (1 + flexibility)`; an over-budget plan is still saved and clearly flagged |
 | Daily travel time | Hard | Solver constraint; re-checked against the routing matrix |
 | Opening hours | Hard (when hours known) | Visit window inside opening hours |
 | No overlaps, chronological | Hard | Solver guarantees; re-checked |

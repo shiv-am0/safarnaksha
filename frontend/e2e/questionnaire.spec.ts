@@ -69,9 +69,6 @@ for (const viewport of VIEWPORTS) {
         ),
       ).toBeVisible();
       await expect(page.getByText("₹6,000")).toBeVisible();
-      await expect(
-        page.getByRole("button", { name: "Plan my trip" }),
-      ).toBeDisabled();
       await shot("trip");
 
       // Edit an answer on the saved trip → version 2.
@@ -81,6 +78,34 @@ for (const viewport of VIEWPORTS) {
       await page.getByRole("button", { name: "Save changes" }).click();
       await expect(page.getByText("Changes saved as version 2")).toBeVisible();
       await expect(page.getByText("Saved trip · version 2")).toBeVisible();
+
+      // Plan it (fake places + the offline fake planner): live steps, then the days.
+      await page.getByRole("button", { name: "Create my plan" }).click();
+      await expect(
+        page.getByRole("heading", { level: 3, name: /^Day 1 · / }),
+      ).toBeVisible({ timeout: 30_000 });
+      await expect(
+        page.getByRole("heading", { name: /^Day \d · / }),
+      ).toHaveCount(5);
+      await expect(
+        page.getByRole("heading", { level: 3, name: "Sample plan" }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: /Open in Google Maps/ }).first(),
+      ).toHaveAttribute("href", /^https:\/\/www\.google\.com\/maps\//);
+      await expect(
+        page.getByText("Google Maps", { exact: true }).first(),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Plan again with my saved answers" }),
+      ).toBeEnabled();
+      await shot("plan");
+
+      // A reload shows the saved plan straight away.
+      await page.reload();
+      await expect(
+        page.getByRole("heading", { level: 3, name: /^Day 1 · / }),
+      ).toBeVisible();
 
       // The landing page now lists the saved trip.
       await page.goto("/");

@@ -5,6 +5,7 @@ from datetime import datetime
 from typing import Literal
 
 from app.schemas.common import StrictModel
+from app.schemas.jobs import JobView
 from app.schemas.trip_brief import TripBrief
 from app.schemas.trip_input import RawAnswers
 
@@ -32,3 +33,5 @@ class TripView(StrictModel):
     trip_brief: TripBrief
     created_at: datetime
     updated_at: datetime
+    plan_version: int | None  # the current plan, if one was made
+    latest_job: JobView | None  # the most recent generation, running or finished
