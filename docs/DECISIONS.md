@@ -212,3 +212,23 @@ Add new entries at the bottom. Never delete old entries; supersede them instead.
 - **Consequences:** Live run on real Google data (2026-12-31, Manali family, 5 days): 126 places considered, every day feasible with real restaurants at lunch and dinner, 5 LLM calls, $0.0071, 29 s for P0-P4. Known gaps, for the evals: a day can sit idle until lunch when its stop limit is reached early; restaurants are never repeated across days; must-dos only steer searches (not enforced as must-visits); the altitude rule comes with the critics (P6).
 - **Revisit when:** eval results or testers point at one of the gaps.
 
+## D-031: Cautious altitude rule · `accepted` · 2026-12-31
+- **Context:** D-028 asked for a cautious altitude rule from published medical guidance, shown as general guidance. Mountain trips are part of the launch wedge (D-014).
+- **Decision:** Guidance used (Wilderness Medical Society, as summarised by the CDC Yellow Book and AAFP, read 2026-12-31): avoid going up to sleep at ≥ 2,750 m in one day; above 3,000 m raise sleeping altitude by ≤ 500 m a night; a rest day per 1,000 m gained. Our plans have ≤ 2 bases in one region, so: **the first day at any base where you sleep at ≥ 2,750 m is a rest day**, applied right after the strategy (P1) and re-checked by the plan checks. Elevations come from a curated table (`services/critics/data/elevations.json`, approximate, from public sources); an unknown place tagged `high_altitude` counts as high. Plans that sleep high get an altitude risk saying it is general guidance, not medical advice. The "rest day every 3–4 days" wording seen in secondary sources is not used.
+- **Consequences:** Leh, Spiti (Kaza) and similar trips start with an easy day. Ascent between two high bases is not yet checked against the 500 m rule (two bases rarely differ that much within one region).
+- **Revisit when:** an expert (PRD §18 Q7) reviews the rule, or multi-region trips arrive (v1).
+
+## D-032: Planner steps P5-P8: text, checks, repair, saving · `accepted` · 2026-12-31
+- **Context:** Slice 3b completes the pipeline (PRD §6): compose, critics, repair, persist.
+- **Decision:**
+  - *P5:* one main-model call per day (in parallel, 3 at a time) plus one for the whole trip. The model sees stops as refs ("b3") with a part of the day, never clock times, and returns text by ref; skipped stops get plain default text.
+  - *Money:* activities and meals from the scored per-person costs × travellers (a meal break costs the median scored meal); stays = the model's price per night for the group × nights (num_days − 1); local transport, the return journey and extras are the model's whole-trip estimates. Food and activities are never part of the model's estimates. If the return journey comes back as 0, the budget says it isn't included.
+  - *Plan contract:* `places` holds only a Google Maps link (built from the place ID) and our tags (D-027). Titles, descriptions and stay names are our text.
+  - *P6:* the solver's critics (hours, meals, pace, travel, per-day budget, grounding, repeats) plus plan checks in `services/validation/plan.py`: dates, order and overlaps, grounding, no clock times in text, pace (rest days ≤ 1 stop), altitude (D-031), locked blocks unchanged, and budget fit.
+  - *Budget fit is a warning, not a hard failure* (PRD §6.3 says hard): the solver can't change stay or travel prices, so an over-budget plan is still useful when clearly flagged. **Owner to confirm**; PRD unchanged until then.
+  - *P7 (max 2 rounds):* days whose text mentions clock times are rewritten by the fast model; times that survive are removed in code. Any other hard problem means no plan is saved and the traveller sees a plain error.
+  - *P8:* `plans` table, append-only (only `status` moves current → archived), one current plan per trip enforced by a partial unique index; the trip row is locked while saving; unvalidated plans are refused.
+  - *Limits:* a whole run stops after 120 s or at the per-plan cost cap (D-028), with a readable error.
+- **Consequences:** Live run on real Google data (2026-12-31, Manali family, 5 days): 11 LLM calls, $0.034, 65 s; validation passed with 4 warnings (3 unknown opening hours; estimate above budget because the high end of activity costs is generous). Known gaps for the evals: generous high-end activity prices; idle mornings when the stop limit is reached early (D-030).
+- **Revisit when:** evals measure price accuracy and pace; the owner decides on budget-fit severity.
+

@@ -1,10 +1,10 @@
 {
- "43616efa67ddc8b81dfa": {
-  "input_tokens": 745,
+ "67f568cb2c7fe678c326": {
+  "input_tokens": 784,
   "output": {
    "choice": "d2",
-   "reason": "Shimla is the best fit for your five-day family recharge: it aligns with your calm, playful mood and interest in nature, scenic drives, and cafés, while keeping the trip balanced for your 7-year-old."
+   "reason": "Shimla is the best fit for your five-day family recharge trip, balancing calm and playful moods with your interests in nature, cafés, and scenic drives. Your balanced pace and mid-comfort stay preference also suit a relaxed family getaway."
   },
-  "output_tokens": 277
+  "output_tokens": 207
  }
 }

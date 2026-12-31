@@ -31,6 +31,8 @@ def brief_facts(brief: TripBrief) -> dict[str, Any]:
         "pace": brief.pace.effective,
         "max_stops_per_day": brief.pace.max_blocks_per_day,
         "day_rhythm": brief.day_rhythm.model_dump(),
+        "getting_there": brief.transport.getting_there,
+        "max_driving_hours_per_day": brief.transport.max_driving_hours_per_day,
         "getting_around": brief.transport.getting_around,
         "stay": brief.stay.model_dump(),
         "fitness": brief.fitness,
@@ -61,8 +63,11 @@ def traveller_text(brief: TripBrief) -> str:
 
 
 def brief_prompt(brief: TripBrief, destination: str) -> str:
+    start = brief.starting_city
+    origin = ", ".join(part for part in (start.name, start.region, start.country_code) if part)
     parts = [
         f"Destination: {data_block('destination', destination)}",
+        f"Starting from: {data_block('starting_city', origin)}",
         "Trip brief (the traveller's choices):",
         json.dumps(brief_facts(brief), ensure_ascii=False, indent=1),
     ]

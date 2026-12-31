@@ -1,7 +1,7 @@
 """Database tables, as SQLAlchemy 2 typed models (PRD §13).
 
 Each phase adds its own tables (D-017): `trips` and `trip_inputs` (Phase 2); `provider_usage`,
-`llm_calls`, `places_cache` and `poi_enrichment` (Phase 4b).
+`llm_calls`, `places_cache`, `poi_enrichment` and `plans` (Phase 4b).
 
 How to read a column line:
     name: Mapped[python_type] = mapped_column(options...)
@@ -28,6 +28,7 @@ from sqlalchemy import (
     String,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -212,4 +213,45 @@ class PoiEnrichment(Base):
     __table_args__ = (
         CheckConstraint("source IN ('founder', 'tester', 'llm_draft')", name="source_valid"),
         CheckConstraint("status IN ('draft', 'approved')", name="status_valid"),
+    )
+
+
+class PlanStatus(StrEnum):
+    PROPOSED = "proposed"  # an AI edit waiting for Accept or Discard (Phase 6)
+    CURRENT = "current"  # the plan the traveller sees; exactly one per trip
+    ARCHIVED = "archived"  # an older version, kept for history and revert
+
+
+_PLAN_STATUSES = ", ".join(f"'{status.value}'" for status in PlanStatus)
+
+
+class Plan(Base):
+    """One version of a trip's plan (PRD §13). Append-only (CLAUDE.md rule 9): the plan JSON
+    is never changed after insert; only `status` moves (current → archived)."""
+
+    __tablename__ = "plans"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    trip_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("trips.id", ondelete="CASCADE"))
+    version: Mapped[int]
+    parent_version: Mapped[int | None]
+    status: Mapped[str] = mapped_column(String(16))
+    plan: Mapped[dict[str, Any]] = mapped_column(JSONB)  # a TripPlan (schemas/plan.py)
+    created_by: Mapped[str] = mapped_column(String(8))  # ai | user
+    prompt_versions: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    __table_args__ = (
+        UniqueConstraint("trip_id", "version"),
+        CheckConstraint("version >= 1", name="version_positive"),
+        CheckConstraint(f"status IN ({_PLAN_STATUSES})", name="status_valid"),
+        CheckConstraint("created_by IN ('ai', 'user')", name="created_by_valid"),
+        # A partial unique index: unique only over rows where status = 'current', so the
+        # database itself guarantees at most one current plan per trip.
+        Index(
+            "uq_plans_one_current_per_trip",
+            "trip_id",
+            unique=True,
+            postgresql_where=text("status = 'current'"),
+        ),
     )

@@ -21,6 +21,7 @@ EXPECTED_TABLES = {
     "llm_calls",
     "places_cache",
     "poi_enrichment",
+    "plans",
 }
 
 

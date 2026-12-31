@@ -1,45 +1,45 @@
 {
- "572904783de64a488bbd": {
-  "input_tokens": 2617,
+ "298f06694da8ff095c0a": {
+  "input_tokens": 2669,
   "output": {
    "scores": [
     {
-     "cost_high": 100,
+     "cost_high": 0,
      "cost_low": 0,
-     "intensity": 4,
+     "intensity": 3,
      "match_reasons": [
       "activity:nature",
       "mood:calm",
       "group:family"
      ],
-     "preference_score": 0.72,
+     "preference_score": 0.64,
      "ref": "c1",
      "visit_minutes": 150
     },
     {
-     "cost_high": 100,
-     "cost_low": 20,
+     "cost_high": 60,
+     "cost_low": 30,
      "intensity": 1,
      "match_reasons": [
       "activity:nature",
       "mood:calm",
       "group:family"
      ],
-     "preference_score": 0.75,
+     "preference_score": 0.73,
      "ref": "c2",
      "visit_minutes": 75
     },
     {
-     "cost_high": 500,
+     "cost_high": 1500,
      "cost_low": 0,
      "intensity": 2,
      "match_reasons": [
-      "activity:nature",
       "activity:scenic_drives",
       "mood:playful",
-      "group:family"
+      "group:family",
+      "activity:snow_play"
      ],
-     "preference_score": 0.86,
+     "preference_score": 0.84,
      "ref": "c3",
      "visit_minutes": 150
     },
@@ -48,37 +48,25 @@
      "cost_low": 800,
      "intensity": 1,
      "match_reasons": [
-      "activity:nature",
+      "activity:scenic_drives",
       "mood:playful",
       "group:family"
      ],
-     "preference_score": 0.73,
+     "preference_score": 0.74,
      "ref": "c4",
      "visit_minutes": 60
     },
     {
-     "cost_high": 600,
+     "cost_high": 700,
      "cost_low": 100,
      "intensity": 2,
      "match_reasons": [
       "mood:playful",
       "group:family"
      ],
-     "preference_score": 0.58,
+     "preference_score": 0.57,
      "ref": "c5",
      "visit_minutes": 90
-    },
-    {
-     "cost_high": 450,
-     "cost_low": 200,
-     "intensity": 1,
-     "match_reasons": [
-      "budget:mid",
-      "diet:no_preference"
-     ],
-     "preference_score": 0.58,
-     "ref": "c6",
-     "visit_minutes": 60
     },
     {
      "cost_high": 500,
@@ -86,39 +74,51 @@
      "intensity": 1,
      "match_reasons": [
       "food:local",
-      "budget:mid"
+      "group:family"
      ],
-     "preference_score": 0.57,
+     "preference_score": 0.58,
+     "ref": "c6",
+     "visit_minutes": 60
+    },
+    {
+     "cost_high": 600,
+     "cost_low": 300,
+     "intensity": 1,
+     "match_reasons": [
+      "food:local",
+      "group:family"
+     ],
+     "preference_score": 0.61,
      "ref": "c7",
      "visit_minutes": 60
     },
     {
      "cost_high": 0,
      "cost_low": 0,
-     "intensity": 2,
+     "intensity": 1,
      "match_reasons": [
       "activity:nature",
       "mood:calm",
       "group:family"
      ],
-     "preference_score": 0.77,
+     "preference_score": 0.78,
      "ref": "c8",
      "visit_minutes": 45
     },
     {
-     "cost_high": 500,
+     "cost_high": 0,
      "cost_low": 0,
      "intensity": 1,
      "match_reasons": [
-      "pace:balanced",
+      "activity:local_food",
       "group:family"
      ],
-     "preference_score": 0.51,
+     "preference_score": 0.49,
      "ref": "c9",
-     "visit_minutes": 60
+     "visit_minutes": 75
     },
     {
-     "cost_high": 500,
+     "cost_high": 0,
      "cost_low": 0,
      "intensity": 2,
      "match_reasons": [
@@ -126,39 +126,129 @@
       "activity:nature",
       "mood:calm"
      ],
-     "preference_score": 0.78,
+     "preference_score": 0.67,
      "ref": "c10",
-     "visit_minutes": 90
+     "visit_minutes": 120
     },
     {
-     "cost_high": 300,
+     "cost_high": 0,
      "cost_low": 0,
-     "intensity": 2,
+     "intensity": 1,
      "match_reasons": [
       "activity:cafes",
-      "activity:nature",
-      "mood:calm"
+      "mood:calm",
+      "group:family"
      ],
-     "preference_score": 0.69,
+     "preference_score": 0.67,
      "ref": "c11",
      "visit_minutes": 90
     },
     {
-     "cost_high": 300,
+     "cost_high": 200,
      "cost_low": 0,
-     "intensity": 2,
+     "intensity": 1,
      "match_reasons": [
       "activity:nature",
       "mood:calm",
       "group:family"
      ],
-     "preference_score": 0.62,
+     "preference_score": 0.59,
      "ref": "c12",
      "visit_minutes": 60
     },
     {
-     "cost_high": 800,
-     "cost_low": 400,
+     "cost_high": 1200,
+     "cost_low": 600,
+     "intensity": 1,
+     "match_reasons": [
+      "activity:cafes",
+      "mood:calm",
+      "group:family"
+     ],
+     "preference_score": 0.78,
+     "ref": "c13",
+     "visit_minutes": 75
+    },
+    {
+     "cost_high": 1200,
+     "cost_low": 600,
+     "intensity": 1,
+     "match_reasons": [
+      "activity:cafes",
+      "mood:calm",
+      "group:family"
+     ],
+     "preference_score": 0.73,
+     "ref": "c14",
+     "visit_minutes": 75
+    },
+    {
+     "cost_high": 100,
+     "cost_low": 50,
+     "intensity": 1,
+     "match_reasons": [
+      "activity:scenic_drives",
+      "activity:culture",
+      "group:family"
+     ],
+     "preference_score": 0.62,
+     "ref": "c15",
+     "visit_minutes": 90
+    },
+    {
+     "cost_high": 100,
+     "cost_low": 0,
+     "intensity": 3,
+     "match_reasons": [
+      "activity:wildlife",
+      "activity:nature",
+      "mood:calm"
+     ],
+     "preference_score": 0.68,
+     "ref": "c16",
+     "visit_minutes": 120
+    },
+    {
+     "cost_high": 50,
+     "cost_low": 0,
+     "intensity": 2,
+     "match_reasons": [
+      "mood:calm",
+      "activity:culture",
+      "group:family"
+     ],
+     "preference_score": 0.64,
+     "ref": "c17",
+     "visit_minutes": 60
+    },
+    {
+     "cost_high": 50,
+     "cost_low": 0,
+     "intensity": 1,
+     "match_reasons": [
+      "activity:culture",
+      "activity:nature",
+      "group:family"
+     ],
+     "preference_score": 0.66,
+     "ref": "c18",
+     "visit_minutes": 60
+    },
+    {
+     "cost_high": 0,
+     "cost_low": 0,
+     "intensity": 2,
+     "match_reasons": [
+      "activity:culture",
+      "mood:calm"
+     ],
+     "preference_score": 0.54,
+     "ref": "c19",
+     "visit_minutes": 45
+    },
+    {
+     "cost_high": 1400,
+     "cost_low": 700,
      "intensity": 1,
      "match_reasons": [
       "activity:cafes",
@@ -166,71 +256,8 @@
       "group:family"
      ],
      "preference_score": 0.74,
-     "ref": "c13",
+     "ref": "c20",
      "visit_minutes": 75
-    },
-    {
-     "cost_high": 800,
-     "cost_low": 400,
-     "intensity": 1,
-     "match_reasons": [
-      "activity:cafes",
-      "mood:calm",
-      "group:family"
-     ],
-     "preference_score": 0.72,
-     "ref": "c14",
-     "visit_minutes": 75
-    },
-    {
-     "cost_high": 300,
-     "cost_low": 50,
-     "intensity": 2,
-     "match_reasons": [
-      "activity:scenic_drives",
-      "activity:nature",
-      "group:family"
-     ],
-     "preference_score": 0.71,
-     "ref": "c15",
-     "visit_minutes": 90
-    },
-    {
-     "cost_high": 400,
-     "cost_low": 150,
-     "intensity": 1,
-     "match_reasons": [
-      "activity:cafes",
-      "budget:mid"
-     ],
-     "preference_score": 0.66,
-     "ref": "c16",
-     "visit_minutes": 45
-    },
-    {
-     "cost_high": 800,
-     "cost_low": 400,
-     "intensity": 1,
-     "match_reasons": [
-      "activity:cafes",
-      "diet:no_preference"
-     ],
-     "preference_score": 0.62,
-     "ref": "c17",
-     "visit_minutes": 60
-    },
-    {
-     "cost_high": 450,
-     "cost_low": 200,
-     "intensity": 1,
-     "match_reasons": [
-      "activity:cafes",
-      "mood:calm",
-      "budget:mid"
-     ],
-     "preference_score": 0.64,
-     "ref": "c18",
-     "visit_minutes": 60
     },
     {
      "cost_high": 0,
@@ -239,97 +266,465 @@
      "match_reasons": [
       "activity:scenic_drives",
       "activity:nature",
-      "pace:balanced"
-     ],
-     "preference_score": 0.66,
-     "ref": "c19",
-     "visit_minutes": 25
-    },
-    {
-     "cost_high": 450,
-     "cost_low": 200,
-     "intensity": 1,
-     "match_reasons": [
-      "activity:scenic_drives",
-      "budget:mid"
-     ],
-     "preference_score": 0.49,
-     "ref": "c20",
-     "visit_minutes": 60
-    },
-    {
-     "cost_high": 50,
-     "cost_low": 0,
-     "intensity": 2,
-     "match_reasons": [
-      "group:family",
-      "activity:nature"
-     ],
-     "preference_score": 0.71,
-     "ref": "c21",
-     "visit_minutes": 60
-    },
-    {
-     "cost_high": 50,
-     "cost_low": 0,
-     "intensity": 2,
-     "match_reasons": [
-      "group:family",
-      "activity:nature"
+      "group:family"
      ],
      "preference_score": 0.59,
-     "ref": "c22",
-     "visit_minutes": 45
+     "ref": "c21",
+     "visit_minutes": 30
     },
     {
-     "cost_high": 800,
-     "cost_low": 400,
+     "cost_high": 500,
+     "cost_low": 250,
      "intensity": 1,
      "match_reasons": [
-      "group:family",
-      "diet:no_preference"
+      "food:local",
+      "group:family"
      ],
-     "preference_score": 0.63,
+     "preference_score": 0.56,
+     "ref": "c22",
+     "visit_minutes": 60
+    },
+    {
+     "cost_high": 600,
+     "cost_low": 250,
+     "intensity": 1,
+     "match_reasons": [
+      "activity:cafes",
+      "mood:calm",
+      "group:family"
+     ],
+     "preference_score": 0.79,
      "ref": "c23",
      "visit_minutes": 60
     },
     {
-     "cost_high": 300,
-     "cost_low": 50,
-     "intensity": 3,
+     "cost_high": 0,
+     "cost_low": 0,
+     "intensity": 1,
      "match_reasons": [
-      "activity:wildlife",
-      "activity:nature",
-      "group:family"
+      "activity:culture",
+      "mood:calm"
      ],
-     "preference_score": 0.78,
+     "preference_score": 0.49,
      "ref": "c24",
-     "visit_minutes": 120
+     "visit_minutes": 30
     },
     {
      "cost_high": 100,
-     "cost_low": 0,
-     "intensity": 2,
+     "cost_low": 30,
+     "intensity": 1,
      "match_reasons": [
-      "mood:calm",
-      "activity:nature",
-      "group:family"
+      "activity:culture",
+      "mood:calm"
      ],
-     "preference_score": 0.61,
+     "preference_score": 0.52,
      "ref": "c25",
      "visit_minutes": 60
     }
    ]
   },
-  "output_tokens": 1400
+  "output_tokens": 1577
  },
- "ef5226eeb36404e2bdaa": {
-  "input_tokens": 1257,
+ "532afde2d454648f7e9d": {
+  "input_tokens": 1362,
+  "output": {
+   "area": "Manali and Old Manali",
+   "blocks": [
+    {
+     "description": "You can take an easy family stroll among the tall trees, with room for your child to enjoy the outdoors.",
+     "ref": "b1",
+     "tip": "Wear shoes with good grip, as paths may be icy.",
+     "title": "Van Vihar National Park"
+    },
+    {
+     "description": "Explore the forest at a comfortable pace and keep an eye out for birds and other wildlife. You can turn back whenever your family has had enough.",
+     "ref": "b2",
+     "tip": "Check trail access and weather conditions locally before setting out.",
+     "title": "Manali Wildlife Sanctuary"
+    },
+    {
+     "description": "Settle in for a relaxed family lunch, with Italian dishes to share and a warm break from the cold.",
+     "ref": "b3",
+     "tip": "Check the menu for child-friendly choices.",
+     "title": "Cafe 1947"
+    },
+    {
+     "description": "You can wander the village lanes, enjoy the mountain setting and pause at a cafe if you fancy a treat.",
+     "ref": "b4",
+     "tip": "Bring a warm layer for your walk.",
+     "title": "Old Manali Village"
+    },
+    {
+     "description": "Visit the wooden temple and enjoy its peaceful cedar forest setting. You can take a gentle walk around the grounds together.",
+     "ref": "b5",
+     "tip": "Dress warmly and follow any posted temple etiquette.",
+     "title": "Hadimba Devi Temple"
+    },
+    {
+     "description": "Share a comforting pizza dinner together and unwind after your family day outdoors.",
+     "ref": "b6",
+     "tip": "Consider calling ahead if you would prefer a reserved table.",
+     "title": "Il Forno"
+    }
+   ]
+  },
+  "output_tokens": 372
+ },
+ "62310081913ce7563eb2": {
+  "input_tokens": 2166,
+  "output": {
+   "budget_assumptions": [
+    "All amounts are approximate INR totals for three people; lodging assumes four nights in one room.",
+    "Intercity estimate assumes three paid seats on a return Delhi–Manali bus; confirm child fares and baggage rules.",
+    "Local transport assumes a mix of walking and a hired cab, including scenic-drive days; snow or route changes may raise fares.",
+    "Food, entry tickets and activities are excluded from these transport and miscellaneous estimates.",
+    "Estimated stay plus listed costs totals ₹43,000–₹77,000, leaving roughly ₹13,000–₹47,000 of the ₹90,000 budget for food and activities; the high end may exceed budget. "
+   ],
+   "connectivity": "Mobile coverage is generally better in town than on mountain drives; download maps and booking details before leaving.",
+   "costs": {
+    "intercity_high": 12000,
+    "intercity_low": 6000,
+    "local_transport_high": 15000,
+    "local_transport_low": 8000,
+    "misc_high": 6000,
+    "misc_low": 3000
+   },
+   "documents": [
+    "Government photo ID for adults and identification or age proof for the child.",
+    "Hotel, bus and cab booking confirmations, saved offline."
+   ],
+   "food_guide": [
+    {
+     "cuisine": "Cafe and multi-cuisine",
+     "dietary_fit": [
+      "Family-friendly"
+     ],
+     "must_try": [
+      "Check the seasonal menu"
+     ],
+     "name": "Johnson's Cafe",
+     "price_band": "mid",
+     "ref": "m1"
+    },
+    {
+     "cuisine": "Indian",
+     "dietary_fit": [
+      "Vegetarian options"
+     ],
+     "must_try": [
+      "Indian meals"
+     ],
+     "name": "Mayur Restaurant",
+     "price_band": "budget",
+     "ref": "m2"
+    },
+    {
+     "cuisine": "Cafe and Italian-style",
+     "dietary_fit": [],
+     "must_try": [
+      "Pizza"
+     ],
+     "name": "Cafe 1947",
+     "price_band": "mid",
+     "ref": "m3"
+    },
+    {
+     "cuisine": "Italian-style",
+     "dietary_fit": [
+      "Vegetarian options"
+     ],
+     "must_try": [
+      "Pizza"
+     ],
+     "name": "Il Forno",
+     "price_band": "mid",
+     "ref": "m4"
+    },
+    {
+     "cuisine": "Indian",
+     "dietary_fit": [
+      "Vegetarian options"
+     ],
+     "must_try": [
+      "Ask about local dishes"
+     ],
+     "name": "Solang Dhaba",
+     "price_band": "budget",
+     "ref": "m5"
+    },
+    {
+     "cuisine": "Tibetan and Asian",
+     "dietary_fit": [
+      "Vegetarian options"
+     ],
+     "must_try": [
+      "Momos",
+      "Thukpa"
+     ],
+     "name": "Chopsticks",
+     "price_band": "mid",
+     "ref": "m8"
+    },
+    {
+     "cuisine": "North Indian",
+     "dietary_fit": [
+      "Vegetarian options"
+     ],
+     "must_try": [
+      "Dal and roti"
+     ],
+     "name": "Sher-e-Punjab",
+     "price_band": "mid",
+     "ref": "m9"
+    },
+    {
+     "cuisine": "Cafe",
+     "dietary_fit": [],
+     "must_try": [
+      "Coffee and baked treats"
+     ],
+     "name": "Dylan's Toasted and Roasted",
+     "price_band": "mid",
+     "ref": "m10"
+    }
+   ],
+   "getting_around": [
+    "Use a local cab for scenic routes and walk shorter stretches when roads and pavements are clear.",
+    "Confirm the vehicle, route, waiting charges and cancellation terms; snow can affect access and fares."
+   ],
+   "getting_there": [
+    "A return bus from Delhi is the usual economical option; book three seats and check pickup and drop-off details.",
+    "The road journey is long and winter delays are possible. Check how the bus schedule fits your first and final days before booking."
+   ],
+   "local_tips": [
+    "Snow is not guaranteed in town; ask locally about current conditions before setting out.",
+    "Check restaurant opening status and menus, especially during winter weather."
+   ],
+   "money_tips": [
+    "Carry some cash for small purchases and patchy payment connections.",
+    "Confirm accepted payment methods and any heating or extra-bed charges with the stay."
+   ],
+   "packing": [
+    {
+     "category": "Clothing",
+     "item": "Warm layers and insulated jackets",
+     "reason": "February can be cold, especially outdoors."
+    },
+    {
+     "category": "Footwear",
+     "item": "Waterproof shoes with grip",
+     "reason": "Helps with wet, snowy or icy surfaces."
+    },
+    {
+     "category": "Clothing",
+     "item": "Gloves, hats and spare socks",
+     "reason": "Keeps everyone warm and dry during outdoor play."
+    },
+    {
+     "category": "Health",
+     "item": "Sunscreen and sunglasses",
+     "reason": "Mountain sun and snow glare can be strong."
+    },
+    {
+     "category": "Health",
+     "item": "Medicines and basic first aid",
+     "reason": "Bring regular prescriptions and familiar essentials for the child."
+    },
+    {
+     "category": "Travel",
+     "item": "Reusable water bottles and snacks",
+     "reason": "Useful on the long road journey and scenic drives."
+    },
+    {
+     "category": "Electronics",
+     "item": "Phone charger and power bank",
+     "reason": "Keeps booking details and maps accessible."
+    }
+   ],
+   "pre_trip": [
+    {
+     "due_days_before": 45,
+     "task": "Reserve a family room and confirm heating, bedding and cancellation terms."
+    },
+    {
+     "due_days_before": 30,
+     "task": "Book return bus seats and check journey and baggage details."
+    },
+    {
+     "due_days_before": 14,
+     "task": "Arrange a local cab and request an inclusive winter-route quote."
+    },
+    {
+     "due_days_before": 2,
+     "task": "Check weather, road access and the stay's heating arrangements."
+    }
+   ],
+   "risks": [
+    {
+     "description": "Snow, rain or ice can disrupt drives and outdoor play.",
+     "mitigation": "Check forecasts and road conditions; keep plans flexible and wear grippy footwear.",
+     "type": "weather"
+    },
+    {
+     "description": "Mountain routes, attractions or restaurants may close in winter.",
+     "mitigation": "Confirm access locally before setting out and avoid committing to non-refundable extras.",
+     "type": "closure"
+    },
+    {
+     "description": "Your family is unsure about altitude comfort, and higher drives can cause symptoms.",
+     "mitigation": "Take it easy, hydrate and seek medical advice for persistent or worsening symptoms.",
+     "type": "altitude"
+    },
+    {
+     "description": "Winter cab surcharges and family-room rates could push the trip over ₹90,000.",
+     "mitigation": "Confirm inclusive quotes and reserve money for meals and activities before booking extras.",
+     "type": "budget"
+    },
+    {
+     "description": "Icy roads and long winter drives can make road travel slower and less predictable.",
+     "mitigation": "Use a reputable operator, check conditions and allow extra travel flexibility.",
+     "type": "safety"
+    }
+   ],
+   "safety_notes": [
+    "Watch for ice on steps and roads; keep your child close near traffic and rivers.",
+    "If anyone develops a persistent headache, nausea or unusual fatigue at altitude, rest and seek medical advice; descend if symptoms worsen."
+   ],
+   "savings_tips": [
+    "Book the bus and family room early, after checking cancellation terms.",
+    "Ask for a cab quote covering the planned routes, waiting, parking and any winter surcharges.",
+    "Choose a room with heating and breakfast included if the overall price is better.",
+    "Mix café meals with simpler dishes and check activity prices before committing."
+   ],
+   "stay_notes": [
+    {
+     "base": 1,
+     "price_per_night_high": 11000,
+     "price_per_night_low": 6500,
+     "title": "Johnson Lodge",
+     "tradeoffs": [
+      "Confirm a room for three and the child policy before booking.",
+      "Heating, extra bedding and breakfast may cost extra.",
+      "Winter rates and availability can vary."
+     ],
+     "why_recommended": "A single Manali town base makes a relaxed family trip easier, with no mid-trip hotel move."
+    }
+   ],
+   "tagline": "Forest walks, mountain scenery and playful winter moments at a comfortable pace.",
+   "title": "A Family Recharge in Manali",
+   "why_this_plan": "You get a balanced family break with time to recover from the road, explore nature and enjoy playful mountain scenery with your seven-year-old. One Manali base keeps packing simple, while cafés and a mix of familiar and local food leave room for relaxed meals. February weather can reshape outdoor plans, so allow flexibility and check costs against your ₹90,000 budget before booking."
+  },
+  "output_tokens": 1697
+ },
+ "6d315e0789d02bd2f3cf": {
+  "input_tokens": 1350,
+  "output": {
+   "area": "Manali and surrounding valley",
+   "blocks": [
+    {
+     "booking_needed": false,
+     "description": "You can enjoy some light family activities together, with plenty to keep your seven-year-old entertained.",
+     "ref": "b1",
+     "tip": "Check which activities are operating on the day.",
+     "title": "Manali Club House"
+    },
+    {
+     "booking_needed": false,
+     "description": "You can settle in for a relaxed café lunch, with time to recharge as a family.",
+     "ref": "b2",
+     "tip": "Ask about child-friendly portions when ordering.",
+     "title": "Lunch at Lazy Dog Lounge"
+    },
+    {
+     "booking_needed": false,
+     "description": "You can visit the hot springs and take in the peaceful temple surroundings at an easy pace.",
+     "ref": "b3",
+     "tip": "Check the water temperature before letting your child enter, and dress modestly around the temple.",
+     "title": "Vashisht Hot Springs"
+    },
+    {
+     "booking_needed": false,
+     "description": "You can enjoy a scenic drive and pause for mountain views together.",
+     "ref": "b4",
+     "tip": "Check road conditions and local access requirements in advance; snow can affect the route.",
+     "title": "Sethan Village Viewpoint"
+    },
+    {
+     "booking_needed": false,
+     "description": "You can stroll together, browse the shops and sample a local snack if you feel peckish.",
+     "ref": "b5",
+     "tip": "Wear warm layers for the evening walk.",
+     "title": "Mall Road"
+    },
+    {
+     "booking_needed": false,
+     "description": "You can wind down over a family dinner of Chinese dishes, choosing familiar flavours or trying something new.",
+     "ref": "b6",
+     "tip": "Ask about spice levels when ordering for your child.",
+     "title": "Dinner at Chopsticks"
+    }
+   ]
+  },
+  "output_tokens": 381
+ },
+ "969e23ba44be9dcd86fb": {
+  "input_tokens": 1360,
+  "output": {
+   "area": "Solang Valley and Manali",
+   "blocks": [
+    {
+     "booking_needed": false,
+     "description": "You can ride up for mountain views and a playful family outing without a strenuous climb.",
+     "ref": "b1",
+     "tip": "Check weather and ropeway operations before setting out.",
+     "title": "Solang Ropeway"
+    },
+    {
+     "booking_needed": false,
+     "description": "You can settle in for a warming lunch and try local dishes alongside familiar family favourites.",
+     "ref": "b2",
+     "tip": "Ask about spice levels when ordering for your child.",
+     "title": "Solang Dhaba"
+    },
+    {
+     "booking_needed": false,
+     "description": "You can enjoy the mountain scenery and play together in the snow if conditions allow.",
+     "ref": "b3",
+     "tip": "Bring waterproof gloves and warm layers for everyone.",
+     "title": "Solang Valley"
+    },
+    {
+     "booking_needed": false,
+     "description": "You can pause by the natural spring and enjoy a quiet nature break on your scenic drive.",
+     "ref": "b4",
+     "tip": "Watch your footing around wet or icy ground.",
+     "title": "Nehru Kund"
+    },
+    {
+     "booking_needed": false,
+     "description": "You can take in the waterfall scenery on a family walk, keeping the pace comfortable for your child.",
+     "ref": "b5",
+     "tip": "The trail can be icy and dark in winter; check conditions and turn back if visibility or footing is poor.",
+     "title": "Jogini Waterfall"
+    },
+    {
+     "booking_needed": false,
+     "description": "You can unwind over a relaxed cafe dinner together after your mountain day.",
+     "ref": "b6",
+     "tip": "Check the menu for dishes your child will enjoy.",
+     "title": "Shiva Garden Cafe"
+    }
+   ]
+  },
+  "output_tokens": 382
+ },
+ "a28c5857d89ecc1ae44e": {
+  "input_tokens": 1296,
   "output": {
    "bases": [
     {
      "area": "Manali town",
-     "why": "Convenient single base for a family, with access to cafés, nature and winter road trips without changing stays."
+     "why": "A convenient single base for family comforts, local walks and weather-dependent drives, without changing stays."
     }
    ],
    "days": [
@@ -337,110 +732,109 @@
      "base": 1,
      "day_number": 1,
      "focus_queries": [
-      1,
-      9,
+      6,
       10
      ],
      "rest_day": true,
-     "theme": "Easy mountain recharge"
+     "theme": "Journey Recovery and Rest"
     },
     {
      "base": 1,
      "day_number": 2,
      "focus_queries": [
-      2,
-      3,
+      4,
+      5,
+      8,
       9
      ],
-     "theme": "Forest and wildlife"
+     "theme": "Cedar Forest and Culture"
     },
     {
      "base": 1,
      "day_number": 3,
      "focus_queries": [
-      4,
-      5,
+      2,
+      3,
       10
      ],
-     "theme": "Snowy valley outing"
+     "theme": "Snow Play and Mountain Scenery"
     },
     {
      "base": 1,
      "day_number": 4,
      "focus_queries": [
-      6,
+      1,
       7,
-      8,
       9
      ],
-     "theme": "Naggar scenic road trip"
+     "theme": "Nature and Scenic Valley"
     },
     {
      "base": 1,
      "day_number": 5,
      "focus_queries": [
-      1,
+      6,
       8,
       10
      ],
-     "theme": "Gentle riverside and cafés"
+     "theme": "Gentle Riverside and Departure"
     }
    ],
    "queries": [
     {
      "base": 1,
      "purpose": "activity",
-     "text": "easy riverside walk"
+     "text": "family-friendly wildlife sanctuary birdwatching"
     },
     {
      "base": 1,
      "purpose": "activity",
-     "text": "Manali wildlife sanctuary gentle nature walk winter access"
+     "text": "family snow play safe winter conditions"
     },
     {
      "base": 1,
      "purpose": "activity",
-     "text": "ethical Himalayan birdwatching family winter"
+     "text": "Solang Valley scenic cab drive winter road conditions"
     },
     {
      "base": 1,
      "purpose": "activity",
-     "text": "Solang Valley scenic drive winter road conditions"
+     "text": "Hadimba Temple cedar forest easy walk"
     },
     {
      "base": 1,
      "purpose": "activity",
-     "text": "family snow play safe accessible areas weather permitting"
+     "text": "Old Manali village gentle walk"
     },
     {
      "base": 1,
      "purpose": "activity",
-     "text": "Naggar scenic drive winter road conditions"
+     "text": "Beas riverside easy walk winter safety"
     },
     {
      "base": 1,
      "purpose": "activity",
-     "text": "Naggar heritage village easy walk"
+     "text": "Naggar scenic cab drive winter road conditions"
     },
     {
      "base": 1,
      "purpose": "activity",
-     "text": "family-friendly cultural attractions"
+     "text": "family-friendly local culture museum"
     },
     {
      "base": 1,
      "purpose": "meal",
-     "text": "family restaurant Himachali local food"
+     "text": "family restaurant Himachali local dishes"
     },
     {
      "base": 1,
      "purpose": "meal",
-     "text": "cosy family-friendly café"
+     "text": "cosy family-friendly cafe"
     },
     {
      "base": 1,
      "purpose": "stay",
-     "text": "mid-range family hotel heated rooms"
+     "text": "mid-range family hotel heating and hot water"
     }
    ],
    "weights": [
@@ -449,11 +843,11 @@
      "weight": 0.9
     },
     {
-     "tag": "relaxation",
+     "tag": "family",
      "weight": 0.9
     },
     {
-     "tag": "family",
+     "tag": "relaxation",
      "weight": 0.9
     },
     {
@@ -465,6 +859,10 @@
      "weight": 0.7
     },
     {
+     "tag": "snow play",
+     "weight": 0.7
+    },
+    {
      "tag": "cafes",
      "weight": 0.7
     },
@@ -473,32 +871,146 @@
      "weight": 0.6
     },
     {
-     "tag": "adventure",
-     "weight": 0.3
+     "tag": "culture",
+     "weight": 0.5
     }
    ]
   },
-  "output_tokens": 587
+  "output_tokens": 788
  },
- "f10a06d73176ce7ce609": {
-  "input_tokens": 1153,
+ "ad0d8f60259b7cf6e7d8": {
+  "input_tokens": 1162,
+  "output": {
+   "area": "Manali",
+   "blocks": [
+    {
+     "description": "Ease into your trip over a relaxed family lunch at this cosy cafe. You can choose something familiar or try a local dish.",
+     "ref": "b1",
+     "tip": "Ask about the day's specials.",
+     "title": "Johnson's Cafe"
+    },
+    {
+     "description": "Enjoy a gentle riverside stroll and take in the mountain views together. You can keep the walk short and easy after your journey.",
+     "ref": "b2",
+     "tip": "Keep your child close and stay away from the water's edge.",
+     "title": "Beas Riverside Walk"
+    },
+    {
+     "description": "Settle in for a comforting vegetarian dinner with plenty of family-friendly choices. You can try a local dish if one catches your eye.",
+     "ref": "b3",
+     "tip": "Ask about spice levels when ordering for your child.",
+     "title": "Mayur Restaurant"
+    }
+   ]
+  },
+  "output_tokens": 179
+ },
+ "f16a2d50d15e169ee2ee": {
+  "input_tokens": 1343,
+  "output": {
+   "area": "Manali",
+   "blocks": [
+    {
+     "booking_needed": false,
+     "description": "You can enjoy a quiet visit to the monastery and take in its colourful Buddhist artwork together.",
+     "ref": "b1",
+     "tip": "Dress modestly and keep voices low inside.",
+     "title": "Gadhan Thekchhokling Gompa"
+    },
+    {
+     "booking_needed": false,
+     "description": "You can settle in for a family lunch of Punjabi dishes, choosing familiar favourites and something local to share.",
+     "ref": "b2",
+     "tip": "Ask about spice levels when ordering for your child.",
+     "title": "Lunch at Sher-e-Punjab"
+    },
+    {
+     "booking_needed": false,
+     "description": "You can stroll among the apple trees at an easy pace and enjoy some fresh mountain air together.",
+     "ref": "b3",
+     "tip": "Wear shoes with good grip; paths may be icy in February.",
+     "title": "Apple Orchard Walk"
+    },
+    {
+     "booking_needed": false,
+     "description": "You can explore displays of Himachali crafts and everyday objects, with plenty for your child to spot along the way.",
+     "ref": "b4",
+     "tip": "Check opening arrangements before you visit.",
+     "title": "Himachal Culture and Folk Art Museum"
+    },
+    {
+     "booking_needed": false,
+     "description": "You can visit this peaceful temple and take in its mountain setting together.",
+     "ref": "b5",
+     "tip": "Wear shoes that are easy to remove and dress modestly.",
+     "title": "Manu Temple"
+    },
+    {
+     "booking_needed": false,
+     "description": "You can wind down over a relaxed café dinner, with warm drinks and something sweet to share.",
+     "ref": "b6",
+     "tip": "Check the menu for savoury options before settling in for dinner.",
+     "title": "Dylan's Toasted and Roasted"
+    }
+   ]
+  },
+  "output_tokens": 342
+ },
+ "f96119e4e6fc3616eac8": {
+  "input_tokens": 1385,
   "output": {
    "scores": [
     {
-     "cost_high": 500,
-     "cost_low": 250,
+     "cost_high": 1000,
+     "cost_low": 500,
      "intensity": 1,
      "match_reasons": [
       "group:family",
-      "budget:inexpensive",
-      "food:some_local"
+      "activity:cafes"
      ],
-     "preference_score": 0.58,
+     "preference_score": 0.62,
      "ref": "c26",
+     "visit_minutes": 60
+    },
+    {
+     "cost_high": 700,
+     "cost_low": 300,
+     "intensity": 1,
+     "match_reasons": [
+      "group:family",
+      "budget:moderate"
+     ],
+     "preference_score": 0.59,
+     "ref": "c27",
+     "visit_minutes": 60
+    },
+    {
+     "cost_high": 600,
+     "cost_low": 250,
+     "intensity": 1,
+     "match_reasons": [
+      "activity:cafes",
+      "mood:calm",
+      "group:family"
+     ],
+     "preference_score": 0.72,
+     "ref": "c28",
+     "visit_minutes": 60
+    },
+    {
+     "cost_high": 100,
+     "cost_low": 20,
+     "intensity": 1,
+     "match_reasons": [
+      "activity:culture",
+      "group:family"
+     ],
+     "preference_score": 0.56,
+     "ref": "c29",
      "visit_minutes": 60
     }
    ]
   },
-  "output_tokens": 156
+  "output_tokens": 347
  }
 }

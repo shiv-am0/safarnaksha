@@ -5,6 +5,7 @@ these to the browser as live progress (D-013).
 """
 
 from app.schemas.trip_brief import TripBrief
+from app.services.critics.altitude import apply_altitude_rule
 from app.services.planner.context import PipelineDeps, Skeleton, StayChoice
 from app.services.planner.destination import resolve_destination
 from app.services.planner.retrieve import locate_bases, retrieve_candidates
@@ -23,6 +24,7 @@ async def build_skeleton(brief: TripBrief, deps: PipelineDeps) -> Skeleton:
 
     await report("strategy", "started", "Shaping your days")
     strategy = await plan_strategy(brief, destination, deps)
+    strategy = apply_altitude_rule(strategy, destination.name, destination.tags)
     await report(
         "strategy", "finished", f"{len(strategy.days)} days, {len(strategy.queries)} ideas"
     )
