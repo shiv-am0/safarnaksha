@@ -4,11 +4,20 @@ pydantic-settings maps each field to an env var of the same name (case-insensiti
 validates its type, and fails fast at startup if a required value is missing.
 """
 
+from decimal import Decimal
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import BaseModel, NonNegativeFloat, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class ModelPrice(BaseModel):
+    """USD per 1M tokens (the provider's short-context Standard rates; D-029)."""
+
+    input: NonNegativeFloat
+    cached_input: NonNegativeFloat
+    output: NonNegativeFloat
 
 
 class Settings(BaseSettings):
@@ -35,6 +44,17 @@ class Settings(BaseSettings):
     # (JSON in the env var). A method missing here is never called.
     places_daily_limits: dict[str, int] = {"SearchText": 250, "GetPlace": 450, "Autocomplete": 900}
     places_timeout_s: float = 10.0
+
+    # LLMs (D-022): "provider:model" strings, e.g. "openai:<model-id>". Unset = no AI calls.
+    llm_model_main: str | None = None  # strategy (P1), compose (P5)
+    llm_model_fast: str | None = None  # destination pick (P0), scoring (P3), text repair (P7)
+    openai_api_key: SecretStr | None = None
+    anthropic_api_key: SecretStr | None = None
+    # Price per configured model, keyed by the same "provider:model" string (JSON in the env
+    # var). Required for every configured model: costs are logged and capped from it.
+    llm_prices: dict[str, ModelPrice] = {}
+    llm_max_cost_per_plan_usd: Decimal = Decimal("0.25")
+    llm_timeout_s: float = 60.0
 
 
 @lru_cache

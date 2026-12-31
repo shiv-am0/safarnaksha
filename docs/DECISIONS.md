@@ -187,3 +187,15 @@ Add new entries at the bottom. Never delete old entries; supersede them instead.
   - Mountain safety: a cautious altitude rule from published medical guidance, shown as general guidance (details and sources in a later entry).
 - **Consequences:** No external tracing account; debugging relies on `llm_calls` and logs. Multi-city trips wait for v1.
 - **Revisit when:** debugging generation gets hard without traces (consider Logfire), or testers ask for multi-city trips.
+
+## D-029: Initial LLM models, prices and call limits · `accepted` · 2026-12-31
+- **Context:** Slice 2 of Phase 4b needs working models before the evals can choose (D-022). The owner's OpenAI key lists the gpt-6.x family (`GET /v1/models`, 2026-12-31).
+- **Decision:**
+  - *Models (config only):* `LLM_MODEL_MAIN=openai:gpt-6.1-terra` (strategy, compose), `LLM_MODEL_FAST=openai:gpt-6-luna` (destination pick, scoring, text repair). The evals also try `gpt-6.2-sol` as the main model.
+  - *Prices:* our own table in `LLM_PRICES` (USD per 1M tokens, input / cached input / output), from OpenAI's pricing page (Standard, short context ≤ 272k input tokens, read 2026-12-31): Terra 1.00 / 0.05 / 5.00, Luna 0.10 / 0.01 / 0.50, Sol 2.00 / 0.10 / 10.00. Not `genai-prices` (bundled with Pydantic AI): its 2026-12-31 data shows the long-context rates for these models, which would double our estimates.
+  - *Limits per step:* at most 3 requests (1 plus 2 retries after output that fails validation), 60 s timeout per request. The per-plan cap (D-028) is checked before each call; failed calls' tokens still count.
+  - *Logging:* one `llm_calls` row per step (tokens, cached tokens, requests, cost, latency, prompt version, error class). Never prompt or output text, and never error messages (they can echo traveller input).
+  - *Quiet library:* Pydantic AI's start-up banner and daily online version check are switched off (`PYDANTIC_AI_NO_BANNER`, `PYDANTIC_AI_NO_VERSION_CHECK`).
+- **Consequences:** A live check (`scripts.llm_ping`, 2026-12-31): Terra 103 in / 30 out tokens, $0.000253, 5.5 s; Luna 103 / 27, $0.000024, 1.9 s. Prices must be updated by hand when OpenAI changes them or a model changes.
+- **Revisit when:** the Phase 4b evals pick other models, or OpenAI changes prices.
+

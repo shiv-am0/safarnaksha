@@ -52,3 +52,20 @@ def test_places_limits_default_below_google_caps() -> None:
         "GetPlace": 450,
         "Autocomplete": 900,
     }
+
+
+def test_llm_settings_from_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("DATABASE_URL", "postgresql+asyncpg://u:p@db:5432/x")
+    monkeypatch.setenv("LLM_MODEL_MAIN", "openai:main-model")
+    monkeypatch.setenv("OPENAI_API_KEY", "secret-openai-key")
+    monkeypatch.setenv(
+        "LLM_PRICES", '{"openai:main-model": {"input": 1, "cached_input": 0.05, "output": 5}}'
+    )
+    monkeypatch.setenv("LLM_MAX_COST_PER_PLAN_USD", "0.10")
+
+    settings = Settings(_env_file=None)
+
+    assert settings.llm_model_main == "openai:main-model"
+    assert settings.llm_prices["openai:main-model"].cached_input == 0.05
+    assert str(settings.llm_max_cost_per_plan_usd) == "0.10"
+    assert "secret-openai-key" not in repr(settings)

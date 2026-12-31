@@ -19,7 +19,7 @@ The owner is learning while building. For every non-trivial change:
 - Push back if a request is unnecessarily complex for the MVP.
 
 ## Stack
-- **Backend:** Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2 (async), Alembic, PostgreSQL 16, httpx, **Pydantic AI** (LLM layer; OpenAI or Anthropic via config, D-022), **OR-Tools** (scheduling solver), OpenTelemetry tracing.
+- **Backend:** Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2 (async), Alembic, PostgreSQL 16, httpx, **Pydantic AI** (LLM layer; OpenAI or Anthropic via config, D-022), **OR-Tools** (scheduling solver); LLM observability through our `llm_calls` table and structured logs (D-028).
 - **Frontend:** Next.js (App Router) + TypeScript (strict), Tailwind CSS, shadcn/ui, Framer Motion, Recharts, TanStack Query, Zod, React Hook Form. No map library in the MVP (D-023).
 - **Tooling:** uv (Python deps), ruff (lint and format), mypy, pytest; pnpm, ESLint, Prettier, Vitest, Playwright; Docker Compose; GitHub Actions.
 
@@ -39,6 +39,7 @@ uv run pytest -q                       # unit + integration (no live LLM); DB te
 uv run pytest -q -m "not db"           # skip tests that need Postgres
 uv run pytest tests/unit/solver -q     # solver only (pure; ~15 s incl. 30 synthetic days)
 uv run python -m scripts.solve_demo    # print a solved sample day as a timetable
+uv run python -m scripts.llm_ping --yes  # one tiny real call per configured model (fraction of a cent)
 uv run pytest tests/evals -m evals     # LIVE LLM evals; costs money; only when asked
 
 # Frontend (from /frontend). First time: cp .env.example .env.local (BACKEND_URL = your backend port)
