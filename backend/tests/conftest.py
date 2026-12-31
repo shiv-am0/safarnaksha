@@ -20,7 +20,12 @@ from app.core.clock import today_anywhere
 from app.core.config import Settings
 from app.db.session import create_engine
 from app.main import create_app
+from app.schemas.plan import TripPlan
+from app.services.planner.pipeline import generate_plan
 from tests.factories import TODAY
+from tests.fixtures.pipeline_scenarios import manali_family_brief
+from tests.llm_replay import load_recording, replay_model
+from tests.planner_helpers import make_deps
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 
@@ -121,3 +126,14 @@ def db_client(migrated_database_url: str) -> Iterator[TestClient]:
     app.dependency_overrides[today_anywhere] = lambda: TODAY
     with TestClient(app) as test_client:
         yield test_client
+
+
+# --- Planner fixtures ----------------------------------------------------------------
+
+
+@pytest.fixture(scope="module")
+async def recorded_plan() -> TripPlan:
+    """The family trip planned end to end from recorded real replies (no network)."""
+    model = replay_model(load_recording("manali_family"))
+    deps, _ = make_deps(model, model)
+    return await generate_plan(manali_family_brief(), deps)

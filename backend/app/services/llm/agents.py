@@ -3,7 +3,7 @@
 An agent here has no model: the caller passes the configured main or fast model at run
 time (services/llm/models.py), so model IDs stay in config. Each agent is tied to its
 prompt file version, which run_step records with every call.
-Pipeline step agents are added with their steps (P5 and P7 in the next slice).
+P7's text repair reuses COMPOSE_DAY with the fast model.
 """
 
 from dataclasses import dataclass
@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
 
-from app.schemas.pipeline import DestinationPick, ScoreBatch, Strategy
+from app.schemas.pipeline import DayText, DestinationPick, ScoreBatch, Strategy, TripText
 from app.services.llm.prompts import Prompt, load_prompt
 
 # How often Pydantic AI may ask the model again when its output fails validation.
@@ -50,3 +50,5 @@ DESTINATION_PICK = step_agent(
 )
 STRATEGY = step_agent("strategy", Strategy, load_prompt("strategy", 1))
 SCORE = step_agent("score", ScoreBatch, load_prompt("score", 1))
+COMPOSE_DAY = step_agent("compose_day", DayText, load_prompt("compose_day", 1))
+COMPOSE_TRIP = step_agent("compose_trip", TripText, load_prompt("compose_trip", 1))

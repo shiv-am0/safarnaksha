@@ -1,7 +1,7 @@
 """Record real LLM replies for the planner tests (costs a few cents; asks for --yes).
 
 Usage (from backend/): uv run python -m scripts.record_llm_fixtures --yes
-Runs the planner's LLM steps with the configured real models on our FAKE place data, and
+Runs the whole planner (P0-P7) with the configured real models on our FAKE place data, and
 saves each reply in tests/fixtures/llm/<scenario>.json. Tests replay them (tests/llm_replay.py).
 Re-record after changing a prompt, an output type, the fake place data or the scenarios.
 """
@@ -19,7 +19,7 @@ from app.services.llm.runner import CallContext
 from app.services.places.fake import FakePlacesProvider
 from app.services.planner.context import PipelineDeps
 from app.services.planner.destination import resolve_destination
-from app.services.planner.skeleton import build_skeleton
+from app.services.planner.pipeline import generate_plan
 from tests.fixtures.pipeline_scenarios import manali_family_brief, shortlist_brief
 from tests.llm_replay import Recording, RecordingModel, save_recording
 
@@ -60,15 +60,15 @@ async def record() -> int:
         return 1
     recorder = PrintRecorder()
 
-    print("manali_family (P1 strategy, P3 scoring):")
+    print("manali_family (P1 strategy, P3 scoring, P5 compose, P7 repair):")
     recording: Recording = {}
-    skeleton = await build_skeleton(
-        manali_family_brief(), recording_deps(llms, recording, recorder)
-    )
+    plan = await generate_plan(manali_family_brief(), recording_deps(llms, recording, recorder))
     print(f"  saved {save_recording('manali_family', recording)}")
-    for day in skeleton.days:
-        visits = ", ".join(v.place_id or v.kind for v in day.schedule.visits)
-        print(f"  day {day.day_number} ({day.theme}): {visits}")
+    print(
+        f"  {plan.summary.title}: {len(plan.days)} days, {len(plan.validation.warnings)} warnings"
+    )
+    for day in plan.days:
+        print(f"  day {day.day_number} ({day.theme}): " + ", ".join(b.title for b in day.blocks))
 
     print("shortlist_pick (P0 destination pick):")
     recording = {}
