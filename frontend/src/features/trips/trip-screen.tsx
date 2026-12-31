@@ -20,6 +20,7 @@ import type { SetAnswer } from "../questionnaire/inputs";
 import { labelOf, PACE } from "../questionnaire/options";
 import { QUESTIONS } from "../questionnaire/questions";
 import { describeAnswer } from "../questionnaire/summary";
+import { PlanSection } from "./plan-section";
 import { getTripToken } from "./trip-access";
 
 type TripView = Schemas["TripView"];
@@ -225,13 +226,9 @@ function TripDetails({ trip, token, savedVersion, onSaved }: TripDetailsProps) {
             </ul>
           </div>
         ) : null}
-        <div className="flex flex-col items-start gap-1">
-          <Button disabled>Plan my trip</Button>
-          <p className="type-caption text-ink-muted">
-            Planning arrives in the next phase.
-          </p>
-        </div>
       </section>
+
+      <PlanSection trip={trip} token={token} unsavedChanges={dirty} />
 
       <section aria-labelledby="answers-title" className="flex flex-col gap-3">
         <h2 id="answers-title" className="type-h2">

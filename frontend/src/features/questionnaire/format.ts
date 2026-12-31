@@ -1,6 +1,5 @@
-import type { Answers } from "./types";
-
-type Currency = NonNullable<NonNullable<Answers["budget"]>["currency"]>;
+/** An ISO 4217 code, e.g. "INR" (the questionnaire's currencies, or a plan's). */
+type Currency = string;
 
 /** ₹1,24,500 (lakh grouping for INR); other currencies in their usual symbol. No decimals. */
 export function formatMoney(
@@ -49,4 +48,21 @@ export function daysBetween(startIso: string, endIso: string): number {
 
 export function plural(count: number, one: string, many = `${one}s`): string {
   return `${count} ${count === 1 ? one : many}`;
+}
+
+/** "07:30" → "7:30 am", "13:05" → "1:05 pm", "00:00" and "24:00" → "12:00 am" (design voice). */
+export function formatClock(clock: string): string {
+  const [hours = 0, minutes = 0] = clock.split(":").map(Number);
+  const suffix = hours % 24 < 12 ? "am" : "pm";
+  return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${suffix}`;
+}
+
+/** "₹200" for equal ends, otherwise "₹200 to ₹500". */
+export function formatMoneyRange(
+  low: number,
+  high: number,
+  currency: Currency = "INR",
+): string {
+  if (low === high) return formatMoney(low, currency);
+  return `${formatMoney(low, currency)} to ${formatMoney(high, currency)}`;
 }

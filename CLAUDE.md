@@ -69,7 +69,7 @@ If a command here is wrong or missing, fix this file in the same change.
 5c. **Edits are `EditOp`s (D-011):** AI edits produce typed operations that change constraints, followed by a partial re-solve. They never patch plan JSON directly.
 6. **Validated before stored:** every plan, AI-made or user-made, goes through `services/validation` before being saved as a version.
 7. **Locked blocks are sacred:** after any AI operation, restore locked blocks from the previous version and assert they are unchanged.
-8. **Providers behind interfaces:** `PlacesProvider` (Google Places + `fake`, used in tests and local dev with `USE_FAKE_PROVIDERS=true`). `RoutingProvider` and `WeatherProvider` are v1 (D-023); the MVP solver uses haversine × terrain factor. LLM agents use Pydantic AI's test/function models in unit tests.
+8. **Providers behind interfaces:** `PlacesProvider` (Google Places + `fake`, used in tests and local dev with `USE_FAKE_PROVIDERS=true`). `RoutingProvider` and `WeatherProvider` are v1 (D-023); the MVP solver uses haversine × terrain factor. LLM agents use Pydantic AI's test/function models in unit tests; `USE_FAKE_PROVIDERS=true` also swaps the LLMs for the offline fake planner (`services/llm/fake.py`, used by e2e and offline dev).
 9. **Plans are versioned and append-only.** Never update a stored plan version in place.
 10. **One source of truth for types:** Pydantic models → OpenAPI → generated TS types (`pnpm gen:api`). Never hand-write API types in the frontend.
 11. **MVP simplicity:** no Celery, Redis, Kafka, LangGraph, CrewAI or microservices unless `DECISIONS.md` says so. Background work = asyncio task + `generation_jobs` table. SSE events follow the AG-UI-shaped format (D-013).

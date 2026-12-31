@@ -21,7 +21,6 @@ from app.schemas.pipeline import DayText, StayNote, TripText
 from app.schemas.plan import (
     Block,
     Booking,
-    Budget,
     BudgetCategory,
     CategoryCost,
     Checklists,
@@ -33,6 +32,7 @@ from app.schemas.plan import (
     PackingItem,
     PlaceInfo,
     PlaceLink,
+    PlanBudget,
     PlanMeta,
     PoolItem,
     PreTripTask,
@@ -173,7 +173,9 @@ def build_stays(skeleton: Skeleton, brief: TripBrief, trip: TripText) -> list[St
     return stays
 
 
-def build_budget(brief: TripBrief, days: list[Day], stays: list[Stay], trip: TripText) -> Budget:
+def build_budget(
+    brief: TripBrief, days: list[Day], stays: list[Stay], trip: TripText
+) -> PlanBudget:
     people = brief.travellers.total
     num_days = len(days)
 
@@ -220,7 +222,7 @@ def build_budget(brief: TripBrief, days: list[Day], stays: list[Stay], trip: Tri
                 high=meal.high + act.high + night.high + local.high // num_days,
             )
         )
-    return Budget(
+    return PlanBudget(
         currency=brief.budget.currency,
         user_budget_total=brief.budget.amount,
         flexibility_pct=brief.budget.flexibility_pct,
@@ -250,7 +252,7 @@ def _travel_note(brief: TripBrief, intercity_high: int) -> list[str]:
     return [f"Travel to and from {brief.starting_city.name} isn't included in this estimate."]
 
 
-def match_score(brief: TripBrief, days: list[Day], budget: Budget) -> MatchScore:
+def match_score(brief: TripBrief, days: list[Day], budget: PlanBudget) -> MatchScore:
     scores = [b.preference_score for d in days for b in d.blocks if b.preference_score is not None]
     activity_scores = [
         b.preference_score

@@ -21,6 +21,47 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/jobs/{job_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Read Job
+     * @description The job's state and every event so far (for clients that can't stream).
+     */
+    get: operations["read_job_api_v1_jobs__job_id__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/jobs/{job_id}/events": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Stream Job
+     * @description Live progress as AG-UI-shaped events (the same ones GET /jobs/{id} lists), each with
+     *     its number as the SSE id. After a dropped connection, send `Last-Event-ID` to resume.
+     */
+    get: operations["stream_job_api_v1_jobs__job_id__events_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/places/autocomplete": {
     parameters: {
       query?: never;
@@ -109,6 +150,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/trips/{trip_id}/generate": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Generate
+     * @description Start planning the trip's latest answers in the background; follow the job's events.
+     */
+    post: operations["generate_api_v1_trips__trip_id__generate_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/trips/{trip_id}/inputs": {
     parameters: {
       query?: never;
@@ -119,6 +180,26 @@ export interface paths {
     get?: never;
     /** Save Inputs */
     put: operations["save_inputs_api_v1_trips__trip_id__inputs_put"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/trips/{trip_id}/plan": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Plan
+     * @description The current plan, or a specific version.
+     */
+    get: operations["get_plan_api_v1_trips__trip_id__plan_get"];
+    put?: never;
     post?: never;
     delete?: never;
     options?: never;
@@ -340,6 +421,69 @@ export interface components {
       /** Suggestions */
       suggestions: components["schemas"]["PlaceSuggestion"][];
     };
+    /** Block */
+    Block: {
+      booking: components["schemas"]["Booking"];
+      cost: components["schemas"]["Range"];
+      /**
+       * Cost Per
+       * @default person
+       * @enum {string}
+       */
+      cost_per?: "person" | "group";
+      /** Description */
+      description: string;
+      /** End Time */
+      end_time: string;
+      /** Id */
+      id: string;
+      /** Intensity */
+      intensity?: number | null;
+      /**
+       * Locked
+       * @default false
+       */
+      locked?: boolean;
+      /**
+       * Match Reasons
+       * @default []
+       */
+      match_reasons?: string[];
+      /** Place Id */
+      place_id?: string | null;
+      /** Preference Score */
+      preference_score?: number | null;
+      /**
+       * Source
+       * @default ai
+       * @enum {string}
+       */
+      source?: "ai" | "user";
+      /** Start Time */
+      start_time: string;
+      /**
+       * Tags
+       * @default []
+       */
+      tags?: string[];
+      /** Tip */
+      tip?: string | null;
+      /** Title */
+      title: string;
+      travel_to_next?: components["schemas"]["Travel"] | null;
+      /**
+       * Type
+       * @enum {string}
+       */
+      type: "activity" | "meal" | "transit" | "checkin" | "free_time" | "rest";
+    };
+    /** Booking */
+    Booking: {
+      /** Needed */
+      needed: boolean;
+      /** Tip */
+      tip?: string | null;
+    };
     /** BriefBudget */
     BriefBudget: {
       /** Amount */
@@ -504,6 +648,67 @@ export interface components {
        */
       currency?: "INR" | "USD" | "EUR" | "GBP" | "AED" | "SGD" | "THB";
     };
+    /** CategoryCost */
+    CategoryCost: {
+      /**
+       * Category
+       * @enum {string}
+       */
+      category:
+        | "stay"
+        | "food"
+        | "activities"
+        | "local_transport"
+        | "intercity_transport"
+        | "misc";
+      /** High */
+      high: number;
+      /** Low */
+      low: number;
+    };
+    /** Checklists */
+    Checklists: {
+      /** Documents */
+      documents: string[];
+      /** Packing */
+      packing: components["schemas"]["PackingItem"][];
+      /** Pre Trip */
+      pre_trip: components["schemas"]["PreTripTask"][];
+    };
+    /** Day */
+    Day: {
+      /** Area */
+      area: string;
+      /** Blocks */
+      blocks: components["schemas"]["Block"][];
+      /**
+       * Date
+       * Format: date
+       */
+      date: string;
+      /** Day Number */
+      day_number: number;
+      /** Intensity */
+      intensity: number;
+      /**
+       * Rest Day
+       * @default false
+       */
+      rest_day?: boolean;
+      /** Theme */
+      theme: string;
+      /** Weather Note */
+      weather_note?: string | null;
+    };
+    /** DayCost */
+    DayCost: {
+      /** Day Number */
+      day_number: number;
+      /** High */
+      high: number;
+      /** Low */
+      low: number;
+    };
     /** DayRhythm */
     DayRhythm: {
       /**
@@ -556,6 +761,31 @@ export interface components {
       /** Num Days */
       num_days: number;
     };
+    /** FoodGuideItem */
+    FoodGuideItem: {
+      /** Cuisine */
+      cuisine: string;
+      /** Dietary Fit */
+      dietary_fit: string[];
+      /** Id */
+      id: string;
+      /** Must Try */
+      must_try: string[];
+      /** Name */
+      name: string;
+      /** Place Id */
+      place_id?: string | null;
+      /** Price Band */
+      price_band: string;
+    };
+    /** GenerationStarted */
+    GenerationStarted: {
+      /**
+       * Job Id
+       * Format: uuid
+       */
+      job_id: string;
+    };
     /** HealthStatus */
     HealthStatus: {
       /**
@@ -571,12 +801,115 @@ export interface components {
       input_version: number;
       trip_brief: components["schemas"]["TripBrief"];
     };
+    /** JobView */
+    JobView: {
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Current Step */
+      current_step: string | null;
+      /** Error */
+      error: string | null;
+      /** Events */
+      events: (
+        | components["schemas"]["RunStarted"]
+        | components["schemas"]["StepStarted"]
+        | components["schemas"]["StepFinished"]
+        | components["schemas"]["RunFinished"]
+        | components["schemas"]["RunError"]
+      )[];
+      /** Finished At */
+      finished_at: string | null;
+      /**
+       * Job Id
+       * Format: uuid
+       */
+      job_id: string;
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "generate" | "edit" | "suggest";
+      /** Pct */
+      pct: number;
+      /** Plan Version */
+      plan_version: number | null;
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "running" | "succeeded" | "failed";
+      /**
+       * Trip Id
+       * Format: uuid
+       */
+      trip_id: string;
+    };
+    /** Logistics */
+    Logistics: {
+      /** Connectivity */
+      connectivity: string;
+      /** Getting Around */
+      getting_around: string[];
+      /** Getting There */
+      getting_there: string[];
+      /** Local Tips */
+      local_tips: string[];
+      /** Money Tips */
+      money_tips: string[];
+      /** Safety Notes */
+      safety_notes: string[];
+    };
+    /** MatchScore */
+    MatchScore: {
+      /** Breakdown */
+      breakdown: {
+        [key: string]: number;
+      };
+      /** Overall */
+      overall: number;
+    };
     /** MustDoAvoid */
     MustDoAvoid: {
       /** Must Avoid */
       must_avoid?: string[];
       /** Must Do */
       must_do?: string[];
+    };
+    /** PackingItem */
+    PackingItem: {
+      /** Category */
+      category: string;
+      /** Item */
+      item: string;
+      /** Reason */
+      reason: string;
+    };
+    /**
+     * PlaceInfo
+     * @description Only our own fields (D-027).
+     */
+    PlaceInfo: {
+      /**
+       * Enrichment Tags
+       * @default {}
+       */
+      enrichment_tags?: {
+        [key: string]: unknown;
+      };
+      /** Maps Url */
+      maps_url: string;
+    };
+    /** PlaceLink */
+    PlaceLink: {
+      /** Country Code */
+      country_code: string;
+      /** Name */
+      name: string;
+      /** Place Id */
+      place_id: string;
     };
     /**
      * PlaceRef
@@ -602,6 +935,105 @@ export interface components {
       place_id: string;
       /** Secondary Text */
       secondary_text?: string | null;
+    };
+    /** PlanBudget */
+    PlanBudget: {
+      /** Assumptions */
+      assumptions: string[];
+      /** By Category */
+      by_category: components["schemas"]["CategoryCost"][];
+      /** By Day */
+      by_day: components["schemas"]["DayCost"][];
+      /** Currency */
+      currency: string;
+      estimated_total: components["schemas"]["Range"];
+      /** Flexibility Pct */
+      flexibility_pct: number;
+      /** Savings Tips */
+      savings_tips: string[];
+      /** User Budget Total */
+      user_budget_total: number;
+    };
+    /** PlanMeta */
+    PlanMeta: {
+      /**
+       * Generated At
+       * Format: date-time
+       */
+      generated_at: string;
+      /** Model Fast */
+      model_fast: string;
+      /** Model Main */
+      model_main: string;
+      /** Plan Version */
+      plan_version: number;
+      /** Prompt Versions */
+      prompt_versions: {
+        [key: string]: string;
+      };
+      /**
+       * Schema Version
+       * @default 1
+       * @constant
+       */
+      schema_version?: 1;
+      solver: components["schemas"]["SolverInfo"];
+      /** Trip Brief Hash */
+      trip_brief_hash: string;
+    };
+    /** PlanView */
+    PlanView: {
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      plan: components["schemas"]["TripPlan"];
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "proposed" | "current" | "archived";
+      /**
+       * Trip Id
+       * Format: uuid
+       */
+      trip_id: string;
+      /** Version */
+      version: number;
+    };
+    /** PoolItem */
+    PoolItem: {
+      cost: components["schemas"]["Range"];
+      /** Est Duration Min */
+      est_duration_min: number;
+      /** Intensity */
+      intensity: number;
+      /** Match Reasons */
+      match_reasons: string[];
+      /** Place Id */
+      place_id: string;
+      /** Preference Score */
+      preference_score: number;
+      /**
+       * Purpose
+       * @enum {string}
+       */
+      purpose: "activity" | "meal";
+      /** Scheduled */
+      scheduled: boolean;
+    };
+    /** PreTripTask */
+    PreTripTask: {
+      /**
+       * Done
+       * @default false
+       */
+      done?: boolean;
+      /** Due Days Before */
+      due_days_before: number;
+      /** Task */
+      task: string;
     };
     /**
      * ProblemDetails
@@ -629,6 +1061,16 @@ export interface components {
        * @default about:blank
        */
       type?: string;
+    };
+    /**
+     * Range
+     * @description An estimate: low to high, in the plan's currency. Shown as an estimate in the UI.
+     */
+    Range: {
+      /** High */
+      high: number;
+      /** Low */
+      low: number;
     };
     /**
      * RawAnswers
@@ -748,6 +1190,70 @@ export interface components {
       /** Session */
       session?: string | null;
     };
+    /** Risk */
+    Risk: {
+      /** Description */
+      description: string;
+      /** Mitigation */
+      mitigation: string;
+      /**
+       * Type
+       * @enum {string}
+       */
+      type: "weather" | "crowds" | "closure" | "altitude" | "budget" | "safety";
+    };
+    /** RunError */
+    RunError: {
+      /** Message */
+      message: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: "RUN_ERROR";
+    };
+    /** RunFinished */
+    RunFinished: {
+      result: components["schemas"]["RunResult"];
+      /**
+       * Runid
+       * Format: uuid
+       */
+      runId: string;
+      /**
+       * Threadid
+       * Format: uuid
+       */
+      threadId: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: "RUN_FINISHED";
+    };
+    /** RunResult */
+    RunResult: {
+      /** Plan Version */
+      plan_version: number;
+    };
+    /** RunStarted */
+    RunStarted: {
+      /**
+       * Runid
+       * Format: uuid
+       */
+      runId: string;
+      /**
+       * Threadid
+       * Format: uuid
+       */
+      threadId: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: "RUN_STARTED";
+    };
     /**
      * Shortlist
      * @description "I'm choosing between these": 2 or 3 places; the planner picks one (Phase 4b).
@@ -770,6 +1276,18 @@ export interface components {
       kind: "place";
       place: components["schemas"]["PlaceRef"];
     };
+    /** SolverInfo */
+    SolverInfo: {
+      /** Relaxed Constraints */
+      relaxed_constraints: string[];
+      /** Runtime Ms */
+      runtime_ms: number;
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "optimal" | "feasible" | "relaxed";
+    };
     /** SpecialOccasion */
     SpecialOccasion: {
       /**
@@ -785,6 +1303,56 @@ export interface components {
       /** Note */
       note?: string | null;
     };
+    /** Stay */
+    Stay: {
+      /** Area */
+      area: string;
+      /** Comfort Level */
+      comfort_level: string;
+      /** Id */
+      id: string;
+      /** Match Reasons */
+      match_reasons: string[];
+      /** Name */
+      name: string;
+      /** Nights */
+      nights: number[];
+      /** Place Id */
+      place_id: string | null;
+      price_per_night: components["schemas"]["Range"];
+      /** Search Links */
+      search_links: string[];
+      /** Tradeoffs */
+      tradeoffs: string[];
+      /** Type */
+      type: string;
+      /** Why Recommended */
+      why_recommended: string;
+    };
+    /** StepFinished */
+    StepFinished: {
+      /** Label */
+      label: string;
+      /** Stepname */
+      stepName: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: "STEP_FINISHED";
+    };
+    /** StepStarted */
+    StepStarted: {
+      /** Label */
+      label: string;
+      /** Stepname */
+      stepName: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      type: "STEP_STARTED";
+    };
     /** SuggestForMe */
     SuggestForMe: {
       /**
@@ -792,6 +1360,54 @@ export interface components {
        * @enum {string}
        */
       kind: "suggest";
+    };
+    /** Summary */
+    Summary: {
+      destination: components["schemas"]["PlaceLink"];
+      /**
+       * End Date
+       * Format: date
+       */
+      end_date: string;
+      match_score: components["schemas"]["MatchScore"];
+      /** Mood Tags */
+      mood_tags: string[];
+      /** Num Days */
+      num_days: number;
+      /**
+       * Start Date
+       * Format: date
+       */
+      start_date: string;
+      /** Tagline */
+      tagline: string;
+      /** Title */
+      title: string;
+      /** Travellers Summary */
+      travellers_summary: string;
+      /** Trip Type Tags */
+      trip_type_tags: string[];
+      /** Why This Plan */
+      why_this_plan: string;
+    };
+    /** Travel */
+    Travel: {
+      /** Distance Km */
+      distance_km: number;
+      /** Duration Min */
+      duration_min: number;
+      /**
+       * Is Estimate
+       * @default true
+       * @constant
+       */
+      is_estimate?: true;
+      /**
+       * Mode
+       * @default road
+       * @constant
+       */
+      mode?: "road";
     };
     /** Travellers */
     Travellers: {
@@ -1045,6 +1661,29 @@ export interface components {
        */
       trip_id: string;
     };
+    /** TripPlan */
+    TripPlan: {
+      budget: components["schemas"]["PlanBudget"];
+      /** Candidate Pool */
+      candidate_pool: components["schemas"]["PoolItem"][];
+      checklists: components["schemas"]["Checklists"];
+      /** Days */
+      days: components["schemas"]["Day"][];
+      /** Food Guide */
+      food_guide: components["schemas"]["FoodGuideItem"][];
+      logistics: components["schemas"]["Logistics"];
+      meta: components["schemas"]["PlanMeta"];
+      /** Places */
+      places: {
+        [key: string]: components["schemas"]["PlaceInfo"];
+      };
+      /** Risks */
+      risks: components["schemas"]["Risk"][];
+      /** Stays */
+      stays: components["schemas"]["Stay"][];
+      summary: components["schemas"]["Summary"];
+      validation: components["schemas"]["Validation"];
+    };
     /** TripView */
     TripView: {
       answers: components["schemas"]["RawAnswers"];
@@ -1055,6 +1694,9 @@ export interface components {
       created_at: string;
       /** Input Version */
       input_version: number;
+      latest_job: components["schemas"]["JobView"] | null;
+      /** Plan Version */
+      plan_version: number | null;
       /**
        * Status
        * @enum {string}
@@ -1071,6 +1713,22 @@ export interface components {
        * Format: date-time
        */
       updated_at: string;
+    };
+    /** Validation */
+    Validation: {
+      /** Passed */
+      passed: boolean;
+      /** Warnings */
+      warnings: components["schemas"]["ValidationWarning"][];
+    };
+    /** ValidationWarning */
+    ValidationWarning: {
+      /** Message */
+      message: string;
+      /** Rule */
+      rule: string;
+      /** Section Path */
+      section_path: string;
     };
   };
   responses: never;
@@ -1106,6 +1764,109 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+    };
+  };
+  read_job_api_v1_jobs__job_id__get: {
+    parameters: {
+      query?: never;
+      header?: {
+        "x-trip-token"?: string | null;
+      };
+      path: {
+        job_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["JobView"];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Error (RFC 9457) */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+    };
+  };
+  stream_job_api_v1_jobs__job_id__events_get: {
+    parameters: {
+      query?: never;
+      header?: {
+        "last-event-id"?: string | null;
+        "x-trip-token"?: string | null;
+      };
+      path: {
+        job_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "text/event-stream": unknown;
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "text/event-stream": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "text/event-stream": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Error (RFC 9457) */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "text/event-stream": components["schemas"]["ProblemDetails"];
         };
       };
     };
@@ -1307,6 +2068,84 @@ export interface operations {
       };
     };
   };
+  generate_api_v1_trips__trip_id__generate_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        "x-trip-token"?: string | null;
+      };
+      path: {
+        trip_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["GenerationStarted"];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Error (RFC 9457) */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+    };
+  };
   save_inputs_api_v1_trips__trip_id__inputs_put: {
     parameters: {
       query?: never;
@@ -1362,6 +2201,59 @@ export interface operations {
       };
       /** @description Unprocessable Entity */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Error (RFC 9457) */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+    };
+  };
+  get_plan_api_v1_trips__trip_id__plan_get: {
+    parameters: {
+      query?: {
+        version?: number | null;
+      };
+      header?: {
+        "x-trip-token"?: string | null;
+      };
+      path: {
+        trip_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PlanView"];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Not Found */
+      404: {
         headers: {
           [name: string]: unknown;
         };

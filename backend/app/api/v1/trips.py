@@ -11,6 +11,8 @@ from app.core.errors import ProblemDetails
 from app.schemas.trip import InputsSaved, TripCreated, TripView
 from app.schemas.trip_input import RawAnswers
 from app.services import trips as trip_service
+from app.services.jobs import store as job_store
+from app.services.jobs.events import job_view
 
 router = APIRouter(prefix="/trips", tags=["trips"])
 
@@ -39,6 +41,7 @@ async def create_trip(answers: RawAnswers, session: SessionDep, today: TodayDep)
 @router.get("/{trip_id}", responses=_AUTH_ERRORS)
 async def get_trip(trip: TripDep, session: SessionDep) -> TripView:
     trip_input = await trip_service.latest_input(session, trip.id)
+    latest_job = await job_store.latest_job(session, trip.id)
     return TripView(
         trip_id=trip.id,
         status=trip.status,  # validated against the Literal; the DB CHECK guarantees it
@@ -47,6 +50,8 @@ async def get_trip(trip: TripDep, session: SessionDep) -> TripView:
         trip_brief=trip_service.brief_of(trip_input),
         created_at=trip.created_at,
         updated_at=trip.updated_at,
+        plan_version=await job_store.current_plan_version(session, trip.id),
+        latest_job=job_view(latest_job) if latest_job else None,
     )
 
 

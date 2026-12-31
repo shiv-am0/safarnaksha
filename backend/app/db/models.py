@@ -1,7 +1,7 @@
 """Database tables, as SQLAlchemy 2 typed models (PRD §13).
 
 Each phase adds its own tables (D-017): `trips` and `trip_inputs` (Phase 2); `provider_usage`,
-`llm_calls`, `places_cache`, `poi_enrichment` and `plans` (Phase 4b).
+`llm_calls`, `places_cache`, `poi_enrichment`, `plans` and `generation_jobs` (Phase 4b).
 
 How to read a column line:
     name: Mapped[python_type] = mapped_column(options...)
@@ -151,8 +151,9 @@ class LlmCall(Base):
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     # SET NULL, not CASCADE: cost records outlive a deleted trip (for cost reports).
     trip_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("trips.id", ondelete="SET NULL"))
-    # The generation job; a foreign key is added when generation_jobs exists (Phase 4b slice 4).
-    job_id: Mapped[uuid.UUID | None]
+    job_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("generation_jobs.id", ondelete="SET NULL")
+    )
     step: Mapped[str] = mapped_column(String(32))
     model: Mapped[str] = mapped_column(String(96))
     prompt_version: Mapped[str] = mapped_column(String(48))
@@ -254,4 +255,54 @@ class Plan(Base):
             unique=True,
             postgresql_where=text("status = 'current'"),
         ),
+    )
+
+
+class JobStatus(StrEnum):
+    RUNNING = "running"  # started; the pipeline is working
+    SUCCEEDED = "succeeded"  # a plan version was saved
+    FAILED = "failed"  # stopped with an error the traveller can read
+
+
+_JOB_STATUSES = ", ".join(f"'{status.value}'" for status in JobStatus)
+ACTIVE_JOB_STATUSES = (JobStatus.RUNNING,)
+
+
+class GenerationJob(Base):
+    """One background run of the planner (PRD §13; D-006: an asyncio task, state in Postgres).
+
+    `steps` is the progress log the live stream replays, so a browser that reconnects (or
+    opens the page later) sees every step so far.
+    """
+
+    __tablename__ = "generation_jobs"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    trip_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("trips.id", ondelete="CASCADE"))
+    kind: Mapped[str] = mapped_column(String(16))  # generate (edit, suggest: later phases)
+    status: Mapped[str] = mapped_column(String(16))
+    input_version: Mapped[int]  # the answers version being planned
+    current_step: Mapped[str | None] = mapped_column(String(32))
+    pct: Mapped[int] = mapped_column(Integer, server_default="0")
+    # [{"step": "strategy", "status": "started", "label": "Shaping your days"}, ...]
+    steps: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, server_default="[]")
+    error: Mapped[str | None] = mapped_column(String(300))  # safe to show the traveller
+    plan_version: Mapped[int | None]  # set when the job saved a plan
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    __table_args__ = (
+        CheckConstraint("kind IN ('generate', 'edit', 'suggest')", name="kind_valid"),
+        CheckConstraint(f"status IN ({_JOB_STATUSES})", name="status_valid"),
+        CheckConstraint("pct BETWEEN 0 AND 100", name="pct_range"),
+        # At most one running job per trip, guaranteed by the database (two clicks at once
+        # can't both start one).
+        Index(
+            "uq_generation_jobs_one_active_per_trip",
+            "trip_id",
+            unique=True,
+            postgresql_where=text("status = 'running'"),
+        ),
+        # "How many generations did this trip start today?" (the daily limit)
+        Index("ix_generation_jobs_trip_id_created_at", "trip_id", "created_at"),
     )

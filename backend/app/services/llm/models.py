@@ -15,7 +15,8 @@ from pydantic_ai.providers.openai import OpenAIProvider
 
 from app.core.config import ModelPrice, Settings
 
-Provider = Literal["openai", "anthropic"]
+# "fake" is only the offline test planner (services/llm/fake.py); it can't be configured.
+Provider = Literal["openai", "anthropic", "fake"]
 PROVIDERS: tuple[Provider, ...] = ("openai", "anthropic")
 Role = Literal["main", "fast"]
 
@@ -55,7 +56,8 @@ def configured_models(settings: Settings) -> dict[Role, ModelRef]:
 
 
 def _api_key(settings: Settings, provider: Provider) -> str | None:
-    secret = settings.openai_api_key if provider == "openai" else settings.anthropic_api_key
+    secrets = {"openai": settings.openai_api_key, "anthropic": settings.anthropic_api_key}
+    secret = secrets.get(provider)
     return secret.get_secret_value() if secret else None
 
 

@@ -8,7 +8,7 @@ from decimal import Decimal
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import BaseModel, NonNegativeFloat, SecretStr
+from pydantic import BaseModel, NonNegativeFloat, PositiveInt, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -55,6 +55,9 @@ class Settings(BaseSettings):
     llm_prices: dict[str, ModelPrice] = {}
     llm_max_cost_per_plan_usd: Decimal = Decimal("0.25")
     llm_timeout_s: float = 60.0
+    # Plan generations a trip may start in 24 hours, failed ones included (cost control,
+    # PRD §14A). Each one is also capped at LLM_MAX_COST_PER_PLAN_USD.
+    generations_per_trip_per_day: PositiveInt = 3
 
 
 @lru_cache
