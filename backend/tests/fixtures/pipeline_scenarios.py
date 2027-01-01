@@ -20,3 +20,8 @@ def shortlist_brief() -> TripBrief:
     """The same family choosing between Manali, Shimla and Kasol."""
     places = [_known("fake:manali"), _known("fake:shimla"), _known("fake:kasol")]
     return derive_trip_brief(raw_answers(destination={"kind": "shortlist", "places": places}))
+
+
+def suggest_brief() -> TripBrief:
+    """The same family asking us to suggest a destination ("suggest for me")."""
+    return derive_trip_brief(raw_answers(destination={"kind": "suggest"}))

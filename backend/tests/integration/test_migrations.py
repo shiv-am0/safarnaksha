@@ -23,6 +23,7 @@ EXPECTED_TABLES = {
     "poi_enrichment",
     "plans",
     "generation_jobs",
+    "destination_suggestions",
 }
 
 

@@ -58,6 +58,9 @@ class Settings(BaseSettings):
     # Plan generations a trip may start in 24 hours, failed ones included (cost control,
     # PRD §14A). Each one is also capped at LLM_MAX_COST_PER_PLAN_USD.
     generations_per_trip_per_day: PositiveInt = 3
+    # Plan generations all trips together may start in 24 hours (a wallet guard for a public
+    # preview, D-034). Google's daily Places quota usually stops plans earlier.
+    generations_per_day_global: PositiveInt = 50
 
 
 @lru_cache

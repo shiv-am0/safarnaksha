@@ -165,7 +165,10 @@ function TripDetails({ trip, token, savedVersion, onSaved }: TripDetailsProps) {
           Saved trip · version {trip.input_version}
         </p>
         <h1 className="type-h1">
-          {describeAnswer("destination", trip.answers.answers) ?? "Your trip"}
+          {brief.destination.kind === "suggest"
+            ? "Your trip"
+            : (describeAnswer("destination", trip.answers.answers) ??
+              "Your trip")}
         </h1>
         <p className="type-body text-ink-muted">
           {[

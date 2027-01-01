@@ -245,6 +245,61 @@ test("keyboard only: the first questions work without a mouse", async ({
   ).toBeVisible();
 });
 
+test("suggest for me: pick one of 3 places, then plan it", async ({
+  page,
+}, testInfo) => {
+  await page.goto("/plan/new?mode=quick&fresh=1");
+  await answerFamilyEssentials(page, { suggest: true });
+  await expectQuestion(page, "How many hours of driving a day feels fine?");
+  await next(page);
+  await expectQuestion(page, "What would you love to do there?");
+  await page.getByRole("button", { name: "Cafés" }).click();
+  await next(page);
+  // No destination yet, so no altitude question: straight to the review.
+  const review = page.getByRole("heading", { level: 1, name: "Your answers" });
+  await expect(review).toBeVisible();
+  await page.getByRole("button", { name: "Save my answers" }).click();
+  await expect(page).toHaveURL(/\/trip\/[0-9a-f-]{36}$/);
+
+  // The first round arrives by itself: 3 places the fake places provider found.
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Where to go" }),
+  ).toBeVisible();
+  for (const name of ["Manali", "Shimla", "Kasol"]) {
+    await expect(page.getByRole("heading", { level: 3, name })).toBeVisible();
+  }
+  await expect(
+    page.getByText(/About \d+(\.5)? h by road from Delhi/).first(),
+  ).toBeVisible();
+  await expect(page.getByText("2 more rounds today.")).toBeVisible();
+
+  for (const width of [1280, 375]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.screenshot({
+      path: testInfo.outputPath(`suggestions-${width}.png`),
+      fullPage: true,
+    });
+  }
+
+  // A reload shows the saved round (no new suggestions).
+  await page.reload();
+  await expect(
+    page.getByRole("heading", { level: 3, name: "Manali" }),
+  ).toBeVisible();
+  await expect(page.getByText("2 more rounds today.")).toBeVisible();
+
+  await page.getByRole("button", { name: "Choose Manali" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Manali" }),
+  ).toBeVisible();
+  await expect(page.getByText("Saved trip · version 2")).toBeVisible();
+
+  await page.getByRole("button", { name: "Create my plan" }).click();
+  await expect(
+    page.getByRole("heading", { level: 3, name: /^Day 1 · / }),
+  ).toBeVisible({ timeout: 30_000 });
+});
+
 test("a trip can't be opened without its token", async ({ page }) => {
   await page.goto(`/trip/${randomUUID()}`);
   await expect(

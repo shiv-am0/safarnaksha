@@ -168,7 +168,7 @@ Legend: **E** = essential (asked in Quick mode), **D** = Deep mode only, **C** =
 - `trip_type ∋ trek OR destination is mountainous` → ask altitude comfort and fitness.
 - `trip_type ∋ road trip OR transport_local ∋ self-drive` → ask driving comfort.
 - `destination country ≠ starting country` → ask nationality (visa hints).
-- `destination = "Suggest for me"` → after the questionnaire, call `POST /destinations/suggest` and show 3 cards before generation.
+- `destination = "Suggest for me"` → after the questionnaire, call `POST /trips/{id}/destinations/suggest` and show 3 cards before generation (D-034).
 
 ### 5.4 Derived fields (computed by the backend, not asked)
 `budget_per_person_per_day`, `effective_pace` (pace adjusted for kids, seniors, fitness), `season_context` (from dates and destination), `max_blocks_per_day`, `daily_walking_cap_km`.
@@ -388,7 +388,7 @@ Every accepted change creates a new version. "Revert to version N" creates versi
 ---
 
 ## 10. Destination suggestions [MVP]
-When the user picks "Suggest for me", return 3 options, each with: name, why it matches (mapped to answers), best-season fit for the chosen dates, a budget fit estimate, travel time from the starting city, and 3 highlight images (from Places photos). The user picks one, or asks for 3 different ones (max 3 rounds).
+When the user picks "Suggest for me", return 3 options, each with: name, why it matches (mapped to answers), best-season fit for the chosen dates, a budget fit estimate, and travel time from the starting city (an estimate). The user picks one, or asks for 3 different ones (max 3 rounds a day). Each option is a place Google Places found; picking one saves it as the destination (a new answers version). No photos in the MVP: each would be a paid call per view (D-034); cards link to Google Maps.
 
 ---
 
@@ -507,7 +507,9 @@ All routes are under `/api/v1`. JSON only. Errors use RFC 9457 problem+json.
 | PUT | `/trips/{id}/inputs` | Update answers (new input version) |
 | GET | `/places/autocomplete?q=&kind=&session=` | Destination / starting-city suggestions via the places provider (keeps provider keys server-side); returns suggestions and the attribution to show |
 | POST | `/places/resolve` | `{place_id, name, session}` → the picked place as a `PlaceRef` (country, region, our tags); ends the autocomplete session (D-027) |
-| POST | `/destinations/suggest` | Body: answers → 3 destination options |
+| GET | `/trips/{id}/destinations/suggestions` | Latest round of suggestions and rounds left today |
+| POST | `/trips/{id}/destinations/suggest` | Next round of 3 destination options for a "suggest for me" trip (D-034) |
+| POST | `/trips/{id}/destinations/choose` | `{place_id}` of a suggestion → saved as the destination (new answers version) |
 | POST | `/trips/{id}/generate` | Start generation → `{job_id}` |
 | GET | `/jobs/{job_id}` | Job status (polling fallback) |
 | GET | `/jobs/{job_id}/events` | SSE progress stream |

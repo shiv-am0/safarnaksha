@@ -10,6 +10,7 @@ import { ProgressBar } from "@/components/ui/progress-bar";
 import { api, type ProblemDetails, type Schemas } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
 
+import { DestinationPicker } from "./destination-picker";
 import { stepsDone, type StepState } from "./generation";
 import { PlanView } from "./plan-view";
 import { useJobProgress } from "./use-job-progress";
@@ -77,20 +78,23 @@ export function PlanSection({ trip, token, unsavedChanges }: PlanSectionProps) {
   const startError = start.error instanceof ApiError ? start.error : null;
 
   const hasPlan = trip.plan_version !== null;
-  const canStart = !running && !needsDestination && !unsavedChanges;
+  const canStart = !running && !unsavedChanges;
+
+  // "Suggest for me": pick a destination first; this section then turns into the plan.
+  if (needsDestination)
+    return (
+      <DestinationPicker
+        trip={trip}
+        token={token}
+        unsavedChanges={unsavedChanges}
+      />
+    );
 
   return (
     <section aria-labelledby="plan-title" className="flex flex-col gap-3">
       <h2 id="plan-title" className="type-h2">
         Your plan
       </h2>
-
-      {needsDestination ? (
-        <Notice tone="info" title="Pick a destination first">
-          Suggestions for where to go are coming soon. For now, choose a place
-          or a shortlist in your answers below and save them.
-        </Notice>
-      ) : null}
 
       {running ? (
         <GenerationProgress

@@ -52,7 +52,12 @@ async def generate(
     trip: TripDep, session: SessionDep, runner: RunnerDep, settings: SettingsDep
 ) -> GenerationStarted:
     """Start planning the trip's latest answers in the background; follow the job's events."""
-    started = await start_generation(session, trip, settings.generations_per_trip_per_day)
+    started = await start_generation(
+        session,
+        trip,
+        daily_limit=settings.generations_per_trip_per_day,
+        global_limit=settings.generations_per_day_global,
+    )
     runner.start(started.job.id, trip.id, started.brief)
     return GenerationStarted(job_id=started.job.id)
 

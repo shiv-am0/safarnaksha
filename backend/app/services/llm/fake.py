@@ -91,8 +91,45 @@ def _scores(prompt: str) -> dict[str, object]:
     }
 
 
+# Destinations the fake places provider knows, in the order they're suggested (3 per round,
+# so 3 rounds never run out). Only Manali has fake places to plan with, so it comes first.
+_IDEA_PLACES = (
+    ("Manali", "Himachal Pradesh"),
+    ("Shimla", "Himachal Pradesh"),
+    ("Kasol", "Himachal Pradesh"),
+    ("Spiti Valley", "Himachal Pradesh"),
+    ("Dharamshala", "Himachal Pradesh"),
+    ("Kasauli", "Himachal Pradesh"),
+    ("Rishikesh", "Uttarakhand"),
+    ("Mussoorie", "Uttarakhand"),
+    ("Nainital", "Uttarakhand"),
+)
+_UNKNOWN_IDEA = ("Nowhere Valley", "Himachal Pradesh")  # not in the fake data: gets dropped
+
+
+def _idea(name: str, region: str) -> dict[str, object]:
+    return {
+        "search_query": f"{name}, {region}",
+        "name": name,
+        "region": region,
+        "why": [f"A sample reason to visit {name}. {SAMPLE}"],
+        "season_fit": SAMPLE,
+        "budget_fit": "fits",
+        "budget_note": SAMPLE,
+    }
+
+
+def _ideas(prompt: str) -> dict[str, object]:
+    """Three places not yet suggested (named after "Already suggested"), plus one unknown."""
+    _, _, seen = prompt.partition("Already suggested:")
+    fresh = [place for place in _IDEA_PLACES if place[0] not in seen][:3]
+    return {"ideas": [_idea(*place) for place in [*fresh, _UNKNOWN_IDEA]]}
+
+
 def _answer(properties: set[str], prompt: str) -> dict[str, object]:
     """The reply for the step whose output type has these fields."""
+    if "ideas" in properties:
+        return _ideas(prompt)
     if "choice" in properties:
         return _PICK
     if "bases" in properties:

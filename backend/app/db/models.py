@@ -1,7 +1,8 @@
 """Database tables, as SQLAlchemy 2 typed models (PRD §13).
 
 Each phase adds its own tables (D-017): `trips` and `trip_inputs` (Phase 2); `provider_usage`,
-`llm_calls`, `places_cache`, `poi_enrichment`, `plans` and `generation_jobs` (Phase 4b).
+`llm_calls`, `places_cache`, `poi_enrichment`, `plans`, `generation_jobs` and
+`destination_suggestions` (Phase 4b).
 
 How to read a column line:
     name: Mapped[python_type] = mapped_column(options...)
@@ -306,3 +307,24 @@ class GenerationJob(Base):
         # "How many generations did this trip start today?" (the daily limit)
         Index("ix_generation_jobs_trip_id_created_at", "trip_id", "created_at"),
     )
+
+
+class DestinationSuggestionRound(Base):
+    """One round of "suggest for me" ideas for a trip (PRD §10, D-034).
+
+    `options` holds what the traveller is shown: Google place IDs plus our own text (the
+    model's name for the place, why it fits, season and budget notes) and a travel estimate.
+    No Google names or coordinates (D-027).
+    """
+
+    __tablename__ = "destination_suggestions"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    trip_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("trips.id", ondelete="CASCADE"))
+    round: Mapped[int]  # 1, 2, 3, ... per trip
+    input_version: Mapped[int]  # the answers version the ideas were made for
+    options: Mapped[list[dict[str, Any]]] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    # Two clicks at once can't both save round N.
+    __table_args__ = (UniqueConstraint("trip_id", "round"),)

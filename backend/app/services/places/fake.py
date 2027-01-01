@@ -108,6 +108,14 @@ class FakePlacesProvider:
                 return GeoPoint(lat=poi.record.lat, lng=poi.record.lng)
         raise PlaceNotFoundError(f"No location for {place_id!r} in the fake data.")
 
+    async def find_place(self, query: str) -> str | None:
+        """A known destination whose name or alias is the part before the first comma."""
+        needle = normalise(query.split(",")[0])
+        for place in self._places:
+            if "destination" in place.kinds and needle in place.names:
+                return place.ref.place_id
+        return None
+
     async def search_text(
         self, query: str, near: GeoPoint | None, radius_m: int, limit: int
     ) -> list[PlaceRecord]:

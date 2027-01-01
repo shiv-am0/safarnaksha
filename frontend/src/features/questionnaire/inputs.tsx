@@ -137,8 +137,8 @@ function DestinationInput({ answers, set, legend, error }: InputProps) {
       ) : null}
       {mode === "suggest" ? (
         <p className="type-body text-ink-muted">
-          After your answers, we&apos;ll suggest 3 places that fit. (Suggestions
-          arrive with trip planning, in the next phase.)
+          After your answers, we&apos;ll suggest 3 places that fit. You pick
+          one, then we plan it.
         </p>
       ) : null}
     </div>

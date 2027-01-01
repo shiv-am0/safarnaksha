@@ -20,6 +20,29 @@ class DestinationPick(BaseModel):
     reason: Reason
 
 
+# --- Suggest for me: destination ideas, before P0 (PRD §10) ---------------------------
+
+BudgetFit = Literal["fits", "tight", "over"]
+Point = Annotated[str, Field(min_length=1, max_length=140)]
+
+
+class DestinationIdea(BaseModel):
+    """One idea, written by the model. It becomes a suggestion only if Places finds it."""
+
+    search_query: Annotated[str, Field(min_length=2, max_length=80)]  # "Spiti Valley, Himachal"
+    name: Annotated[str, Field(min_length=1, max_length=40)]  # "Spiti Valley"
+    region: Annotated[str, Field(max_length=60)] = ""  # "Himachal Pradesh"
+    why: Annotated[list[Point], Field(min_length=1, max_length=3)]
+    season_fit: Annotated[str, Field(min_length=1, max_length=160)]
+    budget_fit: BudgetFit
+    budget_note: Annotated[str, Field(min_length=1, max_length=160)]
+
+
+class DestinationIdeas(BaseModel):
+    # One more than we show, so a place Google can't find doesn't leave a gap.
+    ideas: Annotated[list[DestinationIdea], Field(min_length=3, max_length=4)]
+
+
 # --- P1: strategy ----------------------------------------------------------------------
 
 QueryPurpose = Literal["activity", "meal", "stay"]

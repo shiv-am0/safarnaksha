@@ -150,6 +150,66 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/trips/{trip_id}/destinations/choose": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Choose
+     * @description Save the picked suggestion as the destination (a new answers version).
+     */
+    post: operations["choose_api_v1_trips__trip_id__destinations_choose_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/trips/{trip_id}/destinations/suggest": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Suggest
+     * @description Make the next round of 3 suggestions (10-20 seconds: one AI call, then place searches).
+     */
+    post: operations["suggest_api_v1_trips__trip_id__destinations_suggest_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/trips/{trip_id}/destinations/suggestions": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Suggestions
+     * @description The latest round of suggestions (if any) and how many more rounds are allowed today.
+     */
+    get: operations["get_suggestions_api_v1_trips__trip_id__destinations_suggestions_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/trips/{trip_id}/generate": {
     parameters: {
       query?: never;
@@ -675,6 +735,11 @@ export interface components {
       /** Pre Trip */
       pre_trip: components["schemas"]["PreTripTask"][];
     };
+    /** ChooseDestination */
+    ChooseDestination: {
+      /** Place Id */
+      place_id: string;
+    };
     /** Day */
     Day: {
       /** Area */
@@ -722,6 +787,12 @@ export interface components {
        * @enum {string}
        */
       start?: "early" | "normal" | "late";
+    };
+    /** DestinationSuggestions */
+    DestinationSuggestions: {
+      latest: components["schemas"]["SuggestionRound"] | null;
+      /** Rounds Left */
+      rounds_left: number;
     };
     /** DrivingComfort */
     DrivingComfort: {
@@ -1360,6 +1431,47 @@ export interface components {
        * @enum {string}
        */
       kind: "suggest";
+    };
+    /**
+     * SuggestedDestination
+     * @description One suggestion as stored and shown: a Google place ID plus our own text (D-027).
+     */
+    SuggestedDestination: {
+      /**
+       * Budget Fit
+       * @enum {string}
+       */
+      budget_fit: "fits" | "tight" | "over";
+      /** Budget Note */
+      budget_note: string;
+      /** Maps Url */
+      maps_url: string;
+      /** Name */
+      name: string;
+      /** Place Id */
+      place_id: string;
+      /** Region */
+      region: string;
+      /** Season Fit */
+      season_fit: string;
+      /** Travel Minutes */
+      travel_minutes: number | null;
+      /** Why */
+      why: string[];
+    };
+    /** SuggestionRound */
+    SuggestionRound: {
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Input Version */
+      input_version: number;
+      /** Options */
+      options: components["schemas"]["SuggestedDestination"][];
+      /** Round */
+      round: number;
     };
     /** Summary */
     Summary: {
@@ -2037,6 +2149,217 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["TripView"];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Error (RFC 9457) */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+    };
+  };
+  choose_api_v1_trips__trip_id__destinations_choose_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        "x-trip-token"?: string | null;
+      };
+      path: {
+        trip_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ChooseDestination"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["InputsSaved"];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Error (RFC 9457) */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+    };
+  };
+  suggest_api_v1_trips__trip_id__destinations_suggest_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        "x-trip-token"?: string | null;
+      };
+      path: {
+        trip_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["DestinationSuggestions"];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Bad Gateway */
+      502: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+      /** @description Error (RFC 9457) */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProblemDetails"];
+        };
+      };
+    };
+  };
+  get_suggestions_api_v1_trips__trip_id__destinations_suggestions_get: {
+    parameters: {
+      query?: never;
+      header?: {
+        "x-trip-token"?: string | null;
+      };
+      path: {
+        trip_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["DestinationSuggestions"];
         };
       };
       /** @description Unauthorized */

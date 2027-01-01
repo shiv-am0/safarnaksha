@@ -38,6 +38,11 @@ class PlacesProvider(Protocol):
         """Where a place is (from the 30-day geo cache when possible)."""
         ...
 
+    async def find_place(self, query: str) -> str | None:
+        """The ID of the best match for a place name ("Spiti Valley, Himachal Pradesh"), or
+        None if nothing matches. IDs only: the cheapest search."""
+        ...
+
     async def search_text(
         self, query: str, near: GeoPoint | None, radius_m: int, limit: int
     ) -> list[PlaceRecord]:
