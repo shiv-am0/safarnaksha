@@ -3,28 +3,11 @@
 import { useEffect, useEffectEvent, useReducer, useState } from "react";
 
 import type { Schemas } from "@/lib/api/client";
-import { readSse, SseHttpError } from "@/lib/sse";
 
-import {
-  applyEvent,
-  fromEvents,
-  parseJobEvent,
-  type GenerationView,
-} from "./generation";
+import { followJob } from "./follow-job";
+import { applyEvent, fromEvents, type GenerationView } from "./generation";
 
 type JobView = Schemas["JobView"];
-
-const MAX_FAILURES = 5;
-
-function sleep(ms: number, signal: AbortSignal): Promise<void> {
-  return new Promise((resolve) => {
-    const timer = setTimeout(resolve, ms);
-    signal.addEventListener("abort", () => {
-      clearTimeout(timer);
-      resolve();
-    });
-  });
-}
 
 /**
  * Follow a running job's live events. Starts from the events the page already has, then
@@ -49,45 +32,16 @@ export function useJobProgress(
   useEffect(() => {
     if (!running) return;
     const abort = new AbortController();
-    let lastId = startAfter;
-    let failures = 0;
-    let finished = false;
-
-    async function follow() {
-      while (!abort.signal.aborted && !finished) {
-        try {
-          await readSse(`/api/v1/jobs/${job.job_id}/events`, {
-            headers: {
-              "X-Trip-Token": token,
-              ...(lastId >= 0 ? { "Last-Event-ID": String(lastId) } : {}),
-            },
-            signal: abort.signal,
-            onMessage: (message) => {
-              const event = parseJobEvent(message.data);
-              if (!event) return;
-              if (message.id) lastId = Number(message.id);
-              failures = 0;
-              dispatch(event);
-              if (event.type === "RUN_FINISHED" || event.type === "RUN_ERROR") {
-                finished = true;
-              }
-            },
-          });
-        } catch (error) {
-          if (abort.signal.aborted) return;
-          const gone = error instanceof SseHttpError && error.status < 500;
-          failures += 1;
-          if (gone || failures >= MAX_FAILURES) {
-            setConnectionLost(true);
-            return;
-          }
-          await sleep(1000 * 2 ** (failures - 1), abort.signal); // 1, 2, 4, 8 s
-        }
-      }
-      if (finished) ended();
-    }
-
-    void follow();
+    void followJob({
+      jobId: job.job_id,
+      token,
+      startAfter,
+      signal: abort.signal,
+      onEvent: dispatch,
+    }).then((result) => {
+      if (result === "finished") ended();
+      if (result === "lost") setConnectionLost(true);
+    });
     return () => abort.abort();
   }, [running, job.job_id, startAfter, token]);
 

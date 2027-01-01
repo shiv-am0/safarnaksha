@@ -57,6 +57,8 @@ pnpm gen:api                            # regenerate TS types from backend OpenA
                                         # fields with a backend default are optional in TS)
 pnpm gen:tokens                         # regenerate design tokens from docs/design/system/tokens.json
 ```
+Free preview deployment (Vercel + Render + Neon): `docs/deploy-free.md` and `render.yaml` (D-035). The backend image's default command serves production (no reload, `$PORT`); docker compose overrides it with `--reload`.
+
 Generated files (`src/lib/api/types.ts`, `src/styles/tokens.generated.css`, `src/lib/tokens.generated.ts`) are never edited by hand; CI fails if they are stale.
 If a command here is wrong or missing, fix this file in the same change.
 

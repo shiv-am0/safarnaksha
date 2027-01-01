@@ -1,4 +1,4 @@
-# Development image for the backend. (A slimmer production image comes in Phase 7.)
+# Backend image, used by docker compose (local dev) and by Render (the free preview, D-035).
 FROM python:3.12-slim
 
 # uv, pinned to the version used locally.
@@ -25,5 +25,7 @@ RUN useradd --create-home --uid 1000 app
 USER app
 
 EXPOSE 8000
-# Apply migrations, then serve with auto-reload on code changes.
-CMD ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:create_app --factory --host 0.0.0.0 --port 8000 --reload"]
+# Apply migrations, then serve on $PORT (hosts like Render set it; 8000 otherwise). One
+# process on purpose: generation jobs live in this process (D-006). docker compose swaps in
+# a command with --reload for local development.
+CMD ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:create_app --factory --host 0.0.0.0 --port ${PORT:-8000}"]

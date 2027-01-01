@@ -309,3 +309,28 @@ test("a trip can't be opened without its token", async ({ page }) => {
     }),
   ).toBeVisible();
 });
+
+test("a slow server says it's waking up", async ({ page }, testInfo) => {
+  // The free preview's backend sleeps when idle; simulate its slow first answer.
+  const tripId = randomUUID();
+  await page.route(`**/api/v1/trips/${tripId}`, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 6000));
+    await route.continue();
+  });
+  await page.goto("/");
+  await page.evaluate((id) => {
+    localStorage.setItem(
+      "tw:trip-tokens:v1",
+      JSON.stringify({
+        [id]: { token: "not-a-real-token", label: "x", savedAt: "2027-01-01" },
+      }),
+    );
+  }, tripId);
+
+  await page.goto(`/trip/${tripId}`);
+
+  const notice = page.getByText(/^Waking up the planner/);
+  await expect(notice).toBeVisible({ timeout: 5500 });
+  await page.screenshot({ path: testInfo.outputPath("waking-up.png") });
+  await expect(notice).toBeHidden({ timeout: 10_000 }); // the answer arrived
+});

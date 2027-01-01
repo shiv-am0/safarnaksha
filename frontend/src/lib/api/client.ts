@@ -1,5 +1,6 @@
 import createClient from "openapi-fetch";
 
+import { createSlowTracker } from "./slow-requests";
 import type { components, paths } from "./types";
 
 /**
@@ -9,6 +10,10 @@ import type { components, paths } from "./types";
  * backend (see next.config.ts).
  */
 export const api = createClient<paths>({ baseUrl: "" });
+
+/** Requests running unusually long (a sleeping free server waking up); see WakingUpNotice. */
+export const slowRequests = createSlowTracker();
+api.use(slowRequests.middleware);
 
 export type Schemas = components["schemas"];
 export type ProblemDetails = Schemas["ProblemDetails"];
