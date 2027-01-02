@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from app.core.config import Settings
+from app.core.config import Settings, asyncpg_url
 
 
 def test_reads_values_from_environment(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -69,3 +69,26 @@ def test_llm_settings_from_environment(monkeypatch: pytest.MonkeyPatch) -> None:
     assert settings.llm_prices["openai:main-model"].cached_input == 0.05
     assert str(settings.llm_max_cost_per_plan_usd) == "0.10"
     assert "secret-openai-key" not in repr(settings)
+
+
+@pytest.mark.parametrize(
+    ("pasted", "used"),
+    [
+        # Neon's connection string, as copied from its dashboard.
+        (
+            "postgresql://user:pw@ep-cool-name.ap-southeast-1.aws.neon.tech/neondb"
+            "?sslmode=require&channel_binding=require",
+            "postgresql+asyncpg://user:pw@ep-cool-name.ap-southeast-1.aws.neon.tech/neondb"
+            "?ssl=require",
+        ),
+        ("postgres://u:p@host:5432/db", "postgresql+asyncpg://u:p@host:5432/db"),
+        ("postgresql+asyncpg://u:p@db:5432/x", "postgresql+asyncpg://u:p@db:5432/x"),
+        (
+            "postgresql+psycopg://u:p@db/x?sslmode=require",
+            "postgresql+psycopg://u:p@db/x?sslmode=require",
+        ),
+    ],
+)
+def test_pasted_database_urls_work_with_asyncpg(pasted: str, used: str) -> None:
+    assert asyncpg_url(pasted) == used
+    assert Settings(_env_file=None, database_url=pasted).database_url == used

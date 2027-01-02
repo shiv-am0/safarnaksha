@@ -259,3 +259,23 @@ Add new entries at the bottom. Never delete old entries; supersede them instead.
   - *Global cap:* at most `GENERATIONS_PER_DAY_GLOBAL` (default 50) plan generations across all trips in 24 hours; then 429 "Planning is paused for today". Suggestions are refused too, since nothing could be planned. Two starts at the same moment can overshoot by one (accepted). In practice Google's daily Text Search quota stops plans earlier (about 14 searches per plan).
 - **Consequences:** The whole flow works offline in e2e (the fake planner suggests fake places). Live run (2027-01-01): suggestions in 19 s, then a Bharatpur plan in 42 s; trip total $0.035. The fast model's reply takes 12-16 s, most of the wait.
 - **Revisit when:** testers find the wait too long (ask for 3 ideas, or lower the model's reasoning effort), want photos, or trips abroad are supported.
+
+## D-035: Free preview hosting on Vercel + Render + Neon · `accepted` · 2027-01-01
+- **Context:** The owner wants to share a sample with friends without paying for hosting (2027-01-01). The backend needs one long-running process: generation jobs are asyncio tasks and progress streams over SSE (D-006, D-033). So serverless functions don't fit it.
+- **Decision:**
+  - *Hosts (free tiers, checked 2027-01-01):*
+    - frontend on **Vercel Hobby** (personal, non-commercial use)
+    - backend as a Docker web service on **Render free** in Singapore (512 MB, 0.1 CPU; sleeps after 15 idle minutes and takes about 1 minute to wake; 750 hours a month)
+    - Postgres on **Neon free** in Singapore (1 GB, 100 compute hours a month; sleeps after 5 minutes)
+  - *Not chosen:* an Oracle Cloud always-free VM. Its ARM allowance was halved in 2026, it needs a card, idle VMs get reclaimed, and the owner would run the server. Vercel + Render + Neon need no server care and redeploy on every merge.
+  - *Wiring:* the browser only talks to Vercel; the existing `/api` rewrite forwards to Render. `render.yaml` is the Render Blueprint (validated against Render's JSON schema). Secrets and model IDs are typed into Render's dashboard (`sync: false`), never committed.
+  - *Image:* the Dockerfile's default command now serves production (migrations, then one uvicorn process on `$PORT`, no reload); docker compose sets the old `--reload` command for development.
+  - *Database URL:* `DATABASE_URL` accepts libpq-style URLs as pasted from Neon. The scheme becomes `postgresql+asyncpg`, `sslmode` becomes asyncpg's `ssl`, and `channel_binding` (unsupported by asyncpg) is dropped. TLS and SCRAM authentication remain. Neon's direct endpoint is used, not its pooler.
+  - *Sleeping server:* the frontend shows "Waking up the planner" while any API request (except slow-by-design suggestions) runs longer than 4 s. The progress stream reopens after a normal close with `Last-Event-ID` and a 1 s pause, without counting it as a failure, in case a proxy cuts long responses.
+  - *Staying free:* the Google console's daily SearchText cap drops to 230 (about 6,900 a month, inside the 7,000 free Enterprise calls, D-027) and the app's own limit to 220. The Places key can't be IP-restricted: Render's free outbound IPs are shared ranges, and dedicated IPs are paid. OpenAI is the only cost: about $0.035 a plan, at most about $1.75 a day under the global cap (D-034).
+- **Consequences:**
+  - Measured locally (2027-01-01) with the production image and real providers: 127 MiB idle, 241 MiB peak during a plan, the plan done in 53 s.
+  - The first visitor after a quiet spell waits about a minute. A restart or sleep during a plan fails it with the restart message.
+  - Whether live progress streams step by step through Vercel's proxy is unverified until the owner deploys; the reopen logic keeps it correct either way.
+  - Whether Render's free plan accepts a Docker service through a Blueprint wasn't confirmed from Render's docs (the free-plan page couldn't be read); the guide says what to do if it doesn't.
+- **Revisit when:** friends find the wake-up wait too long (paid instance or a keep-awake ping), usage outgrows the free tiers, or the preview turns commercial (Vercel Hobby forbids that).

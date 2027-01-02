@@ -1,0 +1,44 @@
+# Render Blueprint for the free preview backend (D-035). Step by step: docs/deploy-free.md.
+# Reference: https://render.com/docs/blueprint-spec
+# Values marked `sync: false` are typed into Render's dashboard when the Blueprint is created,
+# so no secret or model ID lives in this file.
+services:
+  - type: web
+    name: safarnaksha-api
+    runtime: docker
+    plan: free # 0.1 CPU, 512 MB; sleeps after 15 min without requests
+    region: singapore # closest Render region to India; can't be changed later
+    rootDir: backend
+    dockerfilePath: ./Dockerfile # runs migrations, then uvicorn on $PORT
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: commit # every merge to main redeploys
+    envVars:
+      - key: ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: USE_FAKE_PROVIDERS
+        value: "false"
+      # Neon's connection string, pasted as is (asyncpg-compatible after D-035).
+      - key: DATABASE_URL
+        sync: false
+      - key: GOOGLE_PLACES_API_KEY
+        sync: false
+      # Keep SearchText under Google's free month (7,000 Enterprise calls; D-027, D-035).
+      - key: PLACES_DAILY_LIMITS
+        value: '{"SearchText": 220, "GetPlace": 450, "Autocomplete": 900}'
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: LLM_MODEL_MAIN
+        sync: false
+      - key: LLM_MODEL_FAST
+        sync: false
+      - key: LLM_PRICES
+        sync: false
+      - key: LLM_MAX_COST_PER_PLAN_USD
+        value: "0.25"
+      - key: GENERATIONS_PER_DAY_GLOBAL
+        value: "50"
+      # The Vercel site's address, e.g. ["https://safarnaksha.vercel.app"].
+      - key: CORS_ORIGINS
+        sync: false

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Anek_Latin, Mukta } from "next/font/google";
 
 import { AppHeader } from "@/components/app-header";
+import { WakingUpNotice } from "@/components/waking-up-notice";
 
 import "./globals.css";
 import { Providers } from "./providers";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <Providers>
           <AppHeader />
+          <WakingUpNotice />
           {children}
         </Providers>
       </body>

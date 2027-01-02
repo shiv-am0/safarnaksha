@@ -7,8 +7,9 @@ validates its type, and fails fast at startup if a required value is missing.
 from decimal import Decimal
 from functools import lru_cache
 from typing import Literal
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from pydantic import BaseModel, NonNegativeFloat, PositiveInt, SecretStr
+from pydantic import BaseModel, NonNegativeFloat, PositiveInt, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -18,6 +19,34 @@ class ModelPrice(BaseModel):
     input: NonNegativeFloat
     cached_input: NonNegativeFloat
     output: NonNegativeFloat
+
+
+# Drivers SQLAlchemy may be told about; anything else (postgres://, postgresql://) gets asyncpg.
+_ASYNCPG_SCHEME = "postgresql+asyncpg"
+# libpq options in hosted connection strings (Neon's) that asyncpg rejects as unknown arguments.
+_LIBPQ_ONLY = {"channel_binding"}
+
+
+def asyncpg_url(url: str) -> str:
+    """Make a pasted Postgres URL work with our async driver (asyncpg).
+
+    Hosted databases such as Neon give libpq-style URLs: `postgresql://...?sslmode=require&
+    channel_binding=require`. asyncpg calls the TLS option `ssl` (same values: require,
+    verify-full, ...) and has no channel binding, so `sslmode` is renamed and
+    `channel_binding` dropped; the connection is still encrypted (TLS) and authenticated
+    with SCRAM (D-035).
+    """
+    parts = urlsplit(url)
+    if parts.scheme in {"postgres", "postgresql"}:
+        parts = parts._replace(scheme=_ASYNCPG_SCHEME)
+    if parts.scheme != _ASYNCPG_SCHEME:
+        return url  # another driver on purpose: leave it alone
+    query = [
+        ("ssl" if key == "sslmode" else key, value)
+        for key, value in parse_qsl(parts.query, keep_blank_values=True)
+        if key not in _LIBPQ_ONLY
+    ]
+    return urlunsplit(parts._replace(query=urlencode(query)))
 
 
 class Settings(BaseSettings):
@@ -61,6 +90,11 @@ class Settings(BaseSettings):
     # Plan generations all trips together may start in 24 hours (a wallet guard for a public
     # preview, D-034). Google's daily Places quota usually stops plans earlier.
     generations_per_day_global: PositiveInt = 50
+
+    @field_validator("database_url", "test_database_url")
+    @classmethod
+    def _asyncpg_url(cls, url: str | None) -> str | None:
+        return asyncpg_url(url) if url else url
 
 
 @lru_cache
