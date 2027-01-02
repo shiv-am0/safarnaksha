@@ -60,6 +60,10 @@ class Settings(BaseSettings):
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     # Required: no default, so a missing DATABASE_URL stops the app at startup.
     database_url: str
+    # Neon's Vercel integration sets DATABASE_URL to its pooled (PgBouncer) address and this
+    # to the direct one. Preferred when set: asyncpg's prepared statements need a direct
+    # connection, and so do migrations (D-036).
+    database_url_unpooled: str | None = None
     # Only used by the test suite.
     test_database_url: str | None = None
     # JSON list in the env var, e.g. CORS_ORIGINS=["http://localhost:3000"]
@@ -91,7 +95,16 @@ class Settings(BaseSettings):
     # preview, D-034). Google's daily Places quota usually stops plans earlier.
     generations_per_day_global: PositiveInt = 50
 
-    @field_validator("database_url", "test_database_url")
+    # Where generation jobs run (D-036): an asyncio task in this process, or a Vercel Queue
+    # message handled by a queue-triggered function (needed on Vercel's serverless runtime).
+    job_launcher: Literal["inprocess", "vercel_queue"] = "inprocess"
+
+    @property
+    def database_connect_url(self) -> str:
+        """The URL the app and migrations connect with: the direct one when there are two."""
+        return self.database_url_unpooled or self.database_url
+
+    @field_validator("database_url", "database_url_unpooled", "test_database_url")
     @classmethod
     def _asyncpg_url(cls, url: str | None) -> str | None:
         return asyncpg_url(url) if url else url

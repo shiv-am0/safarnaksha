@@ -57,7 +57,7 @@ pnpm gen:api                            # regenerate TS types from backend OpenA
                                         # fields with a backend default are optional in TS)
 pnpm gen:tokens                         # regenerate design tokens from docs/design/system/tokens.json
 ```
-Free preview deployment (Vercel + Render + Neon): `docs/deploy-free.md` and `render.yaml` (D-035). The backend image's default command serves production (no reload, `$PORT`); docker compose overrides it with `--reload`.
+Free preview deployment, all on Vercel (website, API with a Vercel Queue consumer for plans, Neon via the Marketplace): `docs/deploy-free.md` (D-036). Vercel reads `[tool.vercel]` in `backend/pyproject.toml`; `scripts/vercel_build.py` migrates on production deploys only. The Render alternative uses `render.yaml` (D-035); the backend image's default command serves production (no reload, `$PORT`), and docker compose overrides it with `--reload`.
 
 Generated files (`src/lib/api/types.ts`, `src/styles/tokens.generated.css`, `src/lib/tokens.generated.ts`) are never edited by hand; CI fails if they are stale.
 If a command here is wrong or missing, fix this file in the same change.
@@ -75,7 +75,7 @@ If a command here is wrong or missing, fix this file in the same change.
 8. **Providers behind interfaces:** `PlacesProvider` (Google Places + `fake`, used in tests and local dev with `USE_FAKE_PROVIDERS=true`). `RoutingProvider` and `WeatherProvider` are v1 (D-023); the MVP solver uses haversine × terrain factor. LLM agents use Pydantic AI's test/function models in unit tests; `USE_FAKE_PROVIDERS=true` also swaps the LLMs for the offline fake planner (`services/llm/fake.py`, used by e2e and offline dev).
 9. **Plans are versioned and append-only.** Never update a stored plan version in place.
 10. **One source of truth for types:** Pydantic models → OpenAPI → generated TS types (`pnpm gen:api`). Never hand-write API types in the frontend.
-11. **MVP simplicity:** no Celery, Redis, Kafka, LangGraph, CrewAI or microservices unless `DECISIONS.md` says so. Background work = asyncio task + `generation_jobs` table. SSE events follow the AG-UI-shaped format (D-013).
+11. **MVP simplicity:** no Celery, Redis, Kafka, LangGraph, CrewAI or microservices unless `DECISIONS.md` says so. Background work = `generation_jobs` table + a job launcher: an asyncio task in-process (default), or a Vercel Queue message when deployed on Vercel (`JOB_LAUNCHER=vercel_queue`, D-036). Runners claim a job before planning, so a redelivered message never plans twice. SSE events follow the AG-UI-shaped format (D-013).
 12. **Our data:** `poi_enrichment` tags are written only through an approval flow; LLM-drafted tags stay `draft` until a human approves them.
 
 ## Security & privacy

@@ -1,10 +1,9 @@
-"""Run generation jobs as asyncio background tasks (D-006: no queue in the MVP).
+"""Run one generation job: claim it, plan (P0-P7), save the plan (P8), finish the job.
 
-POST /trips/{id}/generate creates the job row and calls JobRunner.start(), which returns at
-once; the task runs the planner (P0-P7), saves the plan (P8) and finishes the job. Every
-outcome ends in the job row: succeeded with a plan version, or failed with a message the
-traveller can read. On shutdown, running tasks are cancelled and marked failed; a crash is
-caught at the next startup (store.fail_stale_jobs).
+POST /trips/{id}/generate creates the job row and hands its ID to a launcher (launchers.py):
+an asyncio task in this process (D-006), or a Vercel Queue message whose consumer calls
+run_job() in its own function (D-036). Every outcome ends in the job row: succeeded with a
+plan version, or failed with a message the traveller can read.
 """
 
 import asyncio
@@ -18,7 +17,13 @@ from decimal import Decimal
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.schemas.trip_brief import TripBrief
-from app.services.jobs.store import RESTARTED, JobProgress, fail_job, finish_job
+from app.services.jobs.store import (
+    RESTARTED,
+    JobProgress,
+    claim_job,
+    fail_job,
+    finish_job,
+)
 from app.services.llm.budget import CostBudget
 from app.services.llm.models import LLM, Role
 from app.services.llm.recorder import DbCallRecorder
@@ -99,22 +104,18 @@ async def run_generation(
     )
 
 
-class JobRunner:
-    """Keeps a reference to each running task (asyncio only keeps weak ones)."""
+async def run_job(services: PlannerServices, job_id: uuid.UUID) -> None:
+    """Plan a job, unless a runner already claimed it.
 
-    def __init__(self, services: PlannerServices) -> None:
-        self.services = services
-        self._tasks: dict[uuid.UUID, asyncio.Task[None]] = {}
-
-    def start(self, job_id: uuid.UUID, trip_id: uuid.UUID, brief: TripBrief) -> None:
-        task = asyncio.create_task(
-            run_generation(self.services, job_id, trip_id, brief), name=f"generation-{job_id}"
-        )
-        self._tasks[job_id] = task
-        task.add_done_callback(lambda _: self._tasks.pop(job_id, None))
-
-    async def shutdown(self) -> None:
-        tasks = list(self._tasks.values())
-        for task in tasks:
-            task.cancel()
-        await asyncio.gather(*tasks, return_exceptions=True)
+    A queue may deliver a message again (at-least-once delivery, D-036). Only the first
+    delivery plans; a later one does nothing, whether the first run is still going or died
+    mid-run (then the stale sweep fails the job after STALE_AFTER, with "try again"). So a
+    plan is never made, or paid for, twice. Planning problems never raise: they end in the
+    job row.
+    """
+    async with services.sessionmaker() as session, session.begin():
+        claimed = await claim_job(session, job_id)
+    if claimed is None:
+        logger.warning("job already claimed or finished", extra={"job_id": str(job_id)})
+        return
+    await run_generation(services, job_id, claimed.trip_id, claimed.brief)

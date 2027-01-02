@@ -14,6 +14,7 @@ dependencies = [
     "pydantic-settings>=2.16.4,<3",
     "sqlalchemy[asyncio]>=2.1.10,<2.2",
     "uvicorn[standard]>=0.56.0,<0.57",
+    "vercel-queue>=0.11,<0.12",
 ]
 
 [dependency-groups]
@@ -27,6 +28,17 @@ dev = [
 # This is an application, not a library: uv installs dependencies but does not build/install the project itself.
 [tool.uv]
 package = false
+
+# Vercel deployment (D-036; docs/deploy-free.md). Ignored everywhere else.
+[tool.vercel]
+entrypoint = "app.asgi:app"  # the FastAPI app as a module-level object
+
+[tool.vercel.scripts]
+build = "python -m scripts.vercel_build"  # migrations on production deploys only
+
+# Plan generation runs in its own queue-triggered function (Vercel Queues).
+[[tool.vercel.subscribers]]
+entrypoint = "app.queues.generation:handle_generation"
 
 [tool.ruff]
 line-length = 100

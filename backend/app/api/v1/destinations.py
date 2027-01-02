@@ -9,7 +9,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 
 from app.api.deps import SessionDep, TripDep
-from app.api.v1.generation import RunnerDep, SettingsDep
+from app.api.v1.generation import ServicesDep, SettingsDep
 from app.api.v1.places import Provider
 from app.core.clock import today_anywhere
 from app.core.errors import ProblemDetails
@@ -35,10 +35,9 @@ async def get_suggestions(trip: TripDep, session: SessionDep) -> DestinationSugg
 
 @router.post("/{trip_id}/destinations/suggest", responses=_problems(409, 429, 502, 503))
 async def suggest(
-    trip: TripDep, session: SessionDep, runner: RunnerDep, settings: SettingsDep
+    trip: TripDep, session: SessionDep, services: ServicesDep, settings: SettingsDep
 ) -> DestinationSuggestions:
     """Make the next round of 3 suggestions (10-20 seconds: one AI call, then place searches)."""
-    services = runner.services
     deps = service.SuggestDeps(
         places=services.places, llm=services.llms["fast"], calls=services.calls_for(trip.id)
     )

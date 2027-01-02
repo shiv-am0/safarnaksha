@@ -9,6 +9,7 @@ import asyncio
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import timedelta
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -20,11 +21,9 @@ from app.core.errors import ProblemDetails, register_exception_handlers
 from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware
 from app.db.session import create_engine, create_sessionmaker
-from app.services.jobs.runner import JobRunner, PlannerServices
-from app.services.jobs.store import fail_stale_jobs
-from app.services.llm.fake import fake_llms
-from app.services.llm.models import build_llms, check_llm_settings
-from app.services.places.base import PlacesProvider
+from app.services.jobs.setup import build_launcher, build_planner_services
+from app.services.jobs.store import STALE_AFTER, fail_stale_jobs
+from app.services.llm.models import check_llm_settings
 from app.services.places.factory import (
     build_places_http_client,
     build_places_provider,
@@ -37,29 +36,15 @@ STARTUP_DB_TIMEOUT_S = 5
 logger = logging.getLogger(__name__)
 
 
-def build_job_runner(
-    settings: Settings, places: PlacesProvider, sessionmaker: async_sessionmaker[AsyncSession]
-) -> JobRunner | None:
-    """None when no AI models are configured: generation then answers 503."""
-    llms = fake_llms() if settings.use_fake_providers else build_llms(settings)
-    if set(llms) != {"main", "fast"}:
-        return None
-    services = PlannerServices(
-        places=places,
-        llms=llms,
-        sessionmaker=sessionmaker,
-        cost_cap_usd=settings.llm_max_cost_per_plan_usd,
-        llm_timeout_s=settings.llm_timeout_s,
-    )
-    return JobRunner(services)
-
-
-async def recover_jobs(sessionmaker: async_sessionmaker[AsyncSession]) -> None:
-    """Jobs left running by a stopped process can't finish; mark them failed. Startup goes on
-    if the database isn't reachable yet (the engine connects lazily, see below)."""
+async def recover_jobs(sessionmaker: async_sessionmaker[AsyncSession], settings: Settings) -> None:
+    """Jobs that can't finish any more are marked failed. In-process: every running job
+    belonged to the process that stopped. On a queue (many instances, D-036): only jobs older
+    than STALE_AFTER. Startup goes on if the database isn't reachable yet (the engine connects
+    lazily, see below)."""
+    older_than = STALE_AFTER if settings.job_launcher == "vercel_queue" else timedelta(0)
     try:
         async with asyncio.timeout(STARTUP_DB_TIMEOUT_S):
-            stale = await fail_stale_jobs(sessionmaker)
+            stale = await fail_stale_jobs(sessionmaker, older_than)
     except Exception as exc:  # never block startup on this
         logger.warning("couldn't check for unfinished jobs", extra={"error": type(exc).__name__})
         return
@@ -75,21 +60,23 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         # Startup: one engine (connection pool) for the whole app. It connects lazily,
         # on the first query, so startup doesn't fail if the DB is briefly down.
-        engine = create_engine(settings.database_url)
+        engine = create_engine(settings.database_connect_url)
         app.state.sessionmaker = create_sessionmaker(engine)
         places_http = build_places_http_client(settings)
         app.state.places_provider = build_places_provider(
             settings, app.state.sessionmaker, places_http
         )
-        app.state.job_runner = build_job_runner(
+        services = build_planner_services(
             settings, app.state.places_provider, app.state.sessionmaker
         )
-        await recover_jobs(app.state.sessionmaker)
+        app.state.planner_services = services
+        app.state.job_launcher = build_launcher(settings, services) if services else None
+        await recover_jobs(app.state.sessionmaker, settings)
         yield
-        # Shutdown: stop running generations (each marks its job failed), then close
-        # pooled connections cleanly.
-        if app.state.job_runner is not None:
-            await app.state.job_runner.shutdown()
+        # Shutdown: stop generations running in this process (each marks its job failed),
+        # then close pooled connections cleanly.
+        if app.state.job_launcher is not None:
+            await app.state.job_launcher.shutdown()
         await places_http.aclose()
         await engine.dispose()
 

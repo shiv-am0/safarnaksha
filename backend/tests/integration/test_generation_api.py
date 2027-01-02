@@ -10,7 +10,7 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
-from app.api.v1.generation import get_job_runner
+from app.api.v1.generation import get_job_launcher
 from app.core.clock import today_anywhere
 from app.core.config import Settings
 from app.main import create_app
@@ -83,10 +83,13 @@ def _stream(client: TestClient, job_id: str, headers: dict[str, str]) -> list[di
     return events
 
 
-class IdleRunner:
+class IdleLauncher:
     """Starts nothing: the job stays "running", as if the planner were still busy."""
 
-    def start(self, *args: object) -> None:
+    async def start(self, job_id: object) -> None:
+        return None
+
+    async def shutdown(self) -> None:
         return None
 
 
@@ -137,7 +140,7 @@ def test_the_stream_sends_live_events_then_resumes_after_last_event_id(
 
 
 def test_a_second_generate_while_one_runs_is_409(client: TestClient) -> None:
-    client.app.dependency_overrides[get_job_runner] = IdleRunner  # type: ignore[attr-defined]
+    client.app.dependency_overrides[get_job_launcher] = IdleLauncher  # type: ignore[attr-defined]
     trip_id, auth = _trip(client)
     _generate(client, trip_id, auth)
 
@@ -189,7 +192,7 @@ def test_the_daily_limit_counts_every_start(migrated_database_url: str) -> None:
 
 
 def test_jobs_need_the_trips_token(client: TestClient) -> None:
-    client.app.dependency_overrides[get_job_runner] = IdleRunner  # type: ignore[attr-defined]
+    client.app.dependency_overrides[get_job_launcher] = IdleLauncher  # type: ignore[attr-defined]
     trip_id, auth = _trip(client)
     job_id = _generate(client, trip_id, auth)
     _, other_auth = _trip(client)
@@ -203,7 +206,7 @@ def test_jobs_need_the_trips_token(client: TestClient) -> None:
 
 
 def test_no_ai_models_means_503(client: TestClient) -> None:
-    client.app.state.job_runner = None  # type: ignore[attr-defined]
+    client.app.state.job_launcher = None  # type: ignore[attr-defined]
     trip_id, auth = _trip(client)
 
     response = client.post(f"{TRIPS}/{trip_id}/generate", headers=auth)
@@ -214,7 +217,7 @@ def test_no_ai_models_means_503(client: TestClient) -> None:
 
 def test_a_restart_fails_jobs_that_were_still_running(migrated_database_url: str) -> None:
     with open_client(migrated_database_url) as client:
-        client.app.dependency_overrides[get_job_runner] = IdleRunner  # type: ignore[attr-defined]
+        client.app.dependency_overrides[get_job_launcher] = IdleLauncher  # type: ignore[attr-defined]
         trip_id, auth = _trip(client)
         job_id = _generate(client, trip_id, auth)
 

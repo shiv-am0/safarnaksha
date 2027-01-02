@@ -92,3 +92,24 @@ def test_llm_settings_from_environment(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_pasted_database_urls_work_with_asyncpg(pasted: str, used: str) -> None:
     assert asyncpg_url(pasted) == used
     assert Settings(_env_file=None, database_url=pasted).database_url == used
+
+
+def test_the_direct_database_url_wins_when_there_are_two() -> None:
+    # Neon's Vercel integration: DATABASE_URL pooled, DATABASE_URL_UNPOOLED direct (D-036).
+    settings = Settings(
+        _env_file=None,
+        database_url="postgresql://u:p@ep-x-pooler.neon.tech/db?sslmode=require",
+        database_url_unpooled="postgresql://u:p@ep-x.neon.tech/db?sslmode=require",
+    )
+    assert settings.database_connect_url == "postgresql+asyncpg://u:p@ep-x.neon.tech/db?ssl=require"
+
+    alone = Settings(_env_file=None, database_url="postgresql://u:p@db/x")
+    assert alone.database_connect_url == "postgresql+asyncpg://u:p@db/x"
+
+
+def test_jobs_run_in_process_unless_told_otherwise() -> None:
+    assert (
+        Settings(_env_file=None, database_url="postgresql://u:p@db/x").job_launcher == "inprocess"
+    )
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, database_url="postgresql://u:p@db/x", job_launcher="celery")

@@ -290,6 +290,8 @@ class GenerationJob(Base):
     error: Mapped[str | None] = mapped_column(String(300))  # safe to show the traveller
     plan_version: Mapped[int | None]  # set when the job saved a plan
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    # Set when a runner claims the job, so a redelivered queue message never plans twice (D-036).
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     __table_args__ = (
