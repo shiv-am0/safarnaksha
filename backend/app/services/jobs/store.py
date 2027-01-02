@@ -1,9 +1,12 @@
-"""Generation jobs in Postgres: start one, log its steps, finish or fail it (D-006).
+"""Generation jobs in Postgres: start one, log its steps, finish or fail it (D-006, D-036).
 
 The job row is the source of truth for progress: the live stream and the polling route both
-read it, so a browser that reconnects, or opens the trip later, sees the same steps.
-Trip status follows the job: generating while it runs, then ready (a current plan exists)
-or failed (no plan to show).
+read it, so a browser that reconnects, or opens the trip later, sees the same steps, whichever
+server instance it reaches. Trip status follows the job: generating while it runs, then ready
+(a current plan exists) or failed (no plan to show).
+
+A job runs in this process (local, Render) or in a queue-triggered function (Vercel, D-036).
+Either way the runner first claims it, so a redelivered message never plans twice.
 """
 
 import uuid
@@ -17,7 +20,15 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.errors import AppError
-from app.db.models import GenerationJob, JobStatus, Plan, PlanStatus, Trip, TripStatus
+from app.db.models import (
+    GenerationJob,
+    JobStatus,
+    Plan,
+    PlanStatus,
+    Trip,
+    TripInput,
+    TripStatus,
+)
 from app.schemas.trip_brief import TripBrief
 from app.schemas.trip_input import SuggestForMe
 from app.services.planner.context import StepStatus
@@ -27,6 +38,10 @@ from app.services.trips import brief_of, latest_input
 STEPS = ("destination", "strategy", "retrieve", "score", "schedule", "compose", "critics", "save")
 DAY = timedelta(hours=24)
 RESTARTED = "The server restarted while planning. Please try again."
+INTERRUPTED = "Planning was interrupted. Please try again."
+# A job still "running" after this long is dead: the pipeline stops itself after 120 s and a
+# serverless function after 300 s. Old enough to never touch a job another instance runs.
+STALE_AFTER = timedelta(minutes=6)
 
 
 class JobAlreadyRunningError(AppError):
@@ -83,6 +98,8 @@ async def start_generation(
             f"This trip can be planned {daily_limit} times a day. Try again tomorrow."
         )
     await ensure_global_room(session, global_limit)
+    # A run that died mid-way (a crashed instance) mustn't block this trip's next plan.
+    await _fail_stale(session, STALE_AFTER, INTERRUPTED, trip_id=trip.id)
     job = GenerationJob(
         trip_id=trip.id,
         kind="generate",
@@ -184,20 +201,89 @@ async def fail_job(
             await _settle_trips(session, [trip_id])
 
 
-async def fail_stale_jobs(sessionmaker: async_sessionmaker[AsyncSession]) -> int:
-    """At startup: jobs still "running" belonged to a process that's gone (one process in the
-    MVP, D-006), so they will never finish. Mark them failed; returns how many."""
+async def fail_stale_jobs(
+    sessionmaker: async_sessionmaker[AsyncSession], older_than: timedelta = STALE_AFTER
+) -> int:
+    """At startup: mark failed the jobs that can't finish any more; returns how many.
+
+    One long-running process (local, Render) passes `older_than=timedelta(0)`: every job still
+    "running" belonged to the process that just stopped. With many serverless instances
+    (Vercel), only jobs older than STALE_AFTER are dead; younger ones may be running elsewhere.
+    """
     async with sessionmaker() as session, session.begin():
-        trip_ids = list(
-            await session.scalars(
-                update(GenerationJob)
-                .where(GenerationJob.status == JobStatus.RUNNING)
-                .values(status=JobStatus.FAILED, error=RESTARTED, finished_at=func.now())
-                .returning(GenerationJob.trip_id)
+        failed = await _fail_stale(
+            session, older_than, RESTARTED if not older_than else INTERRUPTED
+        )
+    return failed
+
+
+async def expire_stale_jobs(
+    session: AsyncSession, *, trip_id: uuid.UUID | None = None, job_id: uuid.UUID | None = None
+) -> None:
+    """Before reading a trip's or a job's status: fail its jobs that died mid-run (a crashed
+    instance), so the page shows "try again" and a new plan isn't blocked. Commits."""
+    await _fail_stale(session, STALE_AFTER, INTERRUPTED, trip_id=trip_id, job_id=job_id)
+    await session.commit()
+
+
+async def _fail_stale(
+    session: AsyncSession,
+    older_than: timedelta,
+    message: str,
+    *,
+    trip_id: uuid.UUID | None = None,
+    job_id: uuid.UUID | None = None,
+) -> int:
+    query = update(GenerationJob).where(
+        GenerationJob.status == JobStatus.RUNNING,
+        GenerationJob.created_at <= func.now() - older_than,
+    )
+    if trip_id is not None:
+        query = query.where(GenerationJob.trip_id == trip_id)
+    if job_id is not None:
+        query = query.where(GenerationJob.id == job_id)
+    trip_ids = list(
+        await session.scalars(
+            query.values(status=JobStatus.FAILED, error=message, finished_at=func.now()).returning(
+                GenerationJob.trip_id
             )
         )
-        await _settle_trips(session, trip_ids)
+    )
+    await _settle_trips(session, trip_ids)
     return len(trip_ids)
+
+
+@dataclass(frozen=True)
+class ClaimedJob:
+    trip_id: uuid.UUID
+    brief: TripBrief
+
+
+async def claim_job(session: AsyncSession, job_id: uuid.UUID) -> ClaimedJob | None:
+    """Take a running job for this runner, once: None if it was already claimed (a second
+    delivery of the same queue message) or isn't running any more."""
+    claimed = (
+        await session.execute(
+            update(GenerationJob)
+            .where(
+                GenerationJob.id == job_id,
+                GenerationJob.status == JobStatus.RUNNING,
+                GenerationJob.started_at.is_(None),
+            )
+            .values(started_at=func.now())
+            .returning(GenerationJob.trip_id, GenerationJob.input_version)
+        )
+    ).first()
+    if claimed is None:
+        return None
+    trip_input = await session.scalar(
+        select(TripInput).where(
+            TripInput.trip_id == claimed.trip_id, TripInput.version == claimed.input_version
+        )
+    )
+    if trip_input is None:  # can't happen: inputs are append-only and cascade with the trip
+        raise JobNotFoundError(f"Job {job_id} has no saved answers to plan.")
+    return ClaimedJob(trip_id=claimed.trip_id, brief=brief_of(trip_input))
 
 
 async def _settle_trips(session: AsyncSession, trip_ids: list[uuid.UUID]) -> None:
@@ -211,6 +297,10 @@ async def _settle_trips(session: AsyncSession, trip_ids: list[uuid.UUID]) -> Non
             .where(Trip.id.in_(trip_ids), Trip.status == TripStatus.GENERATING, condition)
             .values(status=status)
         )
+
+
+def is_running(job: GenerationJob) -> bool:
+    return job.status == JobStatus.RUNNING
 
 
 async def get_job(session: AsyncSession, job_id: uuid.UUID) -> GenerationJob | None:

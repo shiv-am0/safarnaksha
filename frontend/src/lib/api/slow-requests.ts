@@ -8,9 +8,9 @@ const SLOW_BY_DESIGN = [/\/destinations\/suggest$/];
 type Listener = () => void;
 
 /**
- * Tracks API requests that take unusually long. The free preview's backend (Render) sleeps
- * after 15 idle minutes and needs about a minute to wake (D-035); the page says so instead
- * of looking broken. `slow` is true while any tracked request has run past SLOW_AFTER_MS.
+ * Tracks API requests that take unusually long. On free hosting the backend starts on demand
+ * after a quiet spell (D-035, D-036); the page says so instead of looking broken. `slow` is
+ * true while any tracked request has run past SLOW_AFTER_MS.
  */
 export function createSlowTracker(delayMs = SLOW_AFTER_MS) {
   const timers = new Map<Request, ReturnType<typeof setTimeout>>();

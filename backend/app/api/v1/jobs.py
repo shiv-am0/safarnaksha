@@ -19,7 +19,7 @@ from app.core.errors import ProblemDetails
 from app.db.models import GenerationJob
 from app.schemas.jobs import JobView
 from app.services.jobs.events import follow_job, job_view
-from app.services.jobs.store import JobNotFoundError, get_job
+from app.services.jobs.store import JobNotFoundError, expire_stale_jobs, get_job, is_running
 from app.services.trips import TripNotFoundError, get_trip_with_token
 
 router = APIRouter(prefix="/jobs", tags=["jobs"])
@@ -54,6 +54,9 @@ async def require_job(
             raise JobNotFoundError(
                 "No job with this ID, or the access token doesn't match."
             ) from exc
+        if is_running(job):  # a run that died on another instance ends as "try again"
+            await expire_stale_jobs(session, job_id=job.id)
+            await session.refresh(job)
     return job
 
 

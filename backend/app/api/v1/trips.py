@@ -40,6 +40,8 @@ async def create_trip(answers: RawAnswers, session: SessionDep, today: TodayDep)
 
 @router.get("/{trip_id}", responses=_AUTH_ERRORS)
 async def get_trip(trip: TripDep, session: SessionDep) -> TripView:
+    await job_store.expire_stale_jobs(session, trip_id=trip.id)  # a dead run shows "try again"
+    await session.refresh(trip)
     trip_input = await trip_service.latest_input(session, trip.id)
     latest_job = await job_store.latest_job(session, trip.id)
     return TripView(

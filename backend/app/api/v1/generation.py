@@ -10,7 +10,8 @@ from app.core.errors import AppError, ProblemDetails
 from app.schemas.jobs import GenerationStarted, PlanView
 from app.schemas.plan import TripPlan
 from app.services import plans as plan_service
-from app.services.jobs.runner import JobRunner
+from app.services.jobs.launchers import JobLauncher
+from app.services.jobs.runner import PlannerServices
 from app.services.jobs.store import start_generation
 
 router = APIRouter(prefix="/trips", tags=["plans"])
@@ -21,13 +22,21 @@ class PlanningUnavailableError(AppError):
     title = "Planning isn't set up"
 
 
-def get_job_runner(request: Request) -> JobRunner:
-    runner: JobRunner | None = request.app.state.job_runner
-    if runner is None:
-        raise PlanningUnavailableError(
-            "This server has no AI models configured (LLM_MODEL_MAIN and LLM_MODEL_FAST)."
-        )
-    return runner
+NO_MODELS = "This server has no AI models configured (LLM_MODEL_MAIN and LLM_MODEL_FAST)."
+
+
+def get_job_launcher(request: Request) -> JobLauncher:
+    launcher: JobLauncher | None = request.app.state.job_launcher
+    if launcher is None:
+        raise PlanningUnavailableError(NO_MODELS)
+    return launcher
+
+
+def get_planner_services(request: Request) -> PlannerServices:
+    services: PlannerServices | None = request.app.state.planner_services
+    if services is None:
+        raise PlanningUnavailableError(NO_MODELS)
+    return services
 
 
 def get_app_settings(request: Request) -> Settings:
@@ -35,7 +44,8 @@ def get_app_settings(request: Request) -> Settings:
     return settings
 
 
-RunnerDep = Annotated[JobRunner, Depends(get_job_runner)]
+LauncherDep = Annotated[JobLauncher, Depends(get_job_launcher)]
+ServicesDep = Annotated[PlannerServices, Depends(get_planner_services)]
 SettingsDep = Annotated[Settings, Depends(get_app_settings)]
 
 
@@ -49,7 +59,7 @@ def _problems(*codes: int) -> dict[int | str, dict[str, object]]:
     responses=_problems(409, 429, 503),
 )
 async def generate(
-    trip: TripDep, session: SessionDep, runner: RunnerDep, settings: SettingsDep
+    trip: TripDep, session: SessionDep, launcher: LauncherDep, settings: SettingsDep
 ) -> GenerationStarted:
     """Start planning the trip's latest answers in the background; follow the job's events."""
     started = await start_generation(
@@ -58,7 +68,7 @@ async def generate(
         daily_limit=settings.generations_per_trip_per_day,
         global_limit=settings.generations_per_day_global,
     )
-    runner.start(started.job.id, trip.id, started.brief)
+    await launcher.start(started.job.id)
     return GenerationStarted(job_id=started.job.id)
 
 

@@ -279,3 +279,22 @@ Add new entries at the bottom. Never delete old entries; supersede them instead.
   - Whether live progress streams step by step through Vercel's proxy is unverified until the owner deploys; the reopen logic keeps it correct either way.
   - Whether Render's free plan accepts a Docker service through a Blueprint wasn't confirmed from Render's docs (the free-plan page couldn't be read); the guide says what to do if it doesn't.
 - **Revisit when:** friends find the wake-up wait too long (paid instance or a keep-awake ping), usage outgrows the free tiers, or the preview turns commercial (Vercel Hobby forbids that).
+
+## D-036: Everything on Vercel; plans run through Vercel Queues there · `accepted` · 2027-01-02
+- **Context:** The owner wants the whole preview (website, API, database) on Vercel rather than Render (2027-01-02). Vercel runs Python as serverless functions (Fluid compute): several instances at once, at most 300 s per request on Hobby, and no documented Python way to keep working after a response (JS has `waitUntil`). D-006's in-process asyncio task could die once POST /generate returns, and D-035's startup rule ("fail every running job") would fail plans another instance is still running.
+- **Decision:**
+  - *Job launchers:* `generation_jobs` stays the source of truth. `JOB_LAUNCHER=inprocess` (default: local, tests, e2e, Render) keeps D-006's asyncio task. `JOB_LAUNCHER=vercel_queue` sends a message with just the job ID to a Vercel Queue topic (`generation`, idempotency key = job ID). A queue-triggered function (`app/queues/generation.py`, declared in `[[tool.vercel.subscribers]]`) runs it with up to 300 s; the queue keeps the message leased meanwhile. If sending fails, the job fails with "Couldn't start planning" (503).
+  - *Run once:* a runner claims a job first (`generation_jobs.started_at`, set by a conditional UPDATE). A later delivery of the same message does nothing. The consumer allows 2 attempts, so a first attempt that died before claiming still gets planned.
+  - *Dead runs:* a job still running 6 minutes after it was created (the pipeline stops at 120 s, a function at 300 s) is failed with "Planning was interrupted". This happens at startup in queue mode (in-process mode still fails all running jobs at startup: they were its own), when a trip or job is read, and before a trip starts a new plan.
+  - *Package:* `vercel-queue` 0.11.x (official Vercel SDK; the Queues service is beta, on all plans, 1M operations a month free on Hobby). Its embedded queue service tests the whole path locally (POST /generate → send → delivery → consumer → plan saved).
+  - *Vercel setup:*
+    - `[tool.vercel]` in `backend/pyproject.toml` declares the entry (`app.asgi:app`, a module-level app) and the build step (`scripts/vercel_build.py`: `alembic upgrade head` when `VERCEL_ENV=production` only).
+    - Neon comes from the Vercel Marketplace. Its integration sets `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED`; the app and migrations prefer the direct one (asyncpg prepared statements don't work through PgBouncer).
+    - Function region Singapore, next to the database. The API project builds production only, so previews never touch the database.
+  - *Consumer services:* the consumer opens a fresh engine and HTTP client per message and closes them afterwards. A pool can't cross event loops, and setup costs well under a second of a roughly 1-minute plan.
+- **Consequences:**
+  - No Render wake-up minute; cold starts take seconds (*Estimate*).
+  - The Hobby plan's monthly allowances (4 h Active CPU, 360 GB-h memory, 1M invocations) pause the deployment when used up, rather than billing.
+  - D-006 and CLAUDE.md rule 11 now name two launchers. D-035 (Render) remains a documented alternative in the guide's appendix.
+  - Queue behaviour on real Vercel (subscriber registration, OIDC auth, lease renewal) is verified only by the SDK's embedded service until the owner deploys.
+- **Revisit when:** Queues leave beta or change their API, plans need retries across failures, usage outgrows Hobby, or the preview turns commercial.
